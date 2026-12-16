@@ -329,6 +329,8 @@ def write_v3_script(factsheet: Dict, mode: str = 'balanced') -> Dict:
 
     print(f"[V3-Script] Pass 1: Drafting top-0.01% Hinglish story-driven script ({domain})...")
     draft, m1 = call_gemini_json(sys_writer, user_writer, temperature=0.35, max_tokens=4200)
+    if isinstance(draft, list):
+        draft = {"beats": draft}
     issues, draft = _audit_script_deterministic(draft, factsheet, mode=mode)
 
     sys_critic = (

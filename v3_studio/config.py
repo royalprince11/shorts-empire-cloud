@@ -344,16 +344,14 @@ def call_gemini_json(
                     r = _hx.post(
                         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
                         json=payload,
-                        timeout=65,
+                        timeout=28,
                     )
                     if r.status_code == 200:
                         parts = ((r.json().get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
                         txt = "".join(str(p.get("text") or "") for p in parts if not p.get("thought")).strip()
                         obj = _v721_extract_json_obj(txt)
-                        if isinstance(obj, dict):
-                            return obj,
-                        if isinstance(obj, list):
-                            return {"beats": obj}, f"{model}#k{k_idx}"
+                        if isinstance(obj, (dict, list)):
+                            return obj, f"{model}#k{k_idx}"
                         errs.append(f"{model}#k{k_idx}:non_json")
                         break
                     elif r.status_code in (400, 404):
@@ -362,19 +360,14 @@ def call_gemini_json(
                         break
                     elif r.status_code in (429, 503):
                         errs.append(f"{model}#k{k_idx}:HTTP{r.status_code}")
-                        if attempt == 0:
-                            print(f"  [V3-LLM] {model} transient HTTP{r.status_code} -> backing off 2.5s...", flush=True)
-                            _tm.sleep(2.5)
-                            continue
+                        print(f"  [V3-LLM] {model}#k{k_idx} HTTP{r.status_code} -> fast failover...", flush=True)
                         break
                     else:
                         errs.append(f"{model}#k{k_idx}:HTTP{r.status_code}")
                         break
                 except Exception as exc:
                     errs.append(f"{model}#k{k_idx}:{str(exc)[:55]}")
-                    if attempt == 0:
-                        _tm.sleep(1.5)
-                        continue
+                    pass
                     break
             if model_dead:
                 break
@@ -397,7 +390,7 @@ def call_gemini_json(
                         "temperature": _temp,
                         "max_tokens": min(_max_tok, 4096),
                     },
-                    timeout=55,
+                    timeout=30,
                 )
                 if r.status_code == 200:
                     txt = r.json()["choices"][0]["message"]["content"]
@@ -424,7 +417,7 @@ def call_gemini_json(
                         ],
                         "max_tokens": min(_max_tok, 4096),
                     },
-                    timeout=55,
+                    timeout=30,
                 )
                 if r.status_code == 200:
                     res = (r.json().get("result") or {}).get("response")
