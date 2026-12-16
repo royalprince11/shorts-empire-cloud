@@ -339,7 +339,7 @@ def call_gemini_json(
 
         model_dead = False
         for k_idx, key in enumerate(keys[:3], 1):
-            for attempt in range(2):
+            for attempt in range(1):
                 try:
                     r = _hx.post(
                         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
@@ -350,8 +350,10 @@ def call_gemini_json(
                         parts = ((r.json().get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
                         txt = "".join(str(p.get("text") or "") for p in parts if not p.get("thought")).strip()
                         obj = _v721_extract_json_obj(txt)
-                        if isinstance(obj, (dict, list)):
-                            return obj, f"{model}#k{k_idx}"
+                        if isinstance(obj, dict):
+                            return obj,
+                        if isinstance(obj, list):
+                            return {"beats": obj}, f"{model}#k{k_idx}"
                         errs.append(f"{model}#k{k_idx}:non_json")
                         break
                     elif r.status_code in (400, 404):

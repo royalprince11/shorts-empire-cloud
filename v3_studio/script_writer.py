@@ -101,6 +101,10 @@ def _is_hinglish_sentence(caption: str) -> bool:
 
 
 def _audit_script_deterministic(plan: Dict, factsheet: Dict, mode: str = 'balanced') -> Tuple[List[str], Dict]:
+    if isinstance(plan, list):
+        plan = {"beats": plan}
+    elif not isinstance(plan, dict):
+        plan = {"beats": []}
     issues: List[str] = []
     beats = plan.get("beats") or []
     is_geo = bool(factsheet.get("is_geographic"))
