@@ -1,0 +1,2529 @@
+{
+  "version": "2.0",
+  "total_effects": 153,
+  "skilledcut_count": 48,
+  "global_trending_count": 105,
+  "effects": [
+    {
+      "id": "sk_comment_box",
+      "name": "Comment box",
+      "pack": "skilledcut",
+      "category": "social",
+      "engine": "SocialOverlayEngine",
+      "triggers": [
+        "comment",
+        "reply",
+        "audience",
+        "instagram",
+        "react",
+        "ask"
+      ],
+      "description": "An Instagram comment bar types a word and posts it.",
+      "enabled": true
+    },
+    {
+      "id": "sk_profile_wall",
+      "name": "Profile wall",
+      "pack": "skilledcut",
+      "category": "social",
+      "engine": "SocialOverlayEngine",
+      "triggers": [
+        "followers",
+        "profile",
+        "channel",
+        "creator",
+        "account",
+        "viral"
+      ],
+      "description": "Your profile grid fills the wall behind you while a counter ticks up.",
+      "enabled": true
+    },
+    {
+      "id": "sk_lineup",
+      "name": "Lineup",
+      "pack": "skilledcut",
+      "category": "social",
+      "engine": "SocialOverlayEngine",
+      "triggers": [
+        "top",
+        "rank",
+        "best",
+        "list",
+        "players",
+        "models"
+      ],
+      "description": "Numbered tiles fan out in an arc above your head.",
+      "enabled": true
+    },
+    {
+      "id": "sk_glass_widgets",
+      "name": "Glass widgets",
+      "pack": "skilledcut",
+      "category": "text_headlines",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "app",
+        "feature",
+        "ios",
+        "tech",
+        "dashboard",
+        "stats"
+      ],
+      "description": "Frosted widgets and mini cards float around your head.",
+      "enabled": true
+    },
+    {
+      "id": "sk_spotlight",
+      "name": "Spotlight",
+      "pack": "skilledcut",
+      "category": "text_headlines",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "secret",
+        "focus",
+        "hidden",
+        "truth",
+        "reveal",
+        "key"
+      ],
+      "description": "The room goes dark, you stay lit, a glowing word sits behind you.",
+      "enabled": true
+    },
+    {
+      "id": "sk_led_sign",
+      "name": "LED sign",
+      "pack": "skilledcut",
+      "category": "text_headlines",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "breaking",
+        "alert",
+        "night",
+        "neon",
+        "tech",
+        "cyber"
+      ],
+      "description": "The lights drop and a glowing LED sign types itself out behind you.",
+      "enabled": true
+    },
+    {
+      "id": "sk_backdrop_word",
+      "name": "Backdrop word",
+      "pack": "skilledcut",
+      "category": "text_headlines",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "hook",
+        "massive",
+        "giant",
+        "power",
+        "impact",
+        "title"
+      ],
+      "description": "A giant word drops in behind you.",
+      "enabled": true
+    },
+    {
+      "id": "sk_red_collage",
+      "name": "Red collage",
+      "pack": "skilledcut",
+      "category": "text_headlines",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "danger",
+        "scam",
+        "war",
+        "shocking",
+        "dark",
+        "crime"
+      ],
+      "description": "Black and white you, a giant red word behind, kinetic type beside you.",
+      "enabled": true
+    },
+    {
+      "id": "sk_cover_star",
+      "name": "Cover star",
+      "pack": "skilledcut",
+      "category": "text_headlines",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "legend",
+        "icon",
+        "star",
+        "famous",
+        "ceo",
+        "celebrity"
+      ],
+      "description": "You become a magazine cover with the title behind your head.",
+      "enabled": true
+    },
+    {
+      "id": "sk_pastel_word",
+      "name": "Pastel word",
+      "pack": "skilledcut",
+      "category": "text_headlines",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "lifestyle",
+        "brand",
+        "calm",
+        "aesthetic",
+        "design",
+        "story"
+      ],
+      "description": "A soft lavender backdrop with a giant word and a profile card.",
+      "enabled": true
+    },
+    {
+      "id": "sk_split_headline",
+      "name": "Split headline",
+      "pack": "skilledcut",
+      "category": "text_headlines",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "news",
+        "report",
+        "announced",
+        "official",
+        "update"
+      ],
+      "description": "A clean headline card slides down and pushes you to the bottom.",
+      "enabled": true
+    },
+    {
+      "id": "sk_reject_stamp",
+      "name": "Reject stamp",
+      "pack": "skilledcut",
+      "category": "text_headlines",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "fake",
+        "wrong",
+        "myth",
+        "banned",
+        "rejected",
+        "failed",
+        "stop"
+      ],
+      "description": "A big red stamp slams onto the screen.",
+      "enabled": true
+    },
+    {
+      "id": "sk_headline_box",
+      "name": "Headline box",
+      "pack": "skilledcut",
+      "category": "text_headlines",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "fact",
+        "point",
+        "reason",
+        "rule",
+        "lesson"
+      ],
+      "description": "A punch-in with a clean two-line headline, the second line in a white box.",
+      "enabled": true
+    },
+    {
+      "id": "sk_crayon_write",
+      "name": "Crayon write",
+      "pack": "skilledcut",
+      "category": "text_headlines",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "remember",
+        "note",
+        "highlight",
+        "important",
+        "underline"
+      ],
+      "description": "A red crayon writes your word behind your head, then underlines it.",
+      "enabled": true
+    },
+    {
+      "id": "sk_headline_wall",
+      "name": "Headline wall",
+      "pack": "skilledcut",
+      "category": "text_headlines",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "media",
+        "headlines",
+        "viral",
+        "everyone",
+        "news",
+        "coverage"
+      ],
+      "description": "A wall of headlines piles up behind your head, then a total pops in front.",
+      "enabled": true
+    },
+    {
+      "id": "sk_match_cut",
+      "name": "Match cut",
+      "pack": "skilledcut",
+      "category": "text_headlines",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "article",
+        "proof",
+        "source",
+        "evidence",
+        "newspaper"
+      ],
+      "description": "News pages cut on one word, locked in place behind your head.",
+      "enabled": true
+    },
+    {
+      "id": "sk_states_cities_big_words",
+      "name": "States / Cities / Big words",
+      "pack": "skilledcut",
+      "category": "text_headlines",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "india",
+        "city",
+        "state",
+        "delhi",
+        "mumbai",
+        "usa",
+        "country",
+        "world"
+      ],
+      "description": "Various kinetic typography treatments for text emphasis.",
+      "enabled": true
+    },
+    {
+      "id": "sk_orbit",
+      "name": "Orbit",
+      "pack": "skilledcut",
+      "category": "camera_transitions",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "ecosystem",
+        "around",
+        "multiple",
+        "videos",
+        "circle",
+        "reels"
+      ],
+      "description": "Your reels circle your head: in front at the bottom, behind at the top.",
+      "enabled": true
+    },
+    {
+      "id": "sk_rabbit_hole",
+      "name": "Rabbit hole",
+      "pack": "skilledcut",
+      "category": "camera_transitions",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "deep",
+        "conspiracy",
+        "rabbit",
+        "mind",
+        "loop",
+        "twist"
+      ],
+      "description": "The frame tunnels into itself, spinning.",
+      "enabled": true
+    },
+    {
+      "id": "sk_lean_in",
+      "name": "Lean in",
+      "pack": "skilledcut",
+      "category": "camera_transitions",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "punch",
+        "shock",
+        "wait",
+        "listen",
+        "twist",
+        "real"
+      ],
+      "description": "A fast punch-in on one word.",
+      "enabled": true
+    },
+    {
+      "id": "sk_slow_push",
+      "name": "Slow push",
+      "pack": "skilledcut",
+      "category": "camera_transitions",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "emotional",
+        "serious",
+        "deep",
+        "dramatic",
+        "story",
+        "moment"
+      ],
+      "description": "A slow cinematic push-in to your face while the room melts out of focus.",
+      "enabled": true
+    },
+    {
+      "id": "sk_locked_on",
+      "name": "Locked on",
+      "pack": "skilledcut",
+      "category": "camera_transitions",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "target",
+        "missile",
+        "focus",
+        "track",
+        "radar",
+        "lock"
+      ],
+      "description": "Corner brackets snap onto your face and the camera follows you.",
+      "enabled": true
+    },
+    {
+      "id": "sk_pause_and_point",
+      "name": "Pause and point",
+      "pack": "skilledcut",
+      "category": "camera_transitions",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "look",
+        "detail",
+        "notice",
+        "spot",
+        "here",
+        "clue"
+      ],
+      "description": "Freeze the frame and point at something with a hand-drawn arrow.",
+      "enabled": true
+    },
+    {
+      "id": "sk_before_after_swipe",
+      "name": "Before and after swipe",
+      "pack": "skilledcut",
+      "category": "camera_transitions",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "before",
+        "after",
+        "change",
+        "transform",
+        "vs",
+        "upgrade",
+        "old"
+      ],
+      "description": "A slider sweeps across from you to after.",
+      "enabled": true
+    },
+    {
+      "id": "sk_growth_graph",
+      "name": "Growth graph",
+      "pack": "skilledcut",
+      "category": "lists_stats",
+      "engine": "DataHudEngine",
+      "triggers": [
+        "growth",
+        "crore",
+        "million",
+        "billion",
+        "revenue",
+        "profit",
+        "percent",
+        "rise"
+      ],
+      "description": "A glass card floats under your chin while a graph climbs and the number counts up.",
+      "enabled": true
+    },
+    {
+      "id": "sk_checklist",
+      "name": "Checklist",
+      "pack": "skilledcut",
+      "category": "lists_stats",
+      "engine": "DataHudEngine",
+      "triggers": [
+        "steps",
+        "points",
+        "rules",
+        "check",
+        "ways",
+        "tips"
+      ],
+      "description": "A checklist card beside your head ticks as you talk.",
+      "enabled": true
+    },
+    {
+      "id": "sk_settings_toggles",
+      "name": "Settings toggles",
+      "pack": "skilledcut",
+      "category": "lists_stats",
+      "engine": "DataHudEngine",
+      "triggers": [
+        "setting",
+        "enable",
+        "switch",
+        "mode",
+        "ai",
+        "system",
+        "control"
+      ],
+      "description": "A settings card flips its switches on, one line at a time.",
+      "enabled": true
+    },
+    {
+      "id": "sk_task_list",
+      "name": "Task list",
+      "pack": "skilledcut",
+      "category": "lists_stats",
+      "engine": "DataHudEngine",
+      "triggers": [
+        "plan",
+        "process",
+        "workflow",
+        "phase",
+        "build",
+        "execute"
+      ],
+      "description": "A task list builds under your chin; each step spins, then ticks green.",
+      "enabled": true
+    },
+    {
+      "id": "sk_todo",
+      "name": "To-do",
+      "pack": "skilledcut",
+      "category": "lists_stats",
+      "engine": "DataHudEngine",
+      "triggers": [
+        "todo",
+        "daily",
+        "habit",
+        "routine",
+        "action"
+      ],
+      "description": "A checklist card beside your head ticks off as you talk.",
+      "enabled": true
+    },
+    {
+      "id": "sk_fan_build",
+      "name": "Fan build",
+      "pack": "skilledcut",
+      "category": "creative_broll",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "collection",
+        "cards",
+        "portfolio",
+        "series",
+        "albums",
+        "movies"
+      ],
+      "description": "Your covers deal into a fan behind your head, one card at a time.",
+      "enabled": true
+    },
+    {
+      "id": "sk_phone_fan",
+      "name": "Phone fan",
+      "pack": "skilledcut",
+      "category": "creative_broll",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "mobile",
+        "reels",
+        "shorts",
+        "apps",
+        "social",
+        "content"
+      ],
+      "description": "Your reels fan out like a hand of phones in front of you.",
+      "enabled": true
+    },
+    {
+      "id": "sk_shortcut_rain",
+      "name": "Shortcut rain",
+      "pack": "skilledcut",
+      "category": "creative_broll",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "code",
+        "keyboard",
+        "hack",
+        "shortcut",
+        "fast",
+        "computer",
+        "ai"
+      ],
+      "description": "Keyboard keys rain down behind you.",
+      "enabled": true
+    },
+    {
+      "id": "sk_select_and_resize",
+      "name": "Select and resize",
+      "pack": "skilledcut",
+      "category": "creative_broll",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "scale",
+        "number",
+        "huge",
+        "grow",
+        "increase",
+        "record"
+      ],
+      "description": "A selection box grabs your number and a cursor drags it bigger.",
+      "enabled": true
+    },
+    {
+      "id": "sk_edit_timeline",
+      "name": "Edit timeline",
+      "pack": "skilledcut",
+      "category": "creative_broll",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "edit",
+        "video",
+        "timeline",
+        "production",
+        "studio",
+        "cut"
+      ],
+      "description": "A dark cinematic grade with an editing timeline and a glowing playhead.",
+      "enabled": true
+    },
+    {
+      "id": "sk_tier_list",
+      "name": "Tier list",
+      "pack": "skilledcut",
+      "category": "creative_broll",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "tier",
+        "rank",
+        "best",
+        "worst",
+        "goat",
+        "champion"
+      ],
+      "description": "A tier list drops in front of you and your pick flies into S tier.",
+      "enabled": true
+    },
+    {
+      "id": "sk_broll_split",
+      "name": "B-roll split",
+      "pack": "skilledcut",
+      "category": "creative_broll",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "price",
+        "cost",
+        "rupees",
+        "dollar",
+        "product",
+        "deal",
+        "buy"
+      ],
+      "description": "Split screen: b-roll on top with a price-tag sticker, you below.",
+      "enabled": true
+    },
+    {
+      "id": "sk_check_pills",
+      "name": "Check pills",
+      "pack": "skilledcut",
+      "category": "creative_broll",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "tags",
+        "categories",
+        "select",
+        "filter",
+        "options"
+      ],
+      "description": "Reels pinned on a grid wall with blue pills that get clicked.",
+      "enabled": true
+    },
+    {
+      "id": "sk_place_in_grid",
+      "name": "Place in grid",
+      "pack": "skilledcut",
+      "category": "creative_broll",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "grid",
+        "feed",
+        "instagram",
+        "layout",
+        "matrix"
+      ],
+      "description": "You shrink into the centre tile of your 3x3 profile grid.",
+      "enabled": true
+    },
+    {
+      "id": "sk_pile_up",
+      "name": "Pile-up",
+      "pack": "skilledcut",
+      "category": "creative_broll",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "flood",
+        "many",
+        "hundreds",
+        "stack",
+        "viral",
+        "clips"
+      ],
+      "description": "Reels pile up behind your head, one every quarter second.",
+      "enabled": true
+    },
+    {
+      "id": "sk_reel_frame",
+      "name": "Reel frame",
+      "pack": "skilledcut",
+      "category": "creative_broll",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "reel",
+        "short",
+        "post",
+        "watch",
+        "share"
+      ],
+      "description": "Your video shrinks into a reel card.",
+      "enabled": true
+    },
+    {
+      "id": "sk_uninstall_glitch",
+      "name": "Uninstall glitch",
+      "pack": "skilledcut",
+      "category": "creative_broll",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "delete",
+        "crash",
+        "ban",
+        "remove",
+        "end",
+        "collapse",
+        "bug"
+      ],
+      "description": "A glitchy uninstall bar breaks the frame apart.",
+      "enabled": true
+    },
+    {
+      "id": "sk_tape_label",
+      "name": "Tape label",
+      "pack": "skilledcut",
+      "category": "creative_broll",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "warning",
+        "label",
+        "tag",
+        "truth",
+        "caution"
+      ],
+      "description": "A strip of yellow tape with your line lands on your chest.",
+      "enabled": true
+    },
+    {
+      "id": "sk_scribble",
+      "name": "Scribble",
+      "pack": "skilledcut",
+      "category": "creative_broll",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "creative",
+        "idea",
+        "brain",
+        "sketch",
+        "draw",
+        "energy"
+      ],
+      "description": "Marker doodles draw themselves around you.",
+      "enabled": true
+    },
+    {
+      "id": "sk_moody_grade",
+      "name": "Moody grade",
+      "pack": "skilledcut",
+      "category": "creative_broll",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "dark",
+        "moody",
+        "night",
+        "cinema",
+        "mystery",
+        "tension"
+      ],
+      "description": "A moody colour grade: darker, softer, teal shadows.",
+      "enabled": true
+    },
+    {
+      "id": "sk_dot_reveal",
+      "name": "Dot reveal",
+      "pack": "skilledcut",
+      "category": "creative_broll",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "ai",
+        "digital",
+        "future",
+        "data",
+        "matrix",
+        "reveal"
+      ],
+      "description": "Your shot builds itself out of glowing dots, then snaps into the full picture.",
+      "enabled": true
+    },
+    {
+      "id": "sk_wave_trim",
+      "name": "Wave trim",
+      "pack": "skilledcut",
+      "category": "creative_broll",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "voice",
+        "podcast",
+        "audio",
+        "speech",
+        "quote",
+        "mic"
+      ],
+      "description": "Silent parts of your voice are trimmed on screen until only your words are left.",
+      "enabled": true
+    },
+    {
+      "id": "sk_the_bill",
+      "name": "The bill",
+      "pack": "skilledcut",
+      "category": "creative_broll",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "bill",
+        "cost",
+        "expense",
+        "tax",
+        "receipt",
+        "total",
+        "spent"
+      ],
+      "description": "Your instructions print like a receipt into the wall above your head.",
+      "enabled": true
+    },
+    {
+      "id": "sk_countdown_flip",
+      "name": "Countdown flip",
+      "pack": "skilledcut",
+      "category": "creative_broll",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "countdown",
+        "3",
+        "2",
+        "1",
+        "launch",
+        "start",
+        "ready"
+      ],
+      "description": "A 3, 2, 1 flip clock above your head.",
+      "enabled": true
+    },
+    {
+      "id": "tr_newspaper_highlighter",
+      "name": "Newspaper highlighter",
+      "pack": "global_trending",
+      "category": "documentary",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "report",
+        "news",
+        "headline",
+        "journal",
+        "press"
+      ],
+      "description": "Vox/Johnny Harris style vintage newspaper clipping with yellow marker sweep.",
+      "enabled": true
+    },
+    {
+      "id": "tr_redacted_classified",
+      "name": "Redacted classified",
+      "pack": "global_trending",
+      "category": "documentary",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "secret",
+        "classified",
+        "leak",
+        "cia",
+        "raw",
+        "intel"
+      ],
+      "description": "Black censor bars slide away to reveal classified document text.",
+      "enabled": true
+    },
+    {
+      "id": "tr_corkboard_red_string",
+      "name": "Corkboard red string",
+      "pack": "global_trending",
+      "category": "documentary",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "connection",
+        "network",
+        "mafia",
+        "scam",
+        "link"
+      ],
+      "description": "Evidence photos pinned to dark board linked by animated red string.",
+      "enabled": true
+    },
+    {
+      "id": "tr_magnifying_loupe",
+      "name": "Magnifying loupe",
+      "pack": "global_trending",
+      "category": "documentary",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "inspect",
+        "zoom",
+        "detail",
+        "hidden",
+        "micro"
+      ],
+      "description": "Circular glass magnifying lens glides across evidence frame.",
+      "enabled": true
+    },
+    {
+      "id": "tr_paper_rip_transition",
+      "name": "Paper rip transition",
+      "pack": "global_trending",
+      "category": "documentary",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "cut",
+        "switch",
+        "next",
+        "chapter",
+        "history"
+      ],
+      "description": "Torn paper edge tears across screen revealing next scene.",
+      "enabled": true
+    },
+    {
+      "id": "tr_archival_microfiche",
+      "name": "Archival microfiche",
+      "pack": "global_trending",
+      "category": "documentary",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "archive",
+        "1990",
+        "1980",
+        "history",
+        "record"
+      ],
+      "description": "Glowing archival film scanner frame with timestamp metadata.",
+      "enabled": true
+    },
+    {
+      "id": "tr_polaroid_evidence_drop",
+      "name": "Polaroid evidence drop",
+      "pack": "global_trending",
+      "category": "documentary",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "photo",
+        "memory",
+        "proof",
+        "evidence",
+        "case"
+      ],
+      "description": "Tilted Polaroid card drops with physics shadow and caption.",
+      "enabled": true
+    },
+    {
+      "id": "tr_folder_case_file",
+      "name": "Folder case file",
+      "pack": "global_trending",
+      "category": "documentary",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "case",
+        "file",
+        "dossier",
+        "investigation"
+      ],
+      "description": "Manila dossier tab slides open exposing key subject details.",
+      "enabled": true
+    },
+    {
+      "id": "tr_highlighter_underline",
+      "name": "Highlighter underline",
+      "pack": "global_trending",
+      "category": "documentary",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "key",
+        "fact",
+        "important",
+        "stat",
+        "exact"
+      ],
+      "description": "Animated fluorescent highlighter stroke wipes under key phrase.",
+      "enabled": true
+    },
+    {
+      "id": "tr_sticky_note_pop",
+      "name": "Sticky note pop",
+      "pack": "global_trending",
+      "category": "documentary",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "note",
+        "tip",
+        "reminder",
+        "fact",
+        "side"
+      ],
+      "description": "Yellow post-it note flips onto corner with handwritten note.",
+      "enabled": true
+    },
+    {
+      "id": "tr_map_flight_arc",
+      "name": "Map flight arc",
+      "pack": "global_trending",
+      "category": "documentary",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "flight",
+        "export",
+        "route",
+        "missile",
+        "travel",
+        "trade"
+      ],
+      "description": "Curved dashed trajectory arc connects two geographic pins.",
+      "enabled": true
+    },
+    {
+      "id": "tr_map_border_pulse",
+      "name": "Map border pulse",
+      "pack": "global_trending",
+      "category": "documentary",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "border",
+        "territory",
+        "country",
+        "geopolitics",
+        "nation"
+      ],
+      "description": "Glowing neon border outline pulses around target nation.",
+      "enabled": true
+    },
+    {
+      "id": "tr_map_satellite_zoom",
+      "name": "Satellite zoom-in",
+      "pack": "global_trending",
+      "category": "documentary",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "location",
+        "city",
+        "base",
+        "satellite",
+        "earth"
+      ],
+      "description": "Rapid multi-altitude zoom drop from orbital view to target.",
+      "enabled": true
+    },
+    {
+      "id": "tr_map_radar_sweep",
+      "name": "Map radar sweep",
+      "pack": "global_trending",
+      "category": "documentary",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "defense",
+        "radar",
+        "military",
+        "navy",
+        "airforce"
+      ],
+      "description": "Rotating green/cyan tactical radar sweep with target blips.",
+      "enabled": true
+    },
+    {
+      "id": "tr_timeline_horizontal_scrub",
+      "name": "Horizontal timeline scrub",
+      "pack": "global_trending",
+      "category": "documentary",
+      "engine": "DataHudEngine",
+      "triggers": [
+        "year",
+        "decade",
+        "evolution",
+        "timeline",
+        "history"
+      ],
+      "description": "Horizontal year axis scrolls smoothly locking onto milestone year.",
+      "enabled": true
+    },
+    {
+      "id": "tr_quote_call_out_card",
+      "name": "Quote callout card",
+      "pack": "global_trending",
+      "category": "documentary",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "said",
+        "quote",
+        "statement",
+        "speech",
+        "interview"
+      ],
+      "description": "Editorial pull-quote card with speaker badge and quotation mark.",
+      "enabled": true
+    },
+    {
+      "id": "tr_witness_blurred_card",
+      "name": "Witness blur card",
+      "pack": "global_trending",
+      "category": "documentary",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "anonymous",
+        "insider",
+        "whistleblower",
+        "source"
+      ],
+      "description": "Frosted privacy blur with animated audio waveform indicator.",
+      "enabled": true
+    },
+    {
+      "id": "tr_vintage_tv_news_frame",
+      "name": "Vintage TV news frame",
+      "pack": "global_trending",
+      "category": "documentary",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "tv",
+        "broadcast",
+        "channel",
+        "breaking",
+        "clip"
+      ],
+      "description": "16:9 news clip framed inside sleek dark broadcast monitor bezel.",
+      "enabled": true
+    },
+    {
+      "id": "tr_ios_notification_stack",
+      "name": "iOS notification stack",
+      "pack": "global_trending",
+      "category": "creator_ui",
+      "engine": "SocialOverlayEngine",
+      "triggers": [
+        "alert",
+        "message",
+        "phone",
+        "notify",
+        "ping"
+      ],
+      "description": "Frosted Apple glass notification banners cascade from top.",
+      "enabled": true
+    },
+    {
+      "id": "tr_imessage_bubble_chat",
+      "name": "iMessage chat bubbles",
+      "pack": "global_trending",
+      "category": "creator_ui",
+      "engine": "SocialOverlayEngine",
+      "triggers": [
+        "text",
+        "chat",
+        "whatsapp",
+        "dm",
+        "conversation"
+      ],
+      "description": "Blue and grey chat bubbles pop with typing indicator dots.",
+      "enabled": true
+    },
+    {
+      "id": "tr_browser_tab_zoom",
+      "name": "Browser tab zoom",
+      "pack": "global_trending",
+      "category": "creator_ui",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "website",
+        "portal",
+        "online",
+        "internet",
+        "page"
+      ],
+      "description": "Clean Safari/Chrome browser bar frames web visual with subtle tilt.",
+      "enabled": true
+    },
+    {
+      "id": "tr_google_search_bar_type",
+      "name": "Search bar autocomplete",
+      "pack": "global_trending",
+      "category": "creator_ui",
+      "engine": "SocialOverlayEngine",
+      "triggers": [
+        "search",
+        "why",
+        "how",
+        "google",
+        "question"
+      ],
+      "description": "Minimalist search pill types query live with dropdown suggestions.",
+      "enabled": true
+    },
+    {
+      "id": "tr_wikipedia_fact_card",
+      "name": "Wikipedia fact card",
+      "pack": "global_trending",
+      "category": "creator_ui",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "definition",
+        "wiki",
+        "bio",
+        "origin",
+        "founded"
+      ],
+      "description": "Clean encyclopedia summary card with highlighted key sentence.",
+      "enabled": true
+    },
+    {
+      "id": "tr_tweet_x_post_pop",
+      "name": "X / Tweet post pop",
+      "pack": "global_trending",
+      "category": "creator_ui",
+      "engine": "SocialOverlayEngine",
+      "triggers": [
+        "tweet",
+        "post",
+        "x",
+        "elon",
+        "viral",
+        "announced"
+      ],
+      "description": "Dark-mode verified X post card springs in with engagement counters.",
+      "enabled": true
+    },
+    {
+      "id": "tr_reddit_thread_card",
+      "name": "Reddit thread card",
+      "pack": "global_trending",
+      "category": "creator_ui",
+      "engine": "SocialOverlayEngine",
+      "triggers": [
+        "reddit",
+        "forum",
+        "community",
+        "debate",
+        "theory"
+      ],
+      "description": "Upvote counter + dark thread card highlighting top comment.",
+      "enabled": true
+    },
+    {
+      "id": "tr_youtube_sub_bell_bar",
+      "name": "YouTube sub & bell bar",
+      "pack": "global_trending",
+      "category": "creator_ui",
+      "engine": "SocialOverlayEngine",
+      "triggers": [
+        "subscribe",
+        "channel",
+        "follow",
+        "cta",
+        "more"
+      ],
+      "description": "Sleek frosted subscribe pill with animated cursor click and bell ring.",
+      "enabled": true
+    },
+    {
+      "id": "tr_spotify_audio_card",
+      "name": "Spotify audio card",
+      "pack": "global_trending",
+      "category": "creator_ui",
+      "engine": "SocialOverlayEngine",
+      "triggers": [
+        "song",
+        "music",
+        "podcast",
+        "track",
+        "listen"
+      ],
+      "description": "Glass mini music player card with moving progress bar.",
+      "enabled": true
+    },
+    {
+      "id": "tr_macos_window_reveal",
+      "name": "macOS window reveal",
+      "pack": "global_trending",
+      "category": "creator_ui",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "software",
+        "laptop",
+        "tool",
+        "code",
+        "platform"
+      ],
+      "description": "Traffic-light macOS dark glass window scales smoothly into view.",
+      "enabled": true
+    },
+    {
+      "id": "tr_notion_page_block",
+      "name": "Notion block build",
+      "pack": "global_trending",
+      "category": "creator_ui",
+      "engine": "DataHudEngine",
+      "triggers": [
+        "notes",
+        "framework",
+        "system",
+        "blueprint",
+        "guide"
+      ],
+      "description": "Clean Notion-style icon header and collapsible toggle blocks.",
+      "enabled": true
+    },
+    {
+      "id": "tr_cursor_click_ripple",
+      "name": "Cursor click ripple",
+      "pack": "global_trending",
+      "category": "creator_ui",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "click",
+        "select",
+        "choose",
+        "button",
+        "link"
+      ],
+      "description": "Animated macOS pointer glides and triggers glowing click ripple.",
+      "enabled": true
+    },
+    {
+      "id": "tr_facecam_rounded_pip",
+      "name": "Facecam rounded PiP",
+      "pack": "global_trending",
+      "category": "creator_ui",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "react",
+        "explain",
+        "commentary",
+        "demo"
+      ],
+      "description": "Ali Abdaal style rounded glowing border PiP window overlay.",
+      "enabled": true
+    },
+    {
+      "id": "tr_ipad_whiteboard_sketch",
+      "name": "iPad whiteboard sketch",
+      "pack": "global_trending",
+      "category": "creator_ui",
+      "engine": "CreativeCollageEngine",
+      "triggers": [
+        "diagram",
+        "concept",
+        "explain",
+        "draw",
+        "math"
+      ],
+      "description": "Dark chalkboard/iPad canvas with animated white vector strokes.",
+      "enabled": true
+    },
+    {
+      "id": "tr_floating_emoji_burst",
+      "name": "Floating emoji burst",
+      "pack": "global_trending",
+      "category": "creator_ui",
+      "engine": "SocialOverlayEngine",
+      "triggers": [
+        "fire",
+        "crazy",
+        "love",
+        "mindblown",
+        "wow",
+        "celebrate"
+      ],
+      "description": "3D glossy emojis float upward with spring scale fade.",
+      "enabled": true
+    },
+    {
+      "id": "tr_dm_inbox_flood",
+      "name": "DM inbox flood",
+      "pack": "global_trending",
+      "category": "creator_ui",
+      "engine": "SocialOverlayEngine",
+      "triggers": [
+        "leads",
+        "clients",
+        "messages",
+        "demand",
+        "orders"
+      ],
+      "description": "Rapid stack of incoming message badges with unread counter climb.",
+      "enabled": true
+    },
+    {
+      "id": "tr_live_stream_chat_scroll",
+      "name": "Live chat scroll",
+      "pack": "global_trending",
+      "category": "creator_ui",
+      "engine": "SocialOverlayEngine",
+      "triggers": [
+        "live",
+        "fans",
+        "crowd",
+        "audience",
+        "stadium"
+      ],
+      "description": "Translucent scrolling viewer chat comments on lower left.",
+      "enabled": true
+    },
+    {
+      "id": "tr_verified_badge_stamp",
+      "name": "Verified badge stamp",
+      "pack": "global_trending",
+      "category": "creator_ui",
+      "engine": "SocialOverlayEngine",
+      "triggers": [
+        "verified",
+        "official",
+        "real",
+        "authentic",
+        "confirmed"
+      ],
+      "description": "Blue/gold verification checkmark snaps with radial sparkle.",
+      "enabled": true
+    },
+    {
+      "id": "tr_hormozi_karaoke_pop",
+      "name": "Hormozi karaoke pop",
+      "pack": "global_trending",
+      "category": "kinetic_type",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "hook",
+        "bold",
+        "viral",
+        "punch",
+        "fast"
+      ],
+      "description": "High-impact yellow/green active-word pop captions with heavy drop shadow.",
+      "enabled": true
+    },
+    {
+      "id": "tr_3d_extruded_title",
+      "name": "3D extruded title",
+      "pack": "global_trending",
+      "category": "kinetic_type",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "epic",
+        "massive",
+        "giant",
+        "empire",
+        "billion"
+      ],
+      "description": "Bold perspective-tilted 3D layered text with metallic shine.",
+      "enabled": true
+    },
+    {
+      "id": "tr_glitch_cyber_title",
+      "name": "Glitch cyber title",
+      "pack": "global_trending",
+      "category": "kinetic_type",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "hack",
+        "cyber",
+        "ai",
+        "glitch",
+        "system"
+      ],
+      "description": "RGB offset jitter text reveal with horizontal slice shift.",
+      "enabled": true
+    },
+    {
+      "id": "tr_typewriter_terminal",
+      "name": "Typewriter terminal",
+      "pack": "global_trending",
+      "category": "kinetic_type",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "code",
+        "terminal",
+        "data",
+        "classified",
+        "log"
+      ],
+      "description": "Monospace green/amber command prompt text with blinking cursor.",
+      "enabled": true
+    },
+    {
+      "id": "tr_neon_flicker_sign",
+      "name": "Neon flicker sign",
+      "pack": "global_trending",
+      "category": "kinetic_type",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "night",
+        "club",
+        "future",
+        "neon",
+        "electric"
+      ],
+      "description": "Tubular glowing neon word flickers on like real signage.",
+      "enabled": true
+    },
+    {
+      "id": "tr_mask_reveal_riser",
+      "name": "Mask reveal riser",
+      "pack": "global_trending",
+      "category": "kinetic_type",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "intro",
+        "title",
+        "clean",
+        "modern",
+        "apple"
+      ],
+      "description": "Apple-keynote style text slides up smoothly from invisible baseline mask.",
+      "enabled": true
+    },
+    {
+      "id": "tr_split_color_contrast",
+      "name": "Split color contrast",
+      "pack": "global_trending",
+      "category": "kinetic_type",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "versus",
+        "contrast",
+        "truth",
+        "lie",
+        "different"
+      ],
+      "description": "Half-screen dual tone typography with inverted contrast split.",
+      "enabled": true
+    },
+    {
+      "id": "tr_kinetic_echo_trail",
+      "name": "Kinetic echo trail",
+      "pack": "global_trending",
+      "category": "kinetic_type",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "speed",
+        "fast",
+        "momentum",
+        "viral",
+        "echo"
+      ],
+      "description": "Stacked hollow outline text trails behind solid bold word.",
+      "enabled": true
+    },
+    {
+      "id": "tr_stamp_approved_green",
+      "name": "Approved green stamp",
+      "pack": "global_trending",
+      "category": "kinetic_type",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "approved",
+        "win",
+        "passed",
+        "deal",
+        "success",
+        "victory"
+      ],
+      "description": "Crisp emerald APPROVED ink stamp slams down with slight tilt.",
+      "enabled": true
+    },
+    {
+      "id": "tr_breaking_news_ticker",
+      "name": "Breaking news ticker",
+      "pack": "global_trending",
+      "category": "kinetic_type",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "breaking",
+        "urgent",
+        "today",
+        "just in",
+        "alert"
+      ],
+      "description": "Red lower-third scrolling breaking ticker bar with live dot.",
+      "enabled": true
+    },
+    {
+      "id": "tr_quote_serif_cinematic",
+      "name": "Cinematic serif quote",
+      "pack": "global_trending",
+      "category": "kinetic_type",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "wisdom",
+        "philosophy",
+        "history",
+        "book",
+        "legacy"
+      ],
+      "description": "Luxury editorial serif typography with slow letter-spacing expansion.",
+      "enabled": true
+    },
+    {
+      "id": "tr_word_slam_shake",
+      "name": "Word slam shake",
+      "pack": "global_trending",
+      "category": "kinetic_type",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "boom",
+        "crash",
+        "shock",
+        "record",
+        "exploded"
+      ],
+      "description": "Single giant word slams from 250% scale with camera micro-shake.",
+      "enabled": true
+    },
+    {
+      "id": "tr_curved_badge_text",
+      "name": "Curved badge text",
+      "pack": "global_trending",
+      "category": "kinetic_type",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "brand",
+        "seal",
+        "official",
+        "award",
+        "trophy"
+      ],
+      "description": "Rotating circular SVG stamp badge with curved uppercase label.",
+      "enabled": true
+    },
+    {
+      "id": "tr_handwritten_marker_circle",
+      "name": "Marker circle highlight",
+      "pack": "global_trending",
+      "category": "kinetic_type",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "focus",
+        "this",
+        "number",
+        "exact",
+        "catch"
+      ],
+      "description": "Hand-drawn red/yellow oval animates around key word or stat.",
+      "enabled": true
+    },
+    {
+      "id": "tr_scrolling_marquee_bg",
+      "name": "Scrolling marquee bg",
+      "pack": "global_trending",
+      "category": "kinetic_type",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "trend",
+        "hype",
+        "fashion",
+        "sports",
+        "energy"
+      ],
+      "description": "Diagonal repeating kinetic ticker strips scrolling behind visual.",
+      "enabled": true
+    },
+    {
+      "id": "tr_inverted_blend_title",
+      "name": "Inverted blend title",
+      "pack": "global_trending",
+      "category": "kinetic_type",
+      "engine": "KineticTypeEngine",
+      "triggers": [
+        "art",
+        "bold",
+        "contrast",
+        "minimal",
+        "modern"
+      ],
+      "description": "Mix-blend-mode difference typography inverting underlying video colors.",
+      "enabled": true
+    },
+    {
+      "id": "tr_candlestick_stock_chart",
+      "name": "Candlestick stock chart",
+      "pack": "global_trending",
+      "category": "data_finance",
+      "engine": "DataHudEngine",
+      "triggers": [
+        "stock",
+        "ipo",
+        "share",
+        "market",
+        "nifty",
+        "crash",
+        "rally"
+      ],
+      "description": "Live animated green/red candlestick bars with moving price tag.",
+      "enabled": true
+    },
+    {
+      "id": "tr_animated_bar_race",
+      "name": "Animated bar race",
+      "pack": "global_trending",
+      "category": "data_finance",
+      "engine": "DataHudEngine",
+      "triggers": [
+        "compare",
+        "ranking",
+        "top",
+        "countries",
+        "companies",
+        "runs"
+      ],
+      "description": "Horizontal glowing bars race outward with live numeric labels.",
+      "enabled": true
+    },
+    {
+      "id": "tr_donut_pie_breakdown",
+      "name": "Donut / Pie breakdown",
+      "pack": "global_trending",
+      "category": "data_finance",
+      "engine": "DataHudEngine",
+      "triggers": [
+        "share",
+        "percent",
+        "market",
+        "split",
+        "ratio",
+        "majority"
+      ],
+      "description": "SVG circular ring animates percentage slice with center stat.",
+      "enabled": true
+    },
+    {
+      "id": "tr_speedometer_gauge",
+      "name": "Speedometer gauge",
+      "pack": "global_trending",
+      "category": "data_finance",
+      "engine": "DataHudEngine",
+      "triggers": [
+        "speed",
+        "mach",
+        "km",
+        "power",
+        "performance",
+        "score"
+      ],
+      "description": "Semi-circle dial needle sweeps dynamically into redline zone.",
+      "enabled": true
+    },
+    {
+      "id": "tr_vs_split_battle_card",
+      "name": "VS split battle card",
+      "pack": "global_trending",
+      "category": "data_finance",
+      "engine": "DataHudEngine",
+      "triggers": [
+        "vs",
+        "versus",
+        "battle",
+        "rivalry",
+        "compare",
+        "against"
+      ],
+      "description": "Dual-color vertical split with glowing VS lightning badge in center.",
+      "enabled": true
+    },
+    {
+      "id": "tr_kpi_odometer_counter",
+      "name": "KPI odometer counter",
+      "pack": "global_trending",
+      "category": "data_finance",
+      "engine": "DataHudEngine",
+      "triggers": [
+        "runs",
+        "views",
+        "users",
+        "crore",
+        "lakh",
+        "billion",
+        "total"
+      ],
+      "description": "Rolling mechanical slot-style digits spin to exact target figure.",
+      "enabled": true
+    },
+    {
+      "id": "tr_money_stack_counter",
+      "name": "Money stack counter",
+      "pack": "global_trending",
+      "category": "data_finance",
+      "engine": "DataHudEngine",
+      "triggers": [
+        "salary",
+        "valuation",
+        "deal",
+        "profit",
+        "worth",
+        "revenue",
+        "rupees"
+      ],
+      "description": "Emerald currency counter ticks up with subtle golden glow pulse.",
+      "enabled": true
+    },
+    {
+      "id": "tr_progress_pill_bar",
+      "name": "Progress pill bar",
+      "pack": "global_trending",
+      "category": "data_finance",
+      "engine": "DataHudEngine",
+      "triggers": [
+        "progress",
+        "target",
+        "complete",
+        "loading",
+        "percent"
+      ],
+      "description": "Liquid-fill rounded glass progress bar with percentage callout.",
+      "enabled": true
+    },
+    {
+      "id": "tr_radar_spider_stats",
+      "name": "Radar spider stats",
+      "pack": "global_trending",
+      "category": "data_finance",
+      "engine": "DataHudEngine",
+      "triggers": [
+        "specs",
+        "stats",
+        "skills",
+        "attributes",
+        "rating"
+      ],
+      "description": "Hexagonal gaming/analytics spider chart expands across 5 axes.",
+      "enabled": true
+    },
+    {
+      "id": "tr_calendar_date_flip",
+      "name": "Calendar date flip",
+      "pack": "global_trending",
+      "category": "data_finance",
+      "engine": "DataHudEngine",
+      "triggers": [
+        "date",
+        "day",
+        "month",
+        "year",
+        "deadline",
+        "2026",
+        "2027"
+      ],
+      "description": "3D calendar page flips rapidly to land on exact historic date.",
+      "enabled": true
+    },
+    {
+      "id": "tr_leaderboard_rank_slide",
+      "name": "Leaderboard rank slide",
+      "pack": "global_trending",
+      "category": "data_finance",
+      "engine": "DataHudEngine",
+      "triggers": [
+        "rank",
+        "number 1",
+        "leaderboard",
+        "table",
+        "ipl",
+        "standings"
+      ],
+      "description": "Glass ranking rows slide in sequentially highlighting #1 spot.",
+      "enabled": true
+    },
+    {
+      "id": "tr_heat_meter_scale",
+      "name": "Heat meter scale",
+      "pack": "global_trending",
+      "category": "data_finance",
+      "engine": "DataHudEngine",
+      "triggers": [
+        "risk",
+        "danger",
+        "level",
+        "tension",
+        "severity",
+        "hot"
+      ],
+      "description": "Gradient green-to-red horizontal meter indicator slides to level.",
+      "enabled": true
+    },
+    {
+      "id": "tr_roi_multiplier_badge",
+      "name": "ROI multiplier badge",
+      "pack": "global_trending",
+      "category": "data_finance",
+      "engine": "DataHudEngine",
+      "triggers": [
+        "2x",
+        "5x",
+        "10x",
+        "return",
+        "roi",
+        "profit",
+        "jump"
+      ],
+      "description": "Bold glowing 10X multiplier pill pops with upward arrow.",
+      "enabled": true
+    },
+    {
+      "id": "tr_price_tag_slash",
+      "name": "Price tag slash",
+      "pack": "global_trending",
+      "category": "data_finance",
+      "engine": "DataHudEngine",
+      "triggers": [
+        "discount",
+        "cheaper",
+        "cost",
+        "dropped",
+        "budget",
+        "free"
+      ],
+      "description": "Old price gets animated red strikethrough while new figure pops.",
+      "enabled": true
+    },
+    {
+      "id": "tr_percentage_fill_bottle",
+      "name": "Percentage fill meter",
+      "pack": "global_trending",
+      "category": "data_finance",
+      "engine": "DataHudEngine",
+      "triggers": [
+        "capacity",
+        "energy",
+        "battery",
+        "fuel",
+        "reserve"
+      ],
+      "description": "Vertical glass cylinder fills with glowing liquid to target %.",
+      "enabled": true
+    },
+    {
+      "id": "tr_funnel_conversion_drop",
+      "name": "Funnel conversion drop",
+      "pack": "global_trending",
+      "category": "data_finance",
+      "engine": "DataHudEngine",
+      "triggers": [
+        "funnel",
+        "business",
+        "sales",
+        "customers",
+        "strategy"
+      ],
+      "description": "Tiered glowing funnel layers highlight conversion drop-off.",
+      "enabled": true
+    },
+    {
+      "id": "tr_whip_pan_blur",
+      "name": "Whip pan blur",
+      "pack": "global_trending",
+      "category": "camera_pro",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "fast",
+        "switch",
+        "suddenly",
+        "meanwhile",
+        "next"
+      ],
+      "description": "High-speed horizontal slide with directional motion blur.",
+      "enabled": true
+    },
+    {
+      "id": "tr_crash_zoom_impact",
+      "name": "Crash zoom impact",
+      "pack": "global_trending",
+      "category": "camera_pro",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "shock",
+        "suddenly",
+        "boom",
+        "twist",
+        "breaking"
+      ],
+      "description": "Ultra-fast exponential zoom-in landing cleanly on beat hit.",
+      "enabled": true
+    },
+    {
+      "id": "tr_dolly_zoom_vertigo",
+      "name": "Dolly zoom (Vertigo)",
+      "pack": "global_trending",
+      "category": "camera_pro",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "unreal",
+        "twist",
+        "tension",
+        "realize",
+        "shocking"
+      ],
+      "description": "Background expands while foreground tightens for cinematic dread.",
+      "enabled": true
+    },
+    {
+      "id": "tr_dutch_tilt_tension",
+      "name": "Dutch tilt tension",
+      "pack": "global_trending",
+      "category": "camera_pro",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "chaos",
+        "crisis",
+        "scandal",
+        "war",
+        "danger"
+      ],
+      "description": "Subtle 6-degree tilted camera angle adding investigative unease.",
+      "enabled": true
+    },
+    {
+      "id": "tr_handheld_micro_shake",
+      "name": "Handheld micro-shake",
+      "pack": "global_trending",
+      "category": "camera_pro",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "live",
+        "action",
+        "battle",
+        "stadium",
+        "raw"
+      ],
+      "description": "Organic procedural Perlin camera drift mimicking real handheld lens.",
+      "enabled": true
+    },
+    {
+      "id": "tr_3d_parallax_depth",
+      "name": "3D parallax depth",
+      "pack": "global_trending",
+      "category": "camera_pro",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "cinematic",
+        "scene",
+        "story",
+        "epic",
+        "landscape"
+      ],
+      "description": "Foreground card and blurred backdrop move at opposite speeds.",
+      "enabled": true
+    },
+    {
+      "id": "tr_film_burn_flash",
+      "name": "Film burn flash",
+      "pack": "global_trending",
+      "category": "camera_pro",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "memory",
+        "flashback",
+        "era",
+        "cinema",
+        "transition"
+      ],
+      "description": "Warm amber/orange analog film light burn sweeps across cut.",
+      "enabled": true
+    },
+    {
+      "id": "tr_light_leak_wipe",
+      "name": "Light leak wipe",
+      "pack": "global_trending",
+      "category": "camera_pro",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "dream",
+        "success",
+        "future",
+        "golden",
+        "glow"
+      ],
+      "description": "Soft prismatic golden light streak glides across frame.",
+      "enabled": true
+    },
+    {
+      "id": "tr_iris_circle_reveal",
+      "name": "Iris circle reveal",
+      "pack": "global_trending",
+      "category": "camera_pro",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "reveal",
+        "spotlight",
+        "open",
+        "focus",
+        "hero"
+      ],
+      "description": "Circular clip-path expands from center to reveal full scene.",
+      "enabled": true
+    },
+    {
+      "id": "tr_diagonal_slice_wipe",
+      "name": "Diagonal slice wipe",
+      "pack": "global_trending",
+      "category": "camera_pro",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "versus",
+        "shift",
+        "action",
+        "sport",
+        "fast"
+      ],
+      "description": "Angled geometric mask slices diagonally across frame.",
+      "enabled": true
+    },
+    {
+      "id": "tr_shutter_blink_cut",
+      "name": "Shutter blink cut",
+      "pack": "global_trending",
+      "category": "camera_pro",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "camera",
+        "snapshot",
+        "moment",
+        "captured",
+        "photo"
+      ],
+      "description": "Crisp DSLR camera shutter blink with brief white exposure flash.",
+      "enabled": true
+    },
+    {
+      "id": "tr_spin_whirl_transition",
+      "name": "Spin whirl transition",
+      "pack": "global_trending",
+      "category": "camera_pro",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "flip",
+        "turnaround",
+        "twist",
+        "rebound",
+        "comeback"
+      ],
+      "description": "Smooth 90-degree rotational momentum snap into frame.",
+      "enabled": true
+    },
+    {
+      "id": "tr_grid_mosaic_zoom",
+      "name": "Grid mosaic zoom",
+      "pack": "global_trending",
+      "category": "camera_pro",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "network",
+        "global",
+        "scale",
+        "many",
+        "matrix"
+      ],
+      "description": "3x3 tiled mosaic zooms smoothly into center hero frame.",
+      "enabled": true
+    },
+    {
+      "id": "tr_freeze_frame_cutout",
+      "name": "Freeze frame cutout",
+      "pack": "global_trending",
+      "category": "camera_pro",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "hero",
+        "player",
+        "leader",
+        "pause",
+        "highlight"
+      ],
+      "description": "Moment freezes with crisp white sticker outline pop around subject.",
+      "enabled": true
+    },
+    {
+      "id": "tr_speed_ramp_pulse",
+      "name": "Speed ramp pulse",
+      "pack": "global_trending",
+      "category": "camera_pro",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "accelerate",
+        "boost",
+        "fast",
+        "sprint",
+        "launch"
+      ],
+      "description": "Rhythmic scale/blur velocity surge synced to scene start.",
+      "enabled": true
+    },
+    {
+      "id": "tr_card_flip_3d_y",
+      "name": "3D card flip",
+      "pack": "global_trending",
+      "category": "camera_pro",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "flip",
+        "reverse",
+        "secret",
+        "other side",
+        "truth"
+      ],
+      "description": "Full 180-degree CSS 3D Y-axis card flip revealing visual.",
+      "enabled": true
+    },
+    {
+      "id": "tr_cube_rotate_3d",
+      "name": "3D cube rotate",
+      "pack": "global_trending",
+      "category": "camera_pro",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "dimension",
+        "next",
+        "shift",
+        "angle",
+        "perspective"
+      ],
+      "description": "Perspective 3D cube face rotation between scenes.",
+      "enabled": true
+    },
+    {
+      "id": "tr_page_curl_turn",
+      "name": "Page curl turn",
+      "pack": "global_trending",
+      "category": "camera_pro",
+      "engine": "CameraMotionEngine",
+      "triggers": [
+        "chapter",
+        "story",
+        "book",
+        "history",
+        "record"
+      ],
+      "description": "Clean diagonal shadow sweep simulating turning an editorial page.",
+      "enabled": true
+    },
+    {
+      "id": "tr_vhs_90s_tracking",
+      "name": "VHS 90s tracking",
+      "pack": "global_trending",
+      "category": "vfx_grades",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "1990",
+        "retro",
+        "old",
+        "classic",
+        "nostalgia",
+        "tape"
+      ],
+      "description": "Retro 90s camcorder scanlines, REC blinking dot, and date stamp.",
+      "enabled": true
+    },
+    {
+      "id": "tr_crt_scanlines_glow",
+      "name": "CRT scanlines glow",
+      "pack": "global_trending",
+      "category": "vfx_grades",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "computer",
+        "tech",
+        "vintage",
+        "monitor",
+        "gaming"
+      ],
+      "description": "Fine horizontal phosphor scanlines with subtle curved vignette.",
+      "enabled": true
+    },
+    {
+      "id": "tr_rgb_chromatic_split",
+      "name": "RGB chromatic split",
+      "pack": "global_trending",
+      "category": "vfx_grades",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "glitch",
+        "shock",
+        "cyber",
+        "error",
+        "impact"
+      ],
+      "description": "Cyan/red chromatic aberration channel separation pulse.",
+      "enabled": true
+    },
+    {
+      "id": "tr_halftone_comic_dots",
+      "name": "Halftone comic dots",
+      "pack": "global_trending",
+      "category": "vfx_grades",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "comic",
+        "pop",
+        "graphic",
+        "bold",
+        "hero"
+      ],
+      "description": "Pop-art dotted halftone overlay texture with punchy contrast.",
+      "enabled": true
+    },
+    {
+      "id": "tr_film_grain_35mm",
+      "name": "35mm film grain",
+      "pack": "global_trending",
+      "category": "vfx_grades",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "documentary",
+        "cinema",
+        "film",
+        "movie",
+        "raw"
+      ],
+      "description": "Organic 35mm cinema grain and letterbox matte finish.",
+      "enabled": true
+    },
+    {
+      "id": "tr_halation_red_bloom",
+      "name": "Halation red bloom",
+      "pack": "global_trending",
+      "category": "vfx_grades",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "fire",
+        "cinema",
+        "dramatic",
+        "night",
+        "lights"
+      ],
+      "description": "Warm filmic highlight bloom around bright edges.",
+      "enabled": true
+    },
+    {
+      "id": "tr_duotone_cyberpunk",
+      "name": "Duotone cyberpunk",
+      "pack": "global_trending",
+      "category": "vfx_grades",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "ai",
+        "future",
+        "cyber",
+        "tech",
+        "neon"
+      ],
+      "description": "Electric cyan and magenta high-contrast stylized grade.",
+      "enabled": true
+    },
+    {
+      "id": "tr_teal_orange_cinema",
+      "name": "Teal & orange cinema",
+      "pack": "global_trending",
+      "category": "vfx_grades",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "blockbuster",
+        "movie",
+        "action",
+        "epic",
+        "hero"
+      ],
+      "description": "Hollywood teal shadows with warm skin-tone highlights.",
+      "enabled": true
+    },
+    {
+      "id": "tr_noir_high_contrast_bw",
+      "name": "Noir high-contrast B&W",
+      "pack": "global_trending",
+      "category": "vfx_grades",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "crime",
+        "scam",
+        "dark",
+        "history",
+        "tragedy"
+      ],
+      "description": "Deep monochrome noir grade with crisp silver highlights.",
+      "enabled": true
+    },
+    {
+      "id": "tr_sepia_archive_grade",
+      "name": "Sepia archive grade",
+      "pack": "global_trending",
+      "category": "vfx_grades",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "ancient",
+        "colonial",
+        "old",
+        "1947",
+        "heritage"
+      ],
+      "description": "Warm archival sepia tone with subtle aged border vignette.",
+      "enabled": true
+    },
+    {
+      "id": "tr_matrix_code_rain",
+      "name": "Matrix code rain",
+      "pack": "global_trending",
+      "category": "vfx_grades",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "algorithm",
+        "code",
+        "ai",
+        "data",
+        "matrix",
+        "crypto"
+      ],
+      "description": "Falling translucent digital glyph streams behind foreground.",
+      "enabled": true
+    },
+    {
+      "id": "tr_pixelate_censor_bar",
+      "name": "Pixelate censor bar",
+      "pack": "global_trending",
+      "category": "vfx_grades",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "secret",
+        "banned",
+        "hidden",
+        "scandal",
+        "censored"
+      ],
+      "description": "Animated mosaic pixel strip masks sensitive area before reveal.",
+      "enabled": true
+    },
+    {
+      "id": "tr_night_vision_green",
+      "name": "Night vision green",
+      "pack": "global_trending",
+      "category": "vfx_grades",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "military",
+        "stealth",
+        "operation",
+        "night",
+        "special forces"
+      ],
+      "description": "NVG tactical green tint with crosshair telemetry overlay.",
+      "enabled": true
+    },
+    {
+      "id": "tr_thermal_infrared_cam",
+      "name": "Thermal infrared cam",
+      "pack": "global_trending",
+      "category": "vfx_grades",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "missile",
+        "heat",
+        "radar",
+        "drone",
+        "strike"
+      ],
+      "description": "Infrared heat-signature false-color grade with HUD reticle.",
+      "enabled": true
+    },
+    {
+      "id": "tr_anamorphic_lens_flare",
+      "name": "Anamorphic lens flare",
+      "pack": "global_trending",
+      "category": "vfx_grades",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "space",
+        "isro",
+        "rocket",
+        "launch",
+        "sci-fi"
+      ],
+      "description": "Horizontal blue sci-fi anamorphic light streak sweep.",
+      "enabled": true
+    },
+    {
+      "id": "tr_vignette_heartbeat",
+      "name": "Vignette heartbeat",
+      "pack": "global_trending",
+      "category": "vfx_grades",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "tension",
+        "thriller",
+        "clutch",
+        "final",
+        "pressure"
+      ],
+      "description": "Rhythmic darkening edge pulse synced to dramatic suspense.",
+      "enabled": true
+    },
+    {
+      "id": "tr_paper_wrinkle_overlay",
+      "name": "Paper wrinkle texture",
+      "pack": "global_trending",
+      "category": "vfx_grades",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "collage",
+        "editorial",
+        "story",
+        "art",
+        "vintage"
+      ],
+      "description": "Tactile animated stop-motion crinkled paper texture overlay.",
+      "enabled": true
+    },
+    {
+      "id": "tr_glass_prism_refraction",
+      "name": "Glass prism refraction",
+      "pack": "global_trending",
+      "category": "vfx_grades",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "luxury",
+        "apple",
+        "glass",
+        "modern",
+        "design"
+      ],
+      "description": "Frosted glass refraction edges with subtle rainbow dispersion.",
+      "enabled": true
+    },
+    {
+      "id": "tr_audio_waveform_visualizer",
+      "name": "Audio waveform visualizer",
+      "pack": "global_trending",
+      "category": "vfx_grades",
+      "engine": "GradeAndVfxEngine",
+      "triggers": [
+        "voice",
+        "music",
+        "speech",
+        "podcast",
+        "sound",
+        "roar"
+      ],
+      "description": "Reactive glowing frequency bars pulsing cleanly along bottom.",
+      "enabled": true
+    }
+  ]
+}

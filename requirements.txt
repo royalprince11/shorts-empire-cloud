@@ -1,0 +1,27 @@
+# ₹0-Budget Shorts & Reels Empire Requirements
+# Ultra-lightweight, runs smoothly on 8GB RAM laptops
+fastapi>=0.110.0
+uvicorn>=0.28.0
+pydantic>=2.6.0
+aiofiles>=23.2.1
+httpx>=0.27.0
+python-dotenv>=1.0.1
+static-ffmpeg>=2.5
+numpy>=1.26.0
+opencv-contrib-python>=4.9.0
+pillow>=10.0.0
+edge-tts>=7.0.0
+google-genai>=2.0.0
+six>=1.17.0
+kaggle>=2.2.5
+trafilatura>=2.0.0
+ddgs>=9.0.0
+yt-dlp>=2025.0.0
+beautifulsoup4>=4.12.0
+rembg>=2.0.59
+onnxruntime>=1.18.0
+scenedetect>=0.6.4
+faster-whisper>=1.1.0
+google-api-python-client>=2.100.0
+google-auth-oauthlib>=1.2.0
+google-auth-httplib2>=0.2.0

@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Empire Studio — Creator Production Workspace</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Text', 'Segoe UI', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/static/css/styles.css?v=12">
+</head>
+<body class="bg-[#09090b] text-zinc-100 min-h-screen flex antialiased overflow-x-hidden selection:bg-zinc-200 selection:text-zinc-950">
+
+  <!-- Mobile Drawer Backdrop -->
+  <div id="mobileDrawerBackdrop" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-40 lg:hidden"></div>
+
+  <!-- ========================================================================= -->
+  <!-- SIDEBAR NAVIGATION (FIXED ON DESKTOP, DRAWER ON TABLET/MOBILE)            -->
+  <!-- ========================================================================= -->
+  <aside id="studioSidebar" class="fixed inset-y-0 left-0 z-50 w-72 lg:w-[252px] transform -translate-x-full lg:translate-x-0 lg:static bg-[#0b0b0e] border-r border-white/[0.08] flex flex-col justify-between p-4 flex-shrink-0 min-h-screen transition-transform duration-200 ease-out">
+    <div class="space-y-5">
+      <!-- Monochrome Brand Header -->
+      <div class="flex items-center justify-between px-1.5 pt-1">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-[#18181b] border border-white/[0.12] flex items-center justify-center">
+            <i data-lucide="film" class="w-4 h-4 text-zinc-100"></i>
+          </div>
+          <div>
+            <div class="text-xs font-semibold tracking-tight text-zinc-100 flex items-center gap-1.5">
+              <span>Empire Studio</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/[0.06] text-zinc-300 border border-white/[0.08] font-mono">v2</span>
+            </div>
+            <p class="text-[11px] text-zinc-500">Shorts &amp; Reels Engine</p>
+          </div>
+        </div>
+        <button id="btnCloseMobileMenu" type="button" aria-label="Close Menu" class="lg:hidden p-1.5 rounded-lg text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.06]">✕</button>
+      </div>
+
+      <!-- Active Channel Switcher (Syncs entire Studio) -->
+      <div class="p-3 rounded-xl bg-[#111114] border border-white/[0.08] space-y-2">
+        <div class="flex items-center justify-between">
+          <label for="activeChannelSelect" class="text-[10px] font-medium uppercase tracking-wider text-zinc-500">Active Channel</label>
+          <span id="activeChannelNichePill" class="text-[10px] font-mono text-zinc-400 truncate max-w-[115px]">--</span>
+        </div>
+        <div class="relative">
+          <select id="activeChannelSelect" class="studio-input w-full text-xs text-zinc-100 px-3 py-2 pr-8 font-medium appearance-none cursor-pointer">
+            <option value="channel_01">Loading channels...</option>
+          </select>
+          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-zinc-400">
+            <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Synced Studio Sections -->
+      <nav class="space-y-1">
+        <button id="nav-create" data-target="view-create" class="nav-item active w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-zinc-100 bg-white/[0.08] border border-white/[0.08] transition">
+          <i data-lucide="plus-square" class="w-4 h-4 text-zinc-100"></i>
+          <span class="nav-label">Studio</span>
+        </button>
+
+        <button id="nav-schedule-queue" data-target="view-schedule-queue" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-zinc-400 border border-transparent hover:text-zinc-100 hover:bg-white/[0.04] transition">
+          <i data-lucide="layers" class="w-4 h-4 text-zinc-400"></i>
+          <span class="nav-label">Queue &amp; Schedule</span>
+          <span id="sidebarQueueBadge" class="ml-auto font-mono tabular text-[10px] px-1.5 py-0.5 rounded bg-white/[0.05] text-zinc-400 border border-white/[0.08]">0</span>
+        </button>
+
+        <button id="nav-channels" data-target="view-channels" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-zinc-400 border border-transparent hover:text-zinc-100 hover:bg-white/[0.04] transition">
+          <i data-lucide="tv-2" class="w-4 h-4 text-zinc-400"></i>
+          <span class="nav-label">Channels</span>
+        </button>
+
+        <button id="nav-library" data-target="view-library" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-zinc-400 border border-transparent hover:text-zinc-100 hover:bg-white/[0.04] transition">
+          <i data-lucide="folder-open" class="w-4 h-4 text-zinc-400"></i>
+          <span class="nav-label">Library</span>
+        </button>
+
+        <button id="nav-publish-analytics" data-target="view-publish-analytics" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-zinc-400 border border-transparent hover:text-zinc-100 hover:bg-white/[0.04] transition">
+          <i data-lucide="bar-chart-2" class="w-4 h-4 text-zinc-400"></i>
+          <span class="nav-label">Publish &amp; Analytics</span>
+        </button>
+
+        <button id="nav-settings" data-target="view-settings" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-zinc-400 border border-transparent hover:text-zinc-100 hover:bg-white/[0.04] transition">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4 text-zinc-400"></i>
+          <span class="nav-label">Settings</span>
+        </button>
+
+        <button id="nav-engine-health" data-target="view-engine-health" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-zinc-400 border border-transparent hover:text-zinc-100 hover:bg-white/[0.04] transition">
+          <i data-lucide="activity" class="w-4 h-4 text-zinc-400"></i>
+          <span class="nav-label">Engine Health</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Compact Telemetry Footer -->
+    <div class="pt-4 border-t border-white/[0.06] space-y-1.5 text-[11px]">
+      <div class="px-2.5 py-1.5 rounded-lg bg-[#111114] border border-white/[0.06] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full dot-live"></span>
+          <span class="text-zinc-400">Local Engine</span>
+        </div>
+        <span class="font-mono text-[10px] text-emerald-400">ONLINE</span>
+      </div>
+      <div id="sidebarKaggleCard" class="px-2.5 py-1.5 rounded-lg bg-[#111114] border border-white/[0.06] flex items-center justify-between cursor-pointer hover:border-white/[0.15] transition">
+        <div class="flex items-center gap-2">
+          <span id="sidebarKaggleDot" class="w-1.5 h-1.5 rounded-full bg-zinc-500"></span>
+          <span class="text-zinc-400">Kaggle GPU</span>
+        </div>
+        <span id="sidebarKaggleStatus" class="font-mono text-[10px] text-zinc-400">CHECKING</span>
+      </div>
+      <div id="sidebarTrendsCard" class="px-2.5 py-1.5 rounded-lg bg-[#111114] border border-white/[0.06] flex items-center justify-between cursor-pointer hover:border-white/[0.15] transition">
+        <div class="flex items-center gap-2">
+          <span id="sidebarTrendsDot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+          <span class="text-zinc-400">Trend Radar</span>
+        </div>
+        <span id="sidebarTrendsStatus" class="font-mono tabular text-[10px] text-amber-400">SYNCING</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================= -->
+  <!-- MAIN WORKSPACE CANVAS                                                     -->
+  <!-- ========================================================================= -->
+  <main class="flex-1 flex flex-col min-w-0 min-h-screen overflow-y-auto pb-24 lg:pb-10">
+
+    <!-- Minimal Sticky Top Header -->
+    <header class="bg-[#09090b]/90 backdrop-blur-md border-b border-white/[0.08] px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3 sticky top-0 z-30">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="btnMobileMenu" type="button" aria-label="Open Navigation" class="lg:hidden p-2 rounded-lg bg-[#18181b] border border-white/[0.10] text-zinc-200 hover:bg-zinc-800 shrink-0">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+        <h2 id="currentViewTitle" class="text-sm font-semibold text-zinc-100 tracking-tight truncate">Studio</h2>
+        <span class="hidden sm:inline text-zinc-700">/</span>
+        <span id="headerActiveStatus" class="hidden sm:inline text-xs font-mono tabular text-zinc-400 truncate">Ready</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="headerChannelBadge" class="text-[11px] px-2.5 py-1 rounded-md bg-[#111114] border border-white/[0.08] text-zinc-300 font-medium truncate max-w-[180px] sm:max-w-xs">
+          Loading...
+        </span>
+      </div>
+    </header>
+
+    <div class="p-4 sm:p-6 lg:p-8 flex-1 max-w-6xl mx-auto w-full space-y-6">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: STUDIO (COMPOSER + AUTO-SUGGEST + LIVE HOURLY TRENDS)    -->
+      <!-- =================================================================== -->
+      <section id="view-create" class="view-panel space-y-6">
+
+        <!-- Command Composer -->
+        <div class="studio-panel p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-semibold text-zinc-100 tracking-tight">Command Composer</h3>
+              <p id="studioDefaultsBanner" class="text-xs text-zinc-400 mt-0.5 tabular">
+                Hinglish • 45-55s • Energetic +15% • Bold Kinetic
+              </p>
+            </div>
+            <div class="flex items-center gap-2 self-start sm:self-center">
+              <button id="btnGoToSettingsFromStudio" type="button" class="studio-btn-ghost px-2.5 py-1.5 text-[11px]">Defaults ↗</button>
+              <select id="createStyleSelect" aria-label="Production Mode" class="studio-input px-3 py-1.5 text-xs text-zinc-200 cursor-pointer">
+                <option value="smart_hybrid" selected>Mode: Smart Hybrid Mix</option>
+                <option value="pure_documentary">Mode: Pure Documentary</option>
+                <option value="pure_3d_explainer">Mode: Pure 3D Explainer</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Topic Input + Auto-Suggest Button -->
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1">
+              <input type="text" id="createTopicInput" placeholder="Enter topic or headline (e.g. India semiconductor packaging strategy)..." class="studio-input w-full px-4 py-2.5 text-sm pr-9">
+              <button id="btnClearCreateTopic" type="button" aria-label="Clear topic" class="hidden absolute right-3 top-2.5 text-xs text-zinc-500 hover:text-zinc-200">✕</button>
+            </div>
+            <button id="btnAutoSuggestTopic" type="button" class="studio-btn-secondary px-4 py-2.5 text-xs whitespace-nowrap">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-zinc-300"></i>
+              <span>Auto-Suggest for This Channel</span>
+            </button>
+          </div>
+
+          <!-- 5 Niche Suggestions Panel (Populated via GET /api/trends/suggest) -->
+          <div id="channelSuggestionsPanel" class="hidden p-3.5 rounded-xl bg-[#0d0d10] border border-white/[0.08] space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-[11px] font-medium text-zinc-300 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span id="channelSuggestionsHeading">Ready-to-shoot niche ideas for this channel</span>
+              </div>
+              <button id="btnCloseSuggestions" type="button" class="text-[11px] text-zinc-500 hover:text-zinc-200">Hide</button>
+            </div>
+            <div id="channelSuggestionsList" class="divide-y divide-white/[0.06]"></div>
+          </div>
+
+          <!-- 3 Primary Production Actions -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1 border-t border-white/[0.06]">
+            <div class="flex flex-wrap items-center gap-2.5 pt-2 lg:pt-0">
+              <button id="btnGenerateNow" type="button" class="studio-btn-primary px-4 py-2 text-xs">
+                <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                <span>Generate Now</span>
+              </button>
+              <button id="btnAddTopicToQueue" type="button" class="studio-btn-secondary px-4 py-2 text-xs">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>+ Add to Queue</span>
+              </button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <input type="datetime-local" id="createScheduleDatetime" class="studio-input px-3 py-2 text-xs font-mono tabular">
+              <button id="btnScheduleTopic" type="button" class="studio-btn-secondary px-3.5 py-2 text-xs whitespace-nowrap">
+                <i data-lucide="calendar" class="w-3.5 h-3.5 text-amber-400"></i>
+                <span>Schedule (IST)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Hourly Trends Radar -->
+        <div class="studio-panel p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h3 class="text-sm font-semibold text-zinc-100 tracking-tight">Live Hourly Trends</h3>
+              <span id="createTrendsAgoBadge" class="text-[11px] font-mono tabular px-2 py-0.5 rounded bg-[#18181b] text-zinc-300 border border-white/[0.08]">
+                Loading...
+              </span>
+            </div>
+            <div class="flex items-center gap-2 self-start sm:self-center">
+              <button id="btnFilterRadarToChannel" type="button" class="studio-btn-ghost px-2.5 py-1.5 text-[11px]">
+                Match Channel Niche
+              </button>
+              <button id="btnRefreshTrends" type="button" class="studio-btn-secondary px-3 py-1.5 text-xs">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                <span>Refresh</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <div id="createCategoryBar" class="flex flex-wrap gap-1.5"></div>
+            <div id="createSubcategoryBar" class="hidden flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-white/[0.06]"></div>
+          </div>
+
+          <div id="createTrendsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div class="col-span-full py-10 text-center text-xs text-zinc-500 font-mono">Loading hourly trend radar...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: QUEUE & SCHEDULE                                         -->
+      <!-- =================================================================== -->
+      <section id="view-schedule-queue" class="view-panel hidden space-y-6">
+
+        <!-- Now Rendering & Queue -->
+        <div class="studio-panel p-5 sm:p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-semibold text-zinc-100 flex items-center gap-2">
+                <span>Now Rendering &amp; Queue</span>
+                <span id="queueStateBadge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#18181b] text-zinc-300 border border-white/[0.08]">IDLE</span>
+              </h3>
+              <p id="queueStatsSummary" class="text-xs text-zinc-500 mt-0.5 font-mono tabular">0 active • 0 queued • 0 completed</p>
+            </div>
+            <button id="btnRefreshScheduleQueue" type="button" class="studio-btn-secondary px-3 py-1.5 text-xs self-start sm:self-center">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>Refresh</span>
+            </button>
+          </div>
+
+          <div id="queueActiveContainer" class="p-4 rounded-xl bg-[#0d0d10] border border-white/[0.08] text-xs text-zinc-400">
+            Queue is idle. Select Generate Now or + Add to Queue in Studio.
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Up Next</div>
+            <div id="queuePendingList" class="space-y-2"></div>
+          </div>
+
+          <div class="space-y-2 pt-3 border-t border-white/[0.06]">
+            <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Recent Runs</div>
+            <div id="queueRecentList" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Scheduled Posts (IST) -->
+        <div class="studio-panel p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-semibold text-zinc-100">Scheduled Posts (IST)</h3>
+              <p class="text-xs text-zinc-500 mt-0.5">Queued automatically when the IST timestamp arrives.</p>
+            </div>
+            <span id="scheduleServerClock" class="text-xs font-mono tabular text-zinc-400">--</span>
+          </div>
+          <div id="scheduledJobsList" class="space-y-2"></div>
+        </div>
+
+        <!-- Active Auto-Pilot Rules -->
+        <div class="studio-panel p-5 sm:p-6 space-y-4">
+          <div>
+            <h3 class="text-sm font-semibold text-zinc-100">Active Auto-Pilot Rules</h3>
+            <p class="text-xs text-zinc-500 mt-0.5">Daily IST automation synced with each channel's niche &amp; style.</p>
+          </div>
+          <div id="autopilotRulesList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: CHANNELS (DIRECTORY + DEDICATED PER-CHANNEL HUB)         -->
+      <!-- =================================================================== -->
+      <section id="view-channels" class="view-panel hidden space-y-5">
+
+        <!-- Channels Grid Directory -->
+        <div id="channelsListSection" class="space-y-5">
+          <div class="studio-panel p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-semibold text-zinc-100">Channels Directory</h3>
+              <p class="text-xs text-zinc-400 mt-0.5">Select a channel to manage Ready/Posted videos, captions, URLs, schedules, and Auto-Pilot.</p>
+            </div>
+            <button id="btnOpenNewChannelModal" type="button" class="studio-btn-primary px-3.5 py-2 text-xs self-start sm:self-center">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>New Channel</span>
+            </button>
+          </div>
+
+          <div id="channelsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </div>
+
+        <!-- Dedicated Channel Hub -->
+        <div id="channelDetailSection" class="hidden space-y-6">
+          <div class="studio-panel p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/[0.06]">
+              <div class="flex items-center gap-3 min-w-0">
+                <button id="btnBackToChannels" type="button" class="studio-btn-secondary px-3 py-1.5 text-xs shrink-0">← All Channels</button>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h3 id="chHubName" class="text-base font-semibold text-zinc-100 truncate">Channel Name</h3>
+                    <span id="chHubNicheBadge" class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#18181b] text-zinc-300 border border-white/[0.08]">Niche</span>
+                    <span id="chHubAutopilotBadge" class="px-2 py-0.5 rounded text-[10px] font-mono tabular bg-[#18181b] text-zinc-400 border border-white/[0.08]">AUTO-PILOT OFF</span>
+                  </div>
+                  <p id="chHubHandle" class="text-xs font-mono text-zinc-500 mt-0.5 truncate">--</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button id="btnChHubGenerateNow" type="button" class="studio-btn-primary px-3.5 py-2 text-xs">Generate Now</button>
+                <button id="btnChHubQueueNow" type="button" class="studio-btn-secondary px-3.5 py-2 text-xs">+ Queue</button>
+                <button id="btnChHubSchedule" type="button" class="studio-btn-secondary px-3.5 py-2 text-xs">Schedule</button>
+              </div>
+            </div>
+
+            <!-- 4 Overview Metrics -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-[#0d0d10] border border-white/[0.06]">
+                <div class="text-[10px] uppercase tracking-wider text-zinc-500">Ready Videos</div>
+                <div id="chHubReadyCount" class="text-lg font-semibold text-emerald-400 tabular mt-0.5">0</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[#0d0d10] border border-white/[0.06]">
+                <div class="text-[10px] uppercase tracking-wider text-zinc-500">Posted Videos</div>
+                <div id="chHubPostedCount" class="text-lg font-semibold text-zinc-100 tabular mt-0.5">0</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[#0d0d10] border border-white/[0.06]">
+                <div class="text-[10px] uppercase tracking-wider text-zinc-500">Last Post</div>
+                <div id="chHubLastPost" class="text-xs font-mono tabular text-zinc-300 mt-1 truncate">No posts yet</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[#0d0d10] border border-white/[0.06]">
+                <div class="text-[10px] uppercase tracking-wider text-zinc-500">Next Scheduled</div>
+                <div id="chHubNextSched" class="text-xs font-mono tabular text-amber-400 mt-1 truncate">Not scheduled</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grouped Channel Videos -->
+          <div class="studio-panel p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <h4 class="text-sm font-semibold text-zinc-100">Channel Videos &amp; Captions</h4>
+              <div id="chVideoGroupTabs" class="flex flex-wrap gap-1.5">
+                <button type="button" data-group="ready" class="ch-vid-tab studio-subchip active px-3 py-1.5 text-xs">Ready to Post (<span id="chTabReadyNum" class="tabular">0</span>)</button>
+                <button type="button" data-group="scheduled" class="ch-vid-tab studio-subchip px-3 py-1.5 text-xs">Scheduled (<span id="chTabSchedNum" class="tabular">0</span>)</button>
+                <button type="button" data-group="posted" class="ch-vid-tab studio-subchip px-3 py-1.5 text-xs">Posted (<span id="chTabPostedNum" class="tabular">0</span>)</button>
+              </div>
+            </div>
+            <div id="chHubVideosList" class="space-y-3"></div>
+          </div>
+
+          <!-- Upcoming Schedule + Channel Settings -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="studio-panel p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h4 class="text-sm font-semibold text-zinc-100">Upcoming Schedule</h4>
+                <button id="btnChHubAddSchedule" type="button" class="studio-btn-secondary px-3 py-1.5 text-xs">+ Schedule Video</button>
+              </div>
+              <div id="chHubScheduleList" class="space-y-2"></div>
+            </div>
+
+            <div class="studio-panel p-5 sm:p-6 space-y-4">
+              <h4 class="text-sm font-semibold text-zinc-100">Channel Settings &amp; Daily Auto-Pilot</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div>
+                  <label class="block text-[10px] uppercase tracking-wider text-zinc-500 mb-1">Channel Name</label>
+                  <input type="text" id="chEditName" class="studio-input w-full px-3 py-2 text-xs">
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase tracking-wider text-zinc-500 mb-1">YouTube / IG Handle</label>
+                  <input type="text" id="chEditHandle" placeholder="@ChannelHandle" class="studio-input w-full px-3 py-2 text-xs font-mono">
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase tracking-wider text-zinc-500 mb-1">Category</label>
+                  <select id="chEditCategory" class="studio-input w-full px-3 py-2 text-xs cursor-pointer"></select>
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase tracking-wider text-zinc-500 mb-1">Sub-Category</label>
+                  <select id="chEditSubcategory" class="studio-input w-full px-3 py-2 text-xs cursor-pointer"></select>
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase tracking-wider text-zinc-500 mb-1">Default Language</label>
+                  <select id="chEditLanguage" class="studio-input w-full px-3 py-2 text-xs cursor-pointer">
+                    <option value="Hinglish">Hinglish (Hindi + English)</option>
+                    <option value="Hindi">Pure Hindi</option>
+                    <option value="English">English</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase tracking-wider text-zinc-500 mb-1">Production Mode</label>
+                  <select id="chEditVisualStyle" class="studio-input w-full px-3 py-2 text-xs cursor-pointer">
+                    <option value="smart_hybrid">Smart Hybrid Mix</option>
+                    <option value="pure_documentary">Pure Documentary</option>
+                    <option value="pure_3d_explainer">Pure 3D Explainer</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[10px] uppercase tracking-wider text-zinc-500 mb-1">Tone &amp; Style</label>
+                  <input type="text" id="chEditTone" class="studio-input w-full px-3 py-2 text-xs">
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[10px] uppercase tracking-wider text-zinc-500 mb-1">Default Hashtags / CTA</label>
+                  <input type="text" id="chEditHashtags" placeholder="#Shorts #Reels #Documentary" class="studio-input w-full px-3 py-2 text-xs font-mono">
+                </div>
+                <label class="flex items-center justify-between p-2.5 rounded-lg bg-[#0d0d10] border border-white/[0.08] cursor-pointer">
+                  <span class="font-medium text-zinc-200">24x7 Auto-Pilot</span>
+                  <input type="checkbox" id="chEditAutopilotEnabled" class="w-4 h-4 accent-zinc-100 cursor-pointer">
+                </label>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[10px] uppercase tracking-wider text-zinc-500 mb-1">Videos / Day</label>
+                    <select id="chEditVideosPerDay" class="studio-input w-full px-2.5 py-2 text-xs cursor-pointer">
+                      <option value="1">1 / day</option>
+                      <option value="2">2 / day</option>
+                      <option value="3">3 / day</option>
+                      <option value="4">4 / day</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] uppercase tracking-wider text-zinc-500 mb-1">IST Slot</label>
+                    <input type="time" id="chEditAutopilotTime" value="18:00" class="studio-input w-full px-2.5 py-2 text-xs font-mono tabular">
+                  </div>
+                </div>
+              </div>
+              <div class="flex justify-end pt-1">
+                <button id="btnSaveChannelWorkspace" type="button" class="studio-btn-primary px-4 py-2 text-xs">Save Channel Settings</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: LIBRARY                                                  -->
+      <!-- =================================================================== -->
+      <section id="view-library" class="view-panel hidden space-y-5">
+        <div class="studio-panel p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <h3 class="text-sm font-semibold text-zinc-100">Video Library</h3>
+            <span id="libraryTotalCount" class="text-[11px] font-mono tabular px-2 py-0.5 rounded bg-[#18181b] text-zinc-300 border border-white/[0.08]">0 Videos</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <input type="text" id="librarySearchInput" placeholder="Search topic..." class="studio-input px-3 py-1.5 text-xs flex-1 sm:w-48">
+            <select id="libraryChannelFilter" class="studio-input px-3 py-1.5 text-xs text-zinc-200 cursor-pointer">
+              <option value="ALL">All Channels</option>
+            </select>
+            <select id="libraryStatusFilter" class="studio-input px-3 py-1.5 text-xs text-zinc-200 cursor-pointer">
+              <option value="ALL">All Statuses</option>
+              <option value="ready">Ready to Post</option>
+              <option value="posted">Posted</option>
+              <option value="scheduled">Scheduled</option>
+            </select>
+            <button id="btnRefreshLibrary" type="button" class="studio-btn-secondary px-3 py-1.5 text-xs">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">Refresh</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="videoLibraryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: SETTINGS (SYNCED ACROSS ENTIRE APP)                      -->
+      <!-- =================================================================== -->
+      <section id="view-settings" class="view-panel hidden">
+        <div class="max-w-3xl space-y-4">
+
+          <!-- Production Defaults -->
+          <details open class="studio-panel p-5 sm:p-6">
+            <summary class="flex items-center justify-between gap-2 text-sm font-semibold text-zinc-100">
+              <span>Production Defaults (Applied to New Jobs)</span>
+              <i data-lucide="chevron-down" class="accordion-chevron w-4 h-4 text-zinc-400 transition-transform"></i>
+            </summary>
+            <div class="pt-4 mt-4 border-t border-white/[0.06] grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+              <div>
+                <label class="block text-[10px] uppercase tracking-wider text-zinc-500 mb-1">Default Language</label>
+                <select id="prefDefaultLanguage" class="studio-input w-full px-3 py-2 text-xs cursor-pointer">
+                  <option value="Hinglish">Hinglish</option>
+                  <option value="Hindi">Hindi</option>
+                  <option value="English">English</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-wider text-zinc-500 mb-1">Target Duration</label>
+                <select id="prefTargetDuration" class="studio-input w-full px-3 py-2 text-xs cursor-pointer">
+                  <option value="35-45s">35–45s</option>
+                  <option value="45-55s">45–55s</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-wider text-zinc-500 mb-1">Voice Pace</label>
+                <select id="prefVoicePace" class="studio-input w-full px-3 py-2 text-xs cursor-pointer">
+                  <option value="Normal">Normal</option>
+                  <option value="Energetic +15%">Energetic +15%</option>
+                  <option value="Fast +20%">Fast +20%</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-wider text-zinc-500 mb-1">Subtitle Style</label>
+                <select id="prefSubtitleStyle" class="studio-input w-full px-3 py-2 text-xs cursor-pointer">
+                  <option value="Bold Kinetic">Bold Kinetic</option>
+                  <option value="Clean Minimal">Clean Minimal</option>
+                  <option value="Highlight Box">Highlight Box</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[10px] uppercase tracking-wider text-zinc-500 mb-1">Default Watermark / Brand Handle</label>
+                <input type="text" id="prefWatermark" placeholder="@EmpireStudio" class="studio-input w-full px-3 py-2 text-xs font-mono">
+              </div>
+            </div>
+          </details>
+
+          <!-- Automation & Storage -->
+          <details open class="studio-panel p-5 sm:p-6">
+            <summary class="flex items-center justify-between gap-2 text-sm font-semibold text-zinc-100">
+              <span>Automation &amp; Storage</span>
+              <i data-lucide="chevron-down" class="accordion-chevron w-4 h-4 text-zinc-400 transition-transform"></i>
+            </summary>
+            <div class="pt-4 mt-4 border-t border-white/[0.06] grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+              <div>
+                <label class="block text-[10px] uppercase tracking-wider text-zinc-500 mb-1">Timezone</label>
+                <select id="prefTimezone" class="studio-input w-full px-3 py-2 text-xs cursor-pointer">
+                  <option value="IST +05:30">IST (+05:30)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-wider text-zinc-500 mb-1">Max Daily Renders</label>
+                <input type="number" id="prefMaxDailyRenders" min="1" max="100" value="12" class="studio-input w-full px-3 py-2 text-xs font-mono tabular">
+              </div>
+              <label class="flex items-center justify-between p-3 rounded-lg bg-[#0d0d10] border border-white/[0.08] cursor-pointer">
+                <span class="font-medium text-zinc-200">Auto-Pilot Global Enable</span>
+                <input type="checkbox" id="prefAutopilotGlobal" class="w-4 h-4 accent-zinc-100">
+              </label>
+              <label class="flex items-center justify-between p-3 rounded-lg bg-[#0d0d10] border border-white/[0.08] cursor-pointer">
+                <span class="font-medium text-zinc-200">Auto-Cleanup Temp Workspace</span>
+                <input type="checkbox" id="prefAutoCleanup" class="w-4 h-4 accent-zinc-100">
+              </label>
+            </div>
+            <div class="flex justify-end pt-4">
+              <button id="btnSaveStudioPreferences" type="button" class="studio-btn-primary px-4 py-2 text-xs">Save Preferences</button>
+            </div>
+          </details>
+
+          <!-- Compute & System -->
+          <details open class="studio-panel p-5 sm:p-6 space-y-4">
+            <summary class="flex items-center justify-between gap-2 text-sm font-semibold text-zinc-100">
+              <span>Compute &amp; System</span>
+              <span id="kaggleWorkerStatusBadge" class="ml-auto mr-2 px-2 py-0.5 rounded text-[10px] font-mono bg-[#18181b] text-zinc-300 border border-white/[0.08]">OFFLINE</span>
+              <i data-lucide="chevron-down" class="accordion-chevron w-4 h-4 text-zinc-400 transition-transform"></i>
+            </summary>
+
+            <div class="pt-4 mt-4 border-t border-white/[0.06] space-y-4">
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input type="url" id="inputKaggleWorkerUrl" placeholder="https://your-tunnel-url.trycloudflare.com" class="studio-input flex-1 px-3.5 py-2 text-xs font-mono">
+                <button id="btnTestKaggleWorker" type="button" class="studio-btn-secondary px-4 py-2 text-xs whitespace-nowrap">
+                  <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+                  <span>Test Connection</span>
+                </button>
+              </div>
+              <div id="kaggleWorkerHealthDetails" class="text-[11px] text-zinc-400 font-mono bg-[#0d0d10] border border-white/[0.06] rounded-lg px-3 py-2">
+                Checking GPU worker status...
+              </div>
+
+              <div class="divide-y divide-white/[0.06] text-xs">
+                <div class="py-3 flex items-center justify-between gap-4">
+                  <div>
+                    <div class="font-medium text-zinc-100">Sandbox Mode</div>
+                    <div class="text-[11px] text-zinc-500">Generates local MP4 masters without external auto-publishing.</div>
+                  </div>
+                  <button id="btnToggleSandbox" type="button" class="px-3 py-1.5 rounded-lg bg-[#18181b] text-emerald-400 border border-emerald-500/30 font-mono text-[11px] font-medium">ACTIVE</button>
+                </div>
+                <div class="py-3 flex items-center justify-between gap-4">
+                  <div>
+                    <div class="font-medium text-zinc-100">Global Kill-Switch</div>
+                    <div class="text-[11px] text-zinc-500">Pauses scheduled automation and supervisor background ticks.</div>
+                  </div>
+                  <button id="btnToggleKillSwitch" type="button" class="px-3 py-1.5 rounded-lg bg-[#18181b] text-zinc-300 border border-white/[0.10] font-mono text-[11px] font-medium">OFF</button>
+                </div>
+                <div class="pt-3 flex items-center justify-between gap-4">
+                  <div>
+                    <div class="font-medium text-zinc-100">Purge Caches</div>
+                    <div class="text-[11px] text-zinc-500">Clears temporary staging files while keeping DB history and master MP4s.</div>
+                    <div id="purgeCacheResultText" class="hidden text-[11px] font-mono text-emerald-400 mt-1"></div>
+                  </div>
+                  <button id="btnPurgeCachesSettings" type="button" class="studio-btn-secondary px-3.5 py-2 text-xs shrink-0">Purge Caches</button>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 6: ENGINE HEALTH & ISOLATED BLOCK TESTER                    -->
+      <!-- =================================================================== -->
+      <section id="view-engine-health" class="view-panel hidden space-y-6">
+        <div class="studio-panel p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-semibold text-zinc-100 tracking-tight">Engine Health Telemetry</h3>
+              <p id="engineHealthUpdatedText" class="text-xs text-zinc-400 mt-0.5 tabular">
+                Live probes for Research, TTS, Block A Media, Block B Maps, Block C 3D T2V GPU &amp; Remotion
+              </p>
+            </div>
+            <button id="btnRefreshEngineHealth" type="button" class="studio-btn-secondary px-3.5 py-2 text-xs self-start sm:self-center">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>Refresh</span>
+            </button>
+          </div>
+          <div id="engineHealthGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+        <div class="studio-panel p-5 sm:p-6 space-y-4">
+          <div>
+            <h3 class="text-sm font-semibold text-zinc-100 tracking-tight">1-Unit Block Tester</h3>
+            <p class="text-xs text-zinc-400 mt-0.5">Verify each Lego block independently in seconds without running a full video render.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Card 1: Research -->
+            <div class="p-4 rounded-xl bg-[#0d0d10] border border-white/[0.08] space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-semibold text-zinc-100">1. Test Research (Fact Vault)</div>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.05] text-zinc-400 border border-white/[0.08]">PHASE 1</span>
+              </div>
+              <div class="flex gap-2">
+                <input id="testInputResearch" type="text" value="India semiconductor mission 2026" placeholder="Topic to research..." class="studio-input flex-1 px-3 py-1.5 text-xs">
+                <button type="button" data-block="research" class="btn-run-block-test studio-btn-primary px-3 py-1.5 text-xs whitespace-nowrap">Test Research</button>
+              </div>
+              <div id="testResultResearch" class="hidden text-[11px] bg-[#141418] border border-white/[0.06] rounded-lg p-3 space-y-1.5"></div>
+            </div>
+
+            <!-- Card 2: TTS -->
+            <div class="p-4 rounded-xl bg-[#0d0d10] border border-white/[0.08] space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-semibold text-zinc-100">2. Test TTS (Hinglish Audio)</div>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.05] text-zinc-400 border border-white/[0.08]">PHASE 1</span>
+              </div>
+              <div class="flex gap-2">
+                <input id="testInputTts" type="text" value="2026 mein India ka semiconductor mission 76000 crore cross kar gaya." placeholder="Hinglish line to synthesize..." class="studio-input flex-1 px-3 py-1.5 text-xs">
+                <button type="button" data-block="tts" class="btn-run-block-test studio-btn-primary px-3 py-1.5 text-xs whitespace-nowrap">Test TTS</button>
+              </div>
+              <div id="testResultTts" class="hidden text-[11px] bg-[#141418] border border-white/[0.06] rounded-lg p-3 space-y-2"></div>
+            </div>
+
+            <!-- Card 3: Map -->
+            <div class="p-4 rounded-xl bg-[#0d0d10] border border-white/[0.08] space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-semibold text-zinc-100">3. Test Map (GeoJSON 2.5D)</div>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.05] text-zinc-400 border border-white/[0.08]">BLOCK B</span>
+              </div>
+              <div class="flex gap-2">
+                <input id="testInputMap" type="text" value="Strait of Hormuz Iran Oman maritime corridor" placeholder="Country, city or corridor..." class="studio-input flex-1 px-3 py-1.5 text-xs">
+                <button type="button" data-block="map" class="btn-run-block-test studio-btn-primary px-3 py-1.5 text-xs whitespace-nowrap">Test Map</button>
+              </div>
+              <div id="testResultMap" class="hidden text-[11px] bg-[#141418] border border-white/[0.06] rounded-lg p-3 space-y-2"></div>
+            </div>
+
+            <!-- Card 4: 3D T2V -->
+            <div class="p-4 rounded-xl bg-[#0d0d10] border border-white/[0.08] space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-semibold text-zinc-100">4. Test 3D T2V (Direct GPU)</div>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.05] text-zinc-400 border border-white/[0.08]">BLOCK C</span>
+              </div>
+              <div class="flex gap-2">
+                <input id="testInputT2v" type="text" value="Isometric 3D semiconductor wafer lithography laser beam" placeholder="3D mechanism prompt..." class="studio-input flex-1 px-3 py-1.5 text-xs">
+                <button type="button" data-block="t2v" class="btn-run-block-test studio-btn-primary px-3 py-1.5 text-xs whitespace-nowrap">Test 3D T2V</button>
+              </div>
+              <div id="testResultT2v" class="hidden text-[11px] bg-[#141418] border border-white/[0.06] rounded-lg p-3 space-y-2"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 7: PUBLISH & ANALYTICS FEEDBACK LOOP                        -->
+      <!-- =================================================================== -->
+      <section id="view-publish-analytics" class="view-panel hidden space-y-6">
+        <div class="studio-panel p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-semibold text-zinc-100 tracking-tight">Publish &amp; YouTube Analytics Loop</h3>
+              <p class="text-xs text-zinc-400 mt-0.5">SEO packaging, 1-click YouTube publishing, and closed-loop retention feedback guiding the Research Brain.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="paChannelSelect" class="studio-input px-3 py-1.5 text-xs text-zinc-200 cursor-pointer">
+                <option value="ALL">All Channels</option>
+              </select>
+              <button id="btnSyncChannelAnalytics" type="button" class="studio-btn-secondary px-3 py-1.5 text-xs">Sync Analytics</button>
+              <button id="btnRefreshPublishAnalytics" type="button" class="studio-btn-ghost px-3 py-1.5 text-xs">Refresh</button>
+            </div>
+          </div>
+
+          <!-- 3 Summary Metrics Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-[#0d0d10] border border-white/[0.06]">
+              <div class="text-[10px] uppercase tracking-wider text-zinc-500">Total Views</div>
+              <div id="paTotalViews" class="text-xl font-semibold text-zinc-100 tabular mt-1">0</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#0d0d10] border border-white/[0.06]">
+              <div class="text-[10px] uppercase tracking-wider text-zinc-500">Avg Retention %</div>
+              <div id="paAvgRetention" class="text-xl font-semibold text-emerald-400 tabular mt-1">0.0%</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#0d0d10] border border-white/[0.06]">
+              <div class="text-[10px] uppercase tracking-wider text-zinc-500">Top Video</div>
+              <div id="paTopVideo" class="text-xs font-medium text-amber-300 mt-1.5 truncate">No analytics synced yet</div>
+            </div>
+          </div>
+
+          <!-- Active AI Feedback Rules Panel -->
+          <div id="paOptimizationRulesPanel" class="p-4 rounded-xl bg-[#0d0d10] border border-white/[0.08] space-y-2 text-xs">
+            <div class="text-[11px] font-semibold text-zinc-200">Active AI Feedback Rules (Guiding Research Brain)</div>
+            <div class="text-zinc-400 font-mono text-[11px]">Loading optimization rules...</div>
+          </div>
+        </div>
+
+        <!-- Ready / Scheduled / Published Packages List -->
+        <div class="studio-panel p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-sm font-semibold text-zinc-100">Auto-Packaged Videos (Ready / Scheduled / Published)</h4>
+            <span id="paPackagesCount" class="text-[11px] font-mono tabular px-2 py-0.5 rounded bg-[#18181b] text-zinc-300 border border-white/[0.08]">0 Videos</span>
+          </div>
+          <div id="paPublishList" class="space-y-3"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- MOBILE BOTTOM NAVIGATION (< 1024px)                                       -->
+  <!-- ========================================================================= -->
+  <nav id="mobileBottomNav" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0b0b0e]/95 backdrop-blur-lg border-t border-white/[0.08] grid grid-cols-7 px-1 py-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+    <button type="button" data-target="view-create" class="mobile-nav-item active flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-medium text-zinc-100">
+      <i data-lucide="plus-square" class="w-4 h-4 mb-0.5"></i>
+      <span>Studio</span>
+    </button>
+    <button type="button" data-target="view-schedule-queue" class="mobile-nav-item relative flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-medium text-zinc-500">
+      <i data-lucide="layers" class="w-4 h-4 mb-0.5"></i>
+      <span>Queue</span>
+      <span id="mobileQueueBadge" class="hidden absolute top-0.5 right-3 min-w-[16px] px-1 rounded-full bg-zinc-100 text-zinc-950 font-mono tabular text-[9px] font-bold text-center">0</span>
+    </button>
+    <button type="button" data-target="view-channels" class="mobile-nav-item flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-medium text-zinc-500">
+      <i data-lucide="tv-2" class="w-4 h-4 mb-0.5"></i>
+      <span>Channels</span>
+    </button>
+    <button type="button" data-target="view-library" class="mobile-nav-item flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-medium text-zinc-500">
+      <i data-lucide="folder-open" class="w-4 h-4 mb-0.5"></i>
+      <span>Library</span>
+    </button>
+    <button type="button" data-target="view-publish-analytics" class="mobile-nav-item flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-medium text-zinc-500">
+      <i data-lucide="bar-chart-2" class="w-4 h-4 mb-0.5"></i>
+      <span>Publish</span>
+    </button>
+    <button type="button" data-target="view-settings" class="mobile-nav-item flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-medium text-zinc-500">
+      <i data-lucide="sliders-horizontal" class="w-4 h-4 mb-0.5"></i>
+      <span>Settings</span>
+    </button>
+    <button type="button" data-target="view-engine-health" class="mobile-nav-item flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-medium text-zinc-500">
+      <i data-lucide="activity" class="w-4 h-4 mb-0.5"></i>
+      <span>Health</span>
+    </button>
+  </nav>
+
+  <!-- MODAL: SCHEDULE VIDEO -->
+  <div id="scheduleModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="studio-panel p-6 max-w-md w-full space-y-4">
+      <div class="flex items-center justify-between">
+        <h4 class="text-sm font-semibold text-zinc-100">Schedule Video (IST)</h4>
+        <button id="btnCloseScheduleModal" type="button" class="text-zinc-500 hover:text-zinc-200 text-sm">✕</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-zinc-400 mb-1">Topic</label>
+          <input type="text" id="modalScheduleTopic" placeholder="Enter topic to schedule..." class="studio-input w-full px-3 py-2 text-xs">
+        </div>
+        <div>
+          <label class="block text-zinc-400 mb-1">Target Channel</label>
+          <select id="modalScheduleChannel" class="studio-input w-full px-3 py-2 text-xs cursor-pointer"></select>
+        </div>
+        <div>
+          <label class="block text-zinc-400 mb-1">Run Date &amp; Time (IST)</label>
+          <input type="datetime-local" id="modalScheduleDatetime" class="studio-input w-full px-3 py-2 text-xs font-mono tabular">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btnCancelScheduleModal" type="button" class="studio-btn-ghost px-3.5 py-2 text-xs">Cancel</button>
+        <button id="btnConfirmScheduleModal" type="button" class="studio-btn-primary px-4 py-2 text-xs">Schedule Video</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: NEW CHANNEL -->
+  <div id="newChannelModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="studio-panel p-6 max-w-md w-full space-y-4">
+      <div class="flex items-center justify-between">
+        <h4 class="text-sm font-semibold text-zinc-100">Add New Channel</h4>
+        <button id="btnCloseNewChannelModal" type="button" class="text-zinc-500 hover:text-zinc-200 text-sm">✕</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-zinc-400 mb-1">Channel Name</label>
+          <input type="text" id="inputNewChannelName" placeholder="e.g. Cricket Pulse India" class="studio-input w-full px-3 py-2 text-xs">
+        </div>
+        <div>
+          <label class="block text-zinc-400 mb-1">Category Niche</label>
+          <select id="inputNewChannelNiche" class="studio-input w-full px-3 py-2 text-xs cursor-pointer">
+            <option value="Cricket Knowledge & Sports Analysis">Cricket Knowledge &amp; Sports Analysis</option>
+            <option value="Geopolitics & Global Conflict">Defence &amp; Geopolitics</option>
+            <option value="Dark Psychology & Human Behaviour">Dark Psychology &amp; Human Behaviour</option>
+            <option value="Business Case Studies & Money Psychology">Finance &amp; Business</option>
+            <option value="AI, Future Tech & Gadgets">Tech &amp; AI</option>
+            <option value="Dark History, True Crime & Mysteries">History &amp; Mystery</option>
+            <option value="Documentary & Current Affairs">India &amp; Current Affairs</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-zinc-400 mb-1">Default Language &amp; Style</label>
+          <input type="text" id="inputNewChannelStyle" value="Hinglish Documentary, Fast Pacing" class="studio-input w-full px-3 py-2 text-xs">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btnCancelNewChannelModal" type="button" class="studio-btn-ghost px-3.5 py-2 text-xs">Cancel</button>
+        <button id="btnSubmitNewChannel" type="button" class="studio-btn-primary px-4 py-2 text-xs">Create Channel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VIDEO PLAYER -->
+  <div id="videoModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="relative flex flex-col items-center gap-3">
+      <button id="btnCloseVideoModal" type="button" class="self-end text-zinc-300 text-xs hover:text-white font-medium">✕ Close</button>
+      <div class="w-72 h-[512px] rounded-2xl overflow-hidden bg-black border border-white/[0.15] shadow-2xl">
+        <video id="modalVideoPlayer" class="w-full h-full object-cover" controls autoplay playsinline></video>
+      </div>
+      <div id="modalVideoTitle" class="text-xs font-medium text-zinc-200 text-center max-w-sm"></div>
+      <a id="modalVideoDownload" href="#" download class="studio-btn-primary px-4 py-2 text-xs">Download MP4</a>
+    </div>
+  </div>
+
+  <!-- TOAST STACK -->
+  <div id="studioToastContainer" class="fixed bottom-20 lg:bottom-5 right-3 left-3 sm:left-auto sm:right-5 z-50 flex flex-col gap-2 sm:max-w-sm pointer-events-none"></div>
+
+  <script src="/static/js/app.js?v=15"></script>
+  <script>
+    if (window.lucide) { window.lucide.createIcons(); }
+  </script>
+</body>
+</html>

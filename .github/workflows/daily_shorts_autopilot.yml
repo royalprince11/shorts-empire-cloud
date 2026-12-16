@@ -1,0 +1,244 @@
+name: Shorts Empire V2 - 24x7 Autonomous Studio
+
+on:
+  schedule:
+    # Daily 8:00 AM IST (02:30 UTC) -> Full 7-Niche Radar Scan + Playbook Self-Training
+    - cron: '30 2 * * *'
+    # Daily 10:00 AM IST (04:30 UTC) -> Autonomous Short Render Slot #1 (Auto-Rotating Niche)
+    - cron: '30 4 * * *'
+    # Daily 4:00 PM IST (10:30 UTC) -> Autonomous Short Render Slot #2 (Auto-Rotating Niche)
+    - cron: '30 10 * * *'
+    # Daily 8:30 PM IST (15:00 UTC) -> Autonomous Short Render Slot #3 (Auto-Rotating Niche)
+    - cron: '0 15 * * *'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Workflow Action'
+        required: false
+        type: choice
+        default: 'auto_render'
+        options:
+          - auto_render
+          - daily_scan
+          - publish_due
+          - force_sync
+      niche:
+        description: 'Target Niche'
+        required: false
+        type: choice
+        default: 'finance_business'
+        options:
+          - finance_business
+          - tech_ai
+          - india_geopolitics
+          - breaking_news
+          - cricket_sports
+          - science_mystery
+          - history_untold
+      topic:
+        description: 'Custom Topic (optional — leave blank for #1 AI viral idea)'
+        required: false
+        default: ''
+      style:
+        description: 'Visual Style'
+        required: false
+        type: choice
+        default: 'auto'
+        options:
+          - auto
+          - finance_pro
+          - tech_glass
+          - aevy_doc
+          - mystery_dark
+          - viral_fast
+      channel_id:
+        description: 'Legacy Studio UI Channel Preset'
+        required: false
+        default: ''
+      content_mode:
+        description: 'Legacy Studio UI Content Mode'
+        required: false
+        default: ''
+      yt_privacy:
+        description: 'Legacy Studio UI YouTube Privacy'
+        required: false
+        default: 'unlisted'
+      job_id:
+        description: 'Legacy Studio UI Supabase Job ID'
+        required: false
+        default: ''
+      custom_category:
+        description: 'Custom Category Slug (optional override beyond the 7 niches)'
+        required: false
+        default: ''
+      run_config_json:
+        description: 'Optional JSON run overrides (platforms, approval_mode, schedule_for_ist, speaker, feedback, draft_id)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: shorts-empire-render-queue
+  cancel-in-progress: false
+
+jobs:
+  autonomous-studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify FFmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends -qq ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install V2 Python dependencies (lightweight Linux-safe)
+        run: |
+          python -m pip install --upgrade pip
+          pip install httpx python-dotenv numpy pillow yt-dlp beautifulsoup4 trafilatura ddgs edge-tts kaggle
+
+      - name: Setup Node.js 20
+        if: github.event.inputs.action != 'daily_scan' && github.event.inputs.action != 'publish_due' && github.event.inputs.action != 'force_sync' && github.event.schedule != '30 2 * * *'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: engines/remotion_studio/package-lock.json
+
+      - name: Cache Remotion Chromium browser
+        if: github.event.inputs.action != 'daily_scan' && github.event.inputs.action != 'publish_due' && github.event.inputs.action != 'force_sync' && github.event.schedule != '30 2 * * *'
+        uses: actions/cache@v4
+        with:
+          path: engines/remotion_studio/node_modules/.remotion
+          key: remotion-browser-${{ runner.os }}-${{ hashFiles('engines/remotion_studio/package-lock.json') }}
+
+      - name: Install Remotion Studio & Chromium
+        if: github.event.inputs.action != 'daily_scan' && github.event.inputs.action != 'publish_due' && github.event.inputs.action != 'force_sync' && github.event.schedule != '30 2 * * *'
+        working-directory: engines/remotion_studio
+        run: |
+          npm ci || npm install --no-audit --no-fund
+          npx remotion browser ensure
+
+      - name: Run Autonomous Brain (Scan or V2 Zero-Cost Render)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          RENDER_BACKEND: kaggle_gpu
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACTION_MODE: ${{ github.event.inputs.action || (github.event.schedule == '30 2 * * *' && 'daily_scan' || 'auto_render') }}
+          TARGET_NICHE: ${{ github.event.inputs.niche || '' }}
+          CUSTOM_CATEGORY: ${{ github.event.inputs.custom_category || '' }}
+          CUSTOM_TOPIC: ${{ github.event.inputs.topic || '' }}
+          TARGET_STYLE: ${{ github.event.inputs.style || 'auto' }}
+          UI_CHANNEL_ID: ${{ github.event.inputs.channel_id || '' }}
+          UI_CONTENT_MODE: ${{ github.event.inputs.content_mode || '' }}
+          UI_YT_PRIVACY: ${{ github.event.inputs.yt_privacy || '' }}
+          UI_JOB_ID: ${{ github.event.inputs.job_id || '' }}
+          RUN_CONFIG_JSON: ${{ github.event.inputs.run_config_json || '' }}
+        run: |
+          NICHE="${CUSTOM_CATEGORY:-$TARGET_NICHE}"
+          STYLE="$TARGET_STYLE"
+          if [ -z "$NICHE" ]; then
+            case "$UI_CONTENT_MODE" in
+              facttechz) NICHE="science_mystery" ;;
+              ai_hacks) NICHE="tech_ai" ;;
+              news) NICHE="breaking_news" ;;
+              *)
+                case "$UI_CHANNEL_ID" in
+                  *01*|*finance*|*biz*) NICHE="finance_business" ;;
+                  *02*|*tech*|*ai*) NICHE="tech_ai" ;;
+                  *03*|*india*|*news*) NICHE="india_geopolitics" ;;
+                  *04*|*science*) NICHE="science_mystery" ;;
+                  *) NICHE="tech_ai" ;;
+                esac
+                ;;
+            esac
+          fi
+          if [ "$STYLE" = "auto" ]; then
+            case "$UI_CONTENT_MODE" in
+              ai_hacks) STYLE="tech_glass" ;;
+              facttechz) STYLE="aevy_doc" ;;
+              news) STYLE="viral_fast" ;;
+            esac
+          fi
+          if [ "${GITHUB_EVENT_NAME}" = "schedule" ] && [ "$ACTION_MODE" = "auto_render" ]; then
+            AUTOPILOT_NICHE_POOL=(tech_ai finance_business cricket_sports india_geopolitics science_mystery breaking_news history_untold)
+            DOY=$((10#$(date -u +%j)))
+            UTC_H=$((10#$(date -u +%H)))
+            SLOT=0
+            if [ "$UTC_H" -ge 13 ]; then SLOT=2; elif [ "$UTC_H" -ge 8 ]; then SLOT=1; fi
+            ROT_IDX=$(( (DOY * 3 + SLOT) % ${#AUTOPILOT_NICHE_POOL[@]} ))
+            NICHE="${AUTOPILOT_NICHE_POOL[$ROT_IDX]}"
+            STYLE="auto"
+            echo "[Autopilot-Cron] Auto-rotated scheduled Slot #$((SLOT+1)) -> niche=$NICHE (DOY=$DOY)"
+          fi
+          echo "[Autopilot] mode=$ACTION_MODE niche=$NICHE style=$STYLE topic=${CUSTOM_TOPIC:-<AUTO>} job_id=${UI_JOB_ID:-<none>}"
+
+          if [ "$ACTION_MODE" = "daily_scan" ]; then
+            python -m brain.run_brain --scan --niches all
+          elif [ "$ACTION_MODE" = "publish_due" ]; then
+            python -m brain.run_brain --publish-due --niche "$NICHE"
+          elif [ "$ACTION_MODE" = "force_sync" ]; then
+            python -m brain.run_brain --force-sync --niche "$NICHE"
+          else
+            if [ -n "$CUSTOM_TOPIC" ]; then
+              python -m brain.run_brain --auto --niche "$NICHE" --topic "$CUSTOM_TOPIC" --style "$STYLE"
+            else
+              python -m brain.run_brain --auto --niche "$NICHE" --style "$STYLE"
+            fi
+          fi
+
+      - name: Upload Rendered V2 Short Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v2-short-${{ github.run_number }}
+          path: |
+            v2_output/v2_final_*.mp4
+            v2_output/v2_final_*.script.json
+          retention-days: 30
+          if-no-files-found: ignore
+
+      - name: Auto-Chain Next Queued Batch Video (V12.0)
+        if: always()
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m brain.autopilot_daemon --drain-queue

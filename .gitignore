@@ -1,0 +1,57 @@
+# Secrets & local env
+.env
+.env.*
+*.pem
+*.key
+client_secret*.json
+token*.json
+
+# Python & caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.bak*
+_*.py
+
+# Node & Remotion build/temp
+node_modules/
+engines/remotion_studio/node_modules/
+engines/remotion_studio/public/assets/task_*
+engines/remotion_studio/public/cinema_flux/
+engines/remotion_studio/out/
+
+# Generated media, workspace & local databases
+workspace/
+library/
+cloud_output/
+*.mp4
+*.wav
+*.mp3
+*.db
+*.sqlite3
+*.log
+
+# Heavy local AI models & old test media (not needed in GitHub Actions)
+assets/models/
+*.onnx
+scratch/
+kaggle_renderer/assets/
+engines/remotion_studio/public/assets/test_task_spec/
+reference_analysis/
+archive/
+v2_output/
+brain_data/
+engines/remotion_studio/public/v2_assets/
+# Keep tracked Remotion src/data/*.ts (such as worldMapPaths.ts) in git so CI bundles cleanly; ignore only temp/cache artifacts
+engines/remotion_studio/src/data/*.tmp
+engines/remotion_studio/src/data/*.cache.json
+data/fact_vaults/
+
+engines\remotion_studio\_tmp_bundle_check
+engines/blender_bin/
+engines/vendor_repos/
+assets/3d_textures/
+v3_output/
+models_cache/

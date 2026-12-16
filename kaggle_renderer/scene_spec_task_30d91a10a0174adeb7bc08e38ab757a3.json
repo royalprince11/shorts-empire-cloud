@@ -1,0 +1,335 @@
+{
+  "video_id": "task_30d91a10a0174adeb7bc08e38ab757a3",
+  "title": "India A vs Pakistan Shaheens Doha Toss Confusion",
+  "topic": "India A vs Pakistan Shaheens Doha Toss Confusion",
+  "niche": "Cricket",
+  "format_blueprint": "GLOBAL_SHOCK_INDIA_IMPACT",
+  "visual_theme": "editorial_doc",
+  "transition_style": "crossfade",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "total_frames": 1444,
+  "total_duration_seconds": 48.13333333333333,
+  "shots": [
+    {
+      "shot_id": 1,
+      "beat_type": "hook",
+      "archetype": "full_bleed_broll",
+      "headline": "Toss Drama",
+      "sub_headline": "Shocking spin on the pitch",
+      "transition_type": "crossfade",
+      "start_frame": 0,
+      "duration_in_frames": 83,
+      "props": {
+        "headline": "Toss Drama",
+        "subHeadline": "Shocking spin on the pitch",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_30d91a10a0174adeb7bc08e38ab757a3/shot_01_d0fe288d527e.jpg",
+        "showOverlay": true,
+        "badgeText": "Toss Drama",
+        "sourceCitation": "pollinations flux",
+        "creditText": "Credit: pollinations flux",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "zoom_in"
+      },
+      "media_credit": {
+        "source_name": "AI illustration",
+        "attribution": "Pollinations FLUX"
+      }
+    },
+    {
+      "shot_id": 2,
+      "beat_type": "setup",
+      "archetype": "full_bleed_broll",
+      "headline": "Doha Match",
+      "sub_headline": "High stakes in Asia Cup",
+      "transition_type": "slide_wipe",
+      "start_frame": 83,
+      "duration_in_frames": 100,
+      "props": {
+        "headline": "Doha Match",
+        "subHeadline": "High stakes in Asia Cup",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_30d91a10a0174adeb7bc08e38ab757a3/shot_02_c81e070a5259.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "fr.hotels.com",
+        "creditText": "Credit: fr.hotels.com",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "right"
+      },
+      "media_credit": {
+        "url": "https://a.cdn-hotels.com/gdcs/production177/d1299/e8daa5a7-f1a1-486b-9390-29cede3d070a.jpg",
+        "title": "Doha - À savoir avant de partir : Guides Go",
+        "source_url": "https://fr.hotels.com/go/qatar/doha",
+        "source_name": "Bing"
+      }
+    },
+    {
+      "shot_id": 3,
+      "beat_type": "setup",
+      "archetype": "full_bleed_broll",
+      "headline": "Arch Rivals",
+      "sub_headline": "Tension builds before play",
+      "transition_type": "zoom_punch",
+      "start_frame": 183,
+      "duration_in_frames": 121,
+      "props": {
+        "headline": "Arch Rivals",
+        "subHeadline": "Tension builds before play",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_30d91a10a0174adeb7bc08e38ab757a3/shot_03_8755e9f71013.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "cricketwinner.com",
+        "creditText": "Credit: cricketwinner.com",
+        "calloutStyle": "highlighter_bar",
+        "accentLabel": "ARCH RIVALS",
+        "panDirection": "zoom_out"
+      },
+      "media_credit": {
+        "url": "https://media.cricketwinner.com/media/2026/11/Abdul-Samad-Toss-Controversy-IND-A-vs-PAK-A.webp",
+        "title": "Watch: Abdul Samad challenges toss after umpire calls tails",
+        "source_url": "https://www.cricketwinner.com/cricket-news/abdul-samad-toss-controversy-ind-a-vs-pak-a-rising-stars-2026/",
+        "source_name": "Bing"
+      }
+    },
+    {
+      "shot_id": 4,
+      "beat_type": "setup",
+      "archetype": "full_bleed_broll",
+      "headline": "Coin Flipped",
+      "sub_headline": "Tilak Varma steps up",
+      "transition_type": "flash_cut",
+      "start_frame": 304,
+      "duration_in_frames": 114,
+      "props": {
+        "headline": "Coin Flipped",
+        "subHeadline": "Tilak Varma steps up",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_30d91a10a0174adeb7bc08e38ab757a3/shot_04_af80e2813e20.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "en.wikipedia.org",
+        "creditText": "Credit: en.wikipedia.org",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "left"
+      },
+      "media_credit": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Tilak_Varma_in_March_2026.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "title": "Tilak Varma Tilak_Varma_in_March_2026.png",
+        "source_url": "https://en.wikipedia.org/wiki/Tilak_Varma",
+        "source_name": "Wikipedia"
+      }
+    },
+    {
+      "shot_id": 5,
+      "beat_type": "setup",
+      "archetype": "full_bleed_broll",
+      "headline": "Heads Called",
+      "sub_headline": "The call is made",
+      "transition_type": "crossfade",
+      "start_frame": 418,
+      "duration_in_frames": 78,
+      "props": {
+        "headline": "Heads Called",
+        "subHeadline": "The call is made",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_30d91a10a0174adeb7bc08e38ab757a3/shot_05_396998162419.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "sports.yahoo.com",
+        "creditText": "Credit: sports.yahoo.com",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "zoom_in"
+      },
+      "media_credit": {
+        "url": "https://s.yimg.com/lo/mysterio/api/2525e3882ee4bdfee629f6ba364f9bfb36748a467a7eb5784c1088b6abadc8e6/lightyear_networkapi/resizefill_w1200_h675%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthe_cricket_news_articles_506%2F437db4cc75174cf524864f71b9c92932",
+        "title": "IND vs PAK Asia Cup Rising Stars toss 'cheating' controversy: Abdul Samad questions match referee's call as Tilak Varma watches",
+        "source_url": "https://sports.yahoo.com/articles/ind-vs-pak-asia-cup-103413698.html",
+        "source_name": "sports.yahoo.com"
+      }
+    },
+    {
+      "shot_id": 6,
+      "beat_type": "twist",
+      "archetype": "full_bleed_broll",
+      "headline": "Wrong Call",
+      "sub_headline": "Official announces incorrect result",
+      "transition_type": "slide_wipe",
+      "start_frame": 496,
+      "duration_in_frames": 228,
+      "props": {
+        "headline": "Wrong Call",
+        "subHeadline": "Official announces incorrect result",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_30d91a10a0174adeb7bc08e38ab757a3/shot_06_d91bdf9d979d.jpg",
+        "showOverlay": true,
+        "badgeText": "Wrong Call",
+        "sourceCitation": "flux.1-schnell",
+        "creditText": "Credit: flux.1-schnell",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "right"
+      },
+      "media_credit": {
+        "source_name": "AI illustration",
+        "attribution": "FLUX.1-schnell"
+      }
+    },
+    {
+      "shot_id": 7,
+      "beat_type": "proof",
+      "archetype": "media_cutaway",
+      "headline": "Samad Steps In",
+      "sub_headline": "Refuses to let it go",
+      "transition_type": "zoom_punch",
+      "start_frame": 724,
+      "duration_in_frames": 198,
+      "props": {
+        "headline": "Samad Steps In",
+        "subHeadline": "Refuses to let it go",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_30d91a10a0174adeb7bc08e38ab757a3/shot_08_0be567171666.jpg",
+        "sourceCitation": "Bing",
+        "aspectRatio": "portrait",
+        "badgeText": "Bing",
+        "captionLabel": "Samad Steps In"
+      },
+      "media_credit": {
+        "url": "https://www.freemalaysiatoday.com/cdn-cgi/image/quality=80,format=auto,fit=cover,dpr=1,width=1200,height=630,gravity=center/https://media.freemalaysiatoday.com/v3/2026/11/257d3483-7841-4418-acb4-2fc808cd5274-abdul-halim-abd-samad-bernama-221126.jpg",
+        "title": "Former Senate deputy president Abdul Halim dies at 86 | FMT",
+        "source_url": "https://www.freemalaysiatoday.com/category/nation/2026/11/22/former-senate-deputy-president-abdul-halim-dies-at-86",
+        "source_name": "Bing"
+      }
+    },
+    {
+      "shot_id": 8,
+      "beat_type": "proof",
+      "archetype": "full_bleed_broll",
+      "headline": "It's Heads",
+      "sub_headline": "Demanding the right decision",
+      "transition_type": "flash_cut",
+      "start_frame": 922,
+      "duration_in_frames": 69,
+      "props": {
+        "headline": "It's Heads",
+        "subHeadline": "Demanding the right decision",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_30d91a10a0174adeb7bc08e38ab757a3/shot_10_e4bb6e88c1b9.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "colombiaone.com",
+        "creditText": "Credit: colombiaone.com",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "left"
+      },
+      "media_credit": {
+        "url": "https://colombiaone.com/wp-content/uploads/2026/11/Abdul-El-Sayed-abdulelsayed-Insatagram-1536x1024.jpg",
+        "title": "Abdul El-Sayed Makes History as First Muslim U.S. Senator",
+        "source_url": "https://colombiaone.com/2026/11/05/abdul-el-sayed-first-muslim-us-senator-michigan-election/",
+        "source_name": "Bing"
+      }
+    },
+    {
+      "shot_id": 9,
+      "beat_type": "proof",
+      "archetype": "full_bleed_broll",
+      "headline": "Call Reversed",
+      "sub_headline": "Refereee corrects the mistake",
+      "transition_type": "crossfade",
+      "start_frame": 991,
+      "duration_in_frames": 119,
+      "props": {
+        "headline": "Call Reversed",
+        "subHeadline": "Refereee corrects the mistake",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_30d91a10a0174adeb7bc08e38ab757a3/shot_11_9854584470bd.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "pollinations flux",
+        "creditText": "Credit: pollinations flux",
+        "calloutStyle": "highlighter_bar",
+        "accentLabel": "CALL REVERSED",
+        "panDirection": "zoom_in"
+      },
+      "media_credit": {
+        "source_name": "AI illustration",
+        "attribution": "Pollinations FLUX"
+      }
+    },
+    {
+      "shot_id": 10,
+      "beat_type": "proof",
+      "archetype": "full_bleed_broll",
+      "headline": "Decision Made",
+      "sub_headline": "Is human error acceptable?",
+      "transition_type": "slide_wipe",
+      "start_frame": 1110,
+      "duration_in_frames": 261,
+      "props": {
+        "headline": "Decision Made",
+        "subHeadline": "Is human error acceptable?",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_30d91a10a0174adeb7bc08e38ab757a3/shot_12_744526f5f6df.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "hotels.com",
+        "creditText": "Credit: hotels.com",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "right"
+      },
+      "media_credit": {
+        "url": "https://a.cdn-hotels.com/gdcs/production173/d841/3371da00-bbc8-408e-9769-ca365f03fadd.jpg",
+        "title": "10 Best Things to Do in Doha - What is Doha Most Famous For? – Go Guides",
+        "source_url": "https://www.hotels.com/go/qatar/best-things-to-do-doha",
+        "source_name": "Bing"
+      }
+    },
+    {
+      "shot_id": 11,
+      "beat_type": "cta",
+      "archetype": "full_bleed_broll",
+      "headline": "Follow Now",
+      "sub_headline": "More stories coming soon",
+      "transition_type": "zoom_punch",
+      "start_frame": 1371,
+      "duration_in_frames": 73,
+      "props": {
+        "headline": "Follow Now",
+        "subHeadline": "More stories coming soon",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_30d91a10a0174adeb7bc08e38ab757a3/shot_14_65b8ec35aeae.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "pollinations flux",
+        "creditText": "Credit: pollinations flux",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "zoom_out"
+      },
+      "media_credit": {
+        "source_name": "AI illustration",
+        "attribution": "Pollinations FLUX"
+      }
+    }
+  ]
+}

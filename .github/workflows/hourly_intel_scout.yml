@@ -1,0 +1,50 @@
+name: Shorts Empire - Hourly Multi-Source Intel Scout
+
+on:
+  schedule:
+    # Runs EVERY HOUR (0 LLM calls, ~30s per run -> ~360 mins/month, 100% free tier!)
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  hourly-intel-scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install lightweight scout deps
+        run: pip install httpx python-dotenv pillow yt-dlp
+
+      - name: Run Hourly Multi-Source Scout (Indian/Global News, AI/Tech, Space, History, Cricket)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GSHEET_WEBHOOK_URL: ${{ secrets.GSHEET_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python -m brain.hourly_scout
+          python -m brain.niche_agents --plan-only --niche all
+          python -m brain.newsroom_harvester --all --max-packs 1
+          python -m brain.growth_scientist --sync-all
+          python -m brain.weekly_planner --refresh
+          python -m brain.video_archive --backup-tg --max-uploads 5
+          python -m agents.s00_super_agent --mode audit --niche all
+          python -m brain.autopilot_daemon --drain-queue --dispatch-due --remind-pending

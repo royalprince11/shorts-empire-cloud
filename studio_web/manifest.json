@@ -1,0 +1,8 @@
+{
+  "name": "Shorts Empire \u2014 Autonomous OS",
+  "short_name": "Shorts Empire",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#181c26",
+  "theme_color": "#2563eb"
+}

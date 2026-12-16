@@ -1,0 +1,360 @@
+{
+  "video_id": "task_8c35172be01748caa40f8de73dd0a20a",
+  "title": "Justice Delivery and the Psychology of Legal Representation",
+  "topic": "Justice Delivery and the Psychology of Legal Representation",
+  "niche": "Dark Psychology & Human Behaviour",
+  "format_blueprint": "GLOBAL_SHOCK_INDIA_IMPACT",
+  "visual_theme": "editorial_doc",
+  "transition_style": "crossfade",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "total_frames": 1397,
+  "total_duration_seconds": 46.56666666666667,
+  "shots": [
+    {
+      "shot_id": 1,
+      "beat_type": "hook",
+      "archetype": "full_bleed_broll",
+      "headline": "Courts And Money",
+      "sub_headline": "Justice delivery faces silent power hurdles",
+      "transition_type": "crossfade",
+      "start_frame": 0,
+      "duration_in_frames": 76,
+      "props": {
+        "headline": "Courts And Money",
+        "subHeadline": "Justice delivery faces silent power hurdles",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_8c35172be01748caa40f8de73dd0a20a/shot_01_4ea18051e7d2.jpg",
+        "showOverlay": true,
+        "badgeText": "Courts And Money",
+        "sourceCitation": "telegraphindia.com",
+        "creditText": "Credit: telegraphindia.com",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "zoom_in"
+      },
+      "media_credit": {
+        "url": "https://assets.telegraphindia.com/telegraph/2025/Jul/1752719724_new-project-7.jpg",
+        "title": "Udaipur Files: Kanhaiya Lal tailor murder | 'Udaipur Files' hearing on",
+        "source_url": "https://www.telegraphindia.com/india/udaipur-files-hearing-on-july-21-supreme-court-awaits-centres-decision-before-ruling-prnt/cid/2113558",
+        "source_name": "Bing"
+      }
+    },
+    {
+      "shot_id": 2,
+      "beat_type": "setup",
+      "archetype": "full_bleed_broll",
+      "headline": "Silent Power Hurdles",
+      "sub_headline": "Legal battles demand steep financial stamina",
+      "transition_type": "slide_wipe",
+      "start_frame": 76,
+      "duration_in_frames": 110,
+      "props": {
+        "headline": "Silent Power Hurdles",
+        "subHeadline": "Legal battles demand steep financial stamina",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_8c35172be01748caa40f8de73dd0a20a/shot_02_f469598717d0.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "pollinations flux",
+        "creditText": "Credit: pollinations flux",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "right"
+      },
+      "media_credit": {
+        "source_name": "AI illustration",
+        "attribution": "Pollinations FLUX"
+      }
+    },
+    {
+      "shot_id": 3,
+      "beat_type": "setup",
+      "archetype": "full_bleed_broll",
+      "headline": "New Delhi Reality",
+      "sub_headline": "Capital witness to crucial legal reform",
+      "transition_type": "zoom_punch",
+      "start_frame": 186,
+      "duration_in_frames": 81,
+      "props": {
+        "headline": "New Delhi Reality",
+        "subHeadline": "Capital witness to crucial legal reform",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_8c35172be01748caa40f8de73dd0a20a/shot_03_ea397b2d86dd.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "en.wikipedia.org",
+        "creditText": "Credit: en.wikipedia.org",
+        "calloutStyle": "highlighter_bar",
+        "accentLabel": "NEW DELHI",
+        "panDirection": "zoom_out"
+      },
+      "media_credit": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Jama_Masjid_2011.jpg/1280px-Jama_Masjid_2011.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "title": "Delhi Jama_Masjid_2011.jpg",
+        "source_url": "https://en.wikipedia.org/wiki/Delhi",
+        "source_name": "Wikipedia"
+      }
+    },
+    {
+      "shot_id": 4,
+      "beat_type": "setup",
+      "archetype": "full_bleed_broll",
+      "headline": "November Gathering",
+      "sub_headline": "Legal forum unites at key forum",
+      "transition_type": "flash_cut",
+      "start_frame": 267,
+      "duration_in_frames": 118,
+      "props": {
+        "headline": "November Gathering",
+        "subHeadline": "Legal forum unites at key forum",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_8c35172be01748caa40f8de73dd0a20a/shot_04_179e7a61fda7.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "pollinations flux",
+        "creditText": "Credit: pollinations flux",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "left"
+      },
+      "media_credit": {
+        "source_name": "AI illustration",
+        "attribution": "Pollinations FLUX"
+      }
+    },
+    {
+      "shot_id": 5,
+      "beat_type": "setup",
+      "archetype": "full_bleed_broll",
+      "headline": "Women Lawyers Forum",
+      "sub_headline": "Forum leads pro bono recognition drive",
+      "transition_type": "crossfade",
+      "start_frame": 385,
+      "duration_in_frames": 77,
+      "props": {
+        "headline": "Women Lawyers Forum",
+        "subHeadline": "Forum leads pro bono recognition drive",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_8c35172be01748caa40f8de73dd0a20a/shot_05_5c75b319f7fa.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "thehindu.com",
+        "creditText": "Credit: thehindu.com",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "zoom_in"
+      },
+      "media_credit": {
+        "url": "https://th-i.thgim.com/public/news/cities/Delhi/fyncid/article71728388.ece/alternates/LANDSCAPE_1200/Best%20group%20pic.JPG",
+        "title": "Delhi High Court awards recognise 52 women advocates for pro bono legal work",
+        "source_url": "https://www.thehindu.com/news/cities/Delhi/delhi-high-courtawards-recognise-52-women-advocates-for-pro-bono-legal-work/article71728394.ece",
+        "source_name": "thehindu.com"
+      }
+    },
+    {
+      "shot_id": 6,
+      "beat_type": "twist",
+      "archetype": "full_bleed_broll",
+      "headline": "52 Advocates Honoured",
+      "sub_headline": "Fifty-two lawyers recognized for free defense",
+      "transition_type": "slide_wipe",
+      "start_frame": 462,
+      "duration_in_frames": 117,
+      "props": {
+        "headline": "52 Advocates Honoured",
+        "subHeadline": "Fifty-two lawyers recognized for free defense",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_8c35172be01748caa40f8de73dd0a20a/shot_06_eaed487faf42.jpg",
+        "showOverlay": true,
+        "badgeText": "52 Advocates Honoured",
+        "sourceCitation": "vietnix.vn",
+        "creditText": "Credit: vietnix.vn",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "right"
+      },
+      "media_credit": {
+        "url": "https://vietnix.vn/wp-content/uploads/2022/03/access-la-gi.webp",
+        "title": "Microsoft Access là gì? Cách dùng Microsoft Access | Vietnix",
+        "source_url": "https://vietnix.vn/microsoft-access-la-gi/",
+        "source_name": "Bing"
+      }
+    },
+    {
+      "shot_id": 7,
+      "beat_type": "twist",
+      "archetype": "full_bleed_broll",
+      "headline": "The Hidden Costs",
+      "sub_headline": "Systemic imbalance skews courtroom legal outcomes",
+      "transition_type": "zoom_punch",
+      "start_frame": 579,
+      "duration_in_frames": 225,
+      "props": {
+        "headline": "The Hidden Costs",
+        "subHeadline": "Systemic imbalance skews courtroom legal outcomes",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_8c35172be01748caa40f8de73dd0a20a/shot_07_45f73dfc567d.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "pollinations flux",
+        "creditText": "Credit: pollinations flux",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "zoom_out"
+      },
+      "media_credit": {
+        "source_name": "AI illustration",
+        "attribution": "Pollinations FLUX"
+      }
+    },
+    {
+      "shot_id": 8,
+      "beat_type": "proof",
+      "archetype": "full_bleed_broll",
+      "headline": "Fading Public Faith",
+      "sub_headline": "Unequal footing shakes everyday courtroom confidence",
+      "transition_type": "flash_cut",
+      "start_frame": 804,
+      "duration_in_frames": 233,
+      "props": {
+        "headline": "Fading Public Faith",
+        "subHeadline": "Unequal footing shakes everyday courtroom confidence",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_8c35172be01748caa40f8de73dd0a20a/shot_09_475042c54a36.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "flux.1-schnell",
+        "creditText": "Credit: flux.1-schnell",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "left"
+      },
+      "media_credit": {
+        "source_name": "AI illustration",
+        "attribution": "FLUX.1-schnell"
+      }
+    },
+    {
+      "shot_id": 9,
+      "beat_type": "proof",
+      "archetype": "headline_cutout",
+      "headline": "Value Free Defense",
+      "sub_headline": "Pro bono support strengthens the entire bench",
+      "transition_type": "crossfade",
+      "start_frame": 1037,
+      "duration_in_frames": 101,
+      "props": {
+        "headline": "Value Free Defense",
+        "subHeadline": "Pro bono support strengthens the entire bench",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_8c35172be01748caa40f8de73dd0a20a/shot_11_e2c706792e95.jpg",
+        "sourceCitation": "Wikipedia",
+        "publication": "Wikipedia",
+        "dateStamp": "Photo report",
+        "highlightText": "Value Free Defense",
+        "stampText": "In focus"
+      },
+      "media_credit": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Senior_Advocate_Kapil_Sibal.jpg/1280px-Senior_Advocate_Kapil_Sibal.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "title": "Kapil Sibal Senior_Advocate_Kapil_Sibal.jpg",
+        "source_url": "https://en.wikipedia.org/wiki/Kapil_Sibal",
+        "source_name": "Wikipedia"
+      }
+    },
+    {
+      "shot_id": 10,
+      "beat_type": "proof",
+      "archetype": "full_bleed_broll",
+      "headline": "True Equal Stand",
+      "sub_headline": "Justice delivery demands fair citizen representation",
+      "transition_type": "slide_wipe",
+      "start_frame": 1138,
+      "duration_in_frames": 109,
+      "props": {
+        "headline": "True Equal Stand",
+        "subHeadline": "Justice delivery demands fair citizen representation",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_8c35172be01748caa40f8de73dd0a20a/shot_12_0a203a17f136.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "flux.1-schnell",
+        "creditText": "Credit: flux.1-schnell",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "right"
+      },
+      "media_credit": {
+        "source_name": "AI illustration",
+        "attribution": "FLUX.1-schnell"
+      }
+    },
+    {
+      "shot_id": 11,
+      "beat_type": "cta",
+      "archetype": "full_bleed_broll",
+      "headline": "Mandatory Legal Aid?",
+      "sub_headline": "Should pro bono cases be legally compulsory",
+      "transition_type": "zoom_punch",
+      "start_frame": 1247,
+      "duration_in_frames": 87,
+      "props": {
+        "headline": "Mandatory Legal Aid?",
+        "subHeadline": "Should pro bono cases be legally compulsory",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_8c35172be01748caa40f8de73dd0a20a/shot_13_63732cbea34a.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "flux.1-schnell",
+        "creditText": "Credit: flux.1-schnell",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "zoom_out"
+      },
+      "media_credit": {
+        "source_name": "AI illustration",
+        "attribution": "FLUX.1-schnell"
+      }
+    },
+    {
+      "shot_id": 12,
+      "beat_type": "cta",
+      "archetype": "full_bleed_broll",
+      "headline": "Join The Debate",
+      "sub_headline": "Share your perspective and follow for more",
+      "transition_type": "flash_cut",
+      "start_frame": 1334,
+      "duration_in_frames": 63,
+      "props": {
+        "headline": "Join The Debate",
+        "subHeadline": "Share your perspective and follow for more",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_8c35172be01748caa40f8de73dd0a20a/shot_14_e17bb4b3bf1a.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "flux.1-schnell",
+        "creditText": "Credit: flux.1-schnell",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "left"
+      },
+      "media_credit": {
+        "source_name": "AI illustration",
+        "attribution": "FLUX.1-schnell"
+      }
+    }
+  ]
+}

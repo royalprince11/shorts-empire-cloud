@@ -1,0 +1,2977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="manifest" href="/manifest.json" />
+  <title>Shorts Empire — Autonomous Studio</title>
+  <script data-theme-init="1">
+    (function(){
+      var pref = localStorage.getItem("studio_theme_pref") || "auto";
+      var sysLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+      var eff = pref === "auto" ? (sysLight ? "light" : "dark") : pref;
+      document.documentElement.setAttribute("data-theme", eff);
+      document.documentElement.setAttribute("data-theme-pref", pref);
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #05070c;
+      --surface: rgba(18, 23, 35, 0.70);
+      --surface-2: rgba(25, 32, 48, 0.65);
+      --solid: #0f1420;
+      --hairline: rgba(255, 255, 255, 0.08);
+      --hairline-hi: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --text-2: #cbd5e1;
+      --muted: #8492a6;
+      --blue: #3b82f6;
+      --blue-soft: rgba(59, 130, 246, 0.15);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --ig-grad: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+      --yt-red: #ff0033;
+      --r-lg: 22px;
+      --r-md: 15px;
+      --r-sm: 11px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      width: 100%; max-width: 100vw; overflow-x: clip;
+      background: var(--bg); color: var(--text);
+      font-family: var(--font); font-size: 14px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      background-image:
+        radial-gradient(900px 500px at 15% -15%, rgba(59, 130, 246, 0.15), transparent 60%),
+        radial-gradient(700px 480px at 88% 8%, rgba(16, 185, 129, 0.09), transparent 60%),
+        radial-gradient(600px 500px at 50% 105%, rgba(129, 140, 248, 0.08), transparent 60%);
+      background-attachment: fixed;
+    }
+
+    /* App Layout */
+    .app { display: flex; min-height: 100dvh; width: 100%; }
+
+    /* Desktop Left Glass Rail */
+    .sidebar {
+      display: none;
+      width: 244px; flex-shrink: 0;
+      position: sticky; top: 0; height: 100dvh; overflow-y: auto;
+      padding: 18px 14px;
+      background: rgba(8, 11, 19, 0.78);
+      backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px);
+      border-right: 1px solid var(--hairline);
+      flex-direction: column; gap: 18px;
+    }
+    .logo-wrap { display: flex; align-items: center; gap: 11px; padding: 4px 8px; }
+    .logo-orb {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.45);
+      display: grid; place-items: center; font-size: 16px;
+    }
+    .logo-name { font-weight: 700; font-size: 15px; letter-spacing: -0.02em; }
+    .logo-sub { font-size: 11px; color: var(--muted); }
+
+    .rail-nav { display: flex; flex-direction: column; gap: 4px; }
+    .rail-btn {
+      width: 100%; border: 0; background: transparent; color: var(--muted);
+      padding: 11px 12px; border-radius: 12px;
+      display: flex; align-items: center; gap: 11px;
+      font-family: var(--font); font-size: 13.5px; font-weight: 600;
+      cursor: pointer; text-align: left; transition: all 0.16s ease;
+    }
+    .rail-btn:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    .rail-btn.active { color: #fff; background: rgba(59, 130, 246, 0.16); box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.35); }
+    .rail-btn .ic { font-size: 16px; width: 20px; text-align: center; }
+    .rail-count {
+      margin-left: auto; font-size: 11px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px;
+      background: rgba(255,255,255,0.08); color: var(--text-2);
+    }
+
+    .rail-foot {
+      margin-top: auto; display: flex; flex-direction: column; gap: 8px;
+      padding-top: 14px; border-top: 1px solid var(--hairline);
+    }
+    .status-pill {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 11px; border-radius: 11px; font-size: 12px; font-weight: 600;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--hairline);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); display: inline-block; }
+    .dot.ok { background: var(--green); box-shadow: 0 0 8px rgba(16,185,129,0.8); }
+    .dot.warn { background: var(--amber); }
+    .dot.err { background: var(--red); }
+
+    /* Content Area */
+    .content-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+    /* Mobile / Slim Top Header */
+    .header {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 16px;
+      background: rgba(5, 7, 12, 0.72);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .page-heading { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; margin: 0; white-space: nowrap; }
+    .ist-tag {
+      font-size: 11px; font-weight: 600; color: var(--muted);
+      padding: 3px 9px; border-radius: 999px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--hairline);
+      white-space: nowrap;
+    }
+    .header-right { display: flex; align-items: center; gap: 7px; }
+
+    .main-pad {
+      width: 100%; max-width: 1060px; margin: 0 auto;
+      padding: 18px 14px 104px;
+    }
+
+    @media (min-width: 1024px) {
+      .sidebar { display: flex; }
+      .main-pad { padding: 26px 32px 48px; }
+      .mobile-dock { display: none !important; }
+      .mob-brand { display: none !important; }
+    }
+
+    /* Glass Cards & Typography */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      padding: 20px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+    }
+    .subcard {
+      background: rgba(10, 14, 24, 0.76);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-md);
+      padding: 14px;
+    }
+    .section-head {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .h2 { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+    .h3 { font-size: 15px; font-weight: 700; letter-spacing: -0.015em; margin: 0; }
+    .sub { font-size: 12.5px; color: var(--muted); margin: 3px 0 0; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+    /* Grids */
+    .g2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .g3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 680px) {
+      .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    /* Inputs & Buttons */
+    label.lbl { display: block; font-size: 12px; font-weight: 600; color: var(--text-2); margin-bottom: 7px; }
+    input[type="text"], input[type="password"], input[type="number"], select, textarea {
+      width: 100%; min-height: 46px; padding: 11px 14px;
+      border-radius: 13px; border: 1px solid var(--hairline-hi);
+      background: rgba(6, 9, 17, 0.88); color: var(--text);
+      font-family: var(--font); font-size: 15px; outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft);
+    }
+
+    .btn {
+      min-height: 44px; padding: 10px 16px; border-radius: 13px;
+      border: 1px solid var(--hairline-hi); background: rgba(255,255,255,0.06);
+      color: var(--text); font-family: var(--font); font-size: 13.5px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      text-decoration: none; transition: all 0.14s ease; white-space: nowrap;
+    }
+    .btn:hover { background: rgba(255,255,255,0.11); }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      border-color: rgba(96, 165, 250, 0.45); color: #fff;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.36);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-yt { background: rgba(255, 0, 51, 0.16); border-color: rgba(255, 0, 51, 0.45); color: #ff8099; }
+    .btn-ig { background: rgba(221, 42, 123, 0.16); border-color: rgba(221, 42, 123, 0.45); color: #f9a8d4; }
+    .btn-tg { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.42); color: #7dd3fc; }
+    .btn-ok { background: var(--green-soft); border-color: rgba(16,185,129,0.42); color: #6ee7b7; }
+    .btn-danger { background: var(--red-soft); border-color: rgba(239,68,68,0.4); color: #fca5a5; }
+    .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 12px; border-radius: 10px; }
+    .icon-btn {
+      width: 38px; height: 38px; padding: 0; border-radius: 11px;
+      border: 1px solid var(--hairline); background: rgba(255,255,255,0.05);
+      color: var(--text); font-size: 15px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.11); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--hairline); color: var(--text-2);
+    }
+    .badge.ok { background: var(--green-soft); border-color: rgba(16,185,129,0.35); color: #6ee7b7; }
+    .badge.warn { background: var(--amber-soft); border-color: rgba(245,158,11,0.35); color: #fcd34d; }
+    .badge.err { background: var(--red-soft); border-color: rgba(239,68,68,0.35); color: #fca5a5; }
+    .badge.info { background: var(--blue-soft); border-color: rgba(59,130,246,0.4); color: #93c5fd; }
+
+    /* Segmented Control (Apple style) */
+    .seg {
+      display: inline-flex; padding: 4px; border-radius: 13px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--hairline);
+      gap: 4px;
+    }
+    .seg-btn {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 8px 16px; border-radius: 9px; font-family: var(--font);
+      font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .seg-btn.active { background: rgba(255,255,255,0.14); color: #fff; }
+
+    /* Niche Pills */
+    .niche-strip { display: flex; flex-wrap: wrap; gap: 8px; }
+    .niche-pill {
+      min-height: 40px; padding: 7px 14px; border-radius: 999px;
+      border: 1px solid var(--hairline-hi); background: rgba(255,255,255,0.04);
+      color: var(--text-2); font-size: 13px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.14s ease;
+    }
+    .niche-pill:hover { background: rgba(255,255,255,0.09); }
+    .niche-pill.active {
+      background: var(--blue-soft); border-color: rgba(59, 130, 246, 0.72); color: #fff;
+      box-shadow: 0 0 18px rgba(59, 130, 246, 0.22);
+    }
+
+    /* Visual Style Preview Cards */
+    .style-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    }
+    @media (min-width: 680px) { .style-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .style-card {
+      border: 1px solid var(--hairline); border-radius: 14px;
+      background: rgba(9, 13, 22, 0.8); padding: 11px 12px;
+      cursor: pointer; text-align: left; color: var(--text);
+      display: flex; flex-direction: column; gap: 5px; transition: all 0.15s ease;
+    }
+    .style-card:hover { border-color: var(--hairline-hi); transform: translateY(-1px); }
+    .style-card.active { border-color: var(--blue); background: rgba(59, 130, 246, 0.14); box-shadow: 0 0 0 1px rgba(59,130,246,0.4); }
+    .swatch { height: 6px; border-radius: 99px; width: 42px; margin-bottom: 2px; }
+
+    /* Quick Viral Ideas Strip on Studio */
+    .idea-chip {
+      padding: 10px 13px; border-radius: 13px;
+      background: rgba(255,255,255,0.035); border: 1px solid var(--hairline);
+      cursor: pointer; text-align: left; color: var(--text);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      transition: all 0.14s ease; width: 100%;
+    }
+    .idea-chip:hover { border-color: rgba(59,130,246,0.5); background: rgba(59,130,246,0.08); }
+
+    /* Video Vault Grid */
+    .vault-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+    .v-card {
+      background: rgba(9, 13, 22, 0.85); border: 1px solid var(--hairline);
+      border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .v-card video { width: 100%; aspect-ratio: 9/16; max-height: 350px; object-fit: cover; background: #000; }
+    .v-body { padding: 13px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+
+    /* Collapsible Fine-Tune */
+    details.tune {
+      border: 1px solid var(--hairline); border-radius: 14px;
+      background: rgba(255,255,255,0.02); padding: 11px 14px;
+    }
+    details.tune summary {
+      cursor: pointer; list-style: none; font-size: 13px; font-weight: 600; color: var(--muted);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    details.tune[open] summary { color: var(--text); margin-bottom: 14px; }
+
+    /* Progress & Live Phases */
+    .progress-bar { width: 100%; height: 8px; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #3b82f6, #10b981); transition: width 0.35s ease; }
+    .phase-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
+    @media (min-width: 680px) { .phase-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .phase {
+      padding: 12px; border-radius: 14px;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--hairline);
+    }
+    .phase.completed { border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.07); }
+    .phase.running { border-color: rgba(59,130,246,0.65); background: rgba(59,130,246,0.10); }
+    .phase.failed { border-color: rgba(239,68,68,0.55); background: rgba(239,68,68,0.08); }
+    .logs {
+      background: #04060b; border: 1px solid var(--hairline); border-radius: 14px;
+      padding: 13px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px; color: #cbd5e1; max-height: 240px; overflow-y: auto;
+      white-space: pre-wrap; word-break: break-word;
+    }
+
+    /* Slide-Over AI Co-Pilot Drawer (Zero workspace clutter!) */
+    .copilot-fab {
+      position: fixed; right: 20px; bottom: 22px; z-index: 55;
+      min-height: 48px; padding: 0 18px; border-radius: 999px;
+      border: 1px solid rgba(96, 165, 250, 0.5);
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff; font-family: var(--font); font-size: 14px; font-weight: 700;
+      box-shadow: 0 14px 36px rgba(37, 99, 235, 0.5);
+      cursor: pointer; display: none; align-items: center; gap: 8px;
+    }
+    @media (min-width: 1024px) { .copilot-fab { display: inline-flex; } }
+
+    .drawer-mask {
+      position: fixed; inset: 0; z-index: 70;
+      background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(8px);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .drawer-mask.open { opacity: 1; pointer-events: auto; }
+    .copilot-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; z-index: 75;
+      width: 100%; max-width: 430px;
+      background: rgba(11, 15, 26, 0.94);
+      backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
+      border-left: 1px solid var(--hairline-hi);
+      transform: translateX(100%); transition: transform 0.24s cubic-bezier(.22,1,.36,1);
+      display: flex; flex-direction: column;
+      padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+    }
+    .copilot-drawer.open { transform: translateX(0); }
+    .chat-feed {
+      flex: 1; min-height: 0; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 10px;
+      padding: 12px 2px;
+    }
+    .msg {
+      max-width: 90%; padding: 11px 14px; border-radius: 16px;
+      font-size: 13.5px; line-height: 1.5; word-wrap: break-word;
+    }
+    .msg.user { align-self: flex-end; background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; border-bottom-right-radius: 4px; }
+    .msg.bot { align-self: flex-start; background: rgba(255,255,255,0.06); border: 1px solid var(--hairline); color: var(--text); border-bottom-left-radius: 4px; }
+    .msg code { background: rgba(0,0,0,0.45); padding: 1px 6px; border-radius: 6px; font-size: 12px; color: #93c5fd; }
+    .chips-row { display: flex; gap: 6px; overflow-x: auto; padding: 6px 0 9px; scrollbar-width: none; }
+    .chips-row::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0; padding: 6px 11px; border-radius: 999px;
+      border: 1px solid var(--hairline-hi); background: rgba(255,255,255,0.05);
+      color: var(--text-2); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .chip:hover { border-color: var(--blue); color: #fff; }
+    .chat-bar { display: flex; gap: 8px; padding-top: 8px; border-top: 1px solid var(--hairline); }
+
+    /* Mobile Floating Glass Bottom Dock */
+    .mobile-dock {
+      position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 50;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 5px; border-radius: 20px;
+      background: rgba(12, 16, 28, 0.88);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--hairline-hi);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.65);
+    }
+    .dock-btn {
+      border: 0; background: transparent; color: var(--muted);
+      min-height: 48px; border-radius: 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; font-size: 10.5px; font-weight: 600; cursor: pointer;
+    }
+    .dock-btn .ic { font-size: 17px; line-height: 1; }
+    .dock-btn.active { color: #60a5fa; background: rgba(59, 130, 246, 0.16); }
+
+    /* Views & Modals */
+    .page { display: none; flex-direction: column; gap: 18px; }
+    .page.active { display: flex; }
+
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(0,0,0,0.72); backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 470px; max-height: 88dvh; overflow-y: auto;
+      background: #0e1422; border: 1px solid var(--hairline-hi);
+      border-radius: 22px; padding: 20px; box-shadow: 0 24px 64px rgba(0,0,0,0.75);
+    }
+
+    .toast {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+      z-index: 100; padding: 11px 18px; border-radius: 999px;
+      background: #111827; border: 1px solid var(--hairline-hi); color: #fff;
+      font-size: 13px; font-weight: 600; box-shadow: 0 14px 36px rgba(0,0,0,0.7);
+      display: none; max-width: 92vw; text-align: center;
+    }
+    .toast.show { display: block; }
+    .toast.ok { border-color: rgba(16,185,129,0.6); color: #6ee7b7; }
+    .toast.err { border-color: rgba(239,68,68,0.6); color: #fca5a5; }
+    .banner {
+      padding: 13px 15px; border-radius: 15px; font-size: 13px; line-height: 1.5;
+      border: 1px solid rgba(245,158,11,0.35); background: var(--amber-soft); color: #fde68a;
+    }
+    .run-card { cursor: pointer; transition: all 0.14s ease; }
+    .run-card:hover { border-color: rgba(59,130,246,0.45); background: rgba(59,130,246,0.06); }
+    .run-card.selected { border-color: var(--blue); background: rgba(59,130,246,0.14); box-shadow: 0 0 0 1px rgba(59,130,246,0.4); }
+    @keyframes pulseDot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.78)} }
+    .dot.live { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; animation: pulseDot 1.3s infinite; }
+    .banner.ok { border-color: rgba(16,185,129,0.35); background: var(--green-soft); color: #a7f3d0; }
+
+    /* ==================== V15.1 FULL NEUMORPHISM (AUTO SYSTEM DAY/DARK) ==================== */
+    html[data-theme="light"] {
+      --bg: #e6ecf5;
+      --surface: #e6ecf5;
+      --surface-2: #edf2f9;
+      --solid: #dfe7f2;
+      --hairline: rgba(255, 255, 255, 0.72);
+      --hairline-hi: rgba(148, 163, 184, 0.32);
+      --text: #182234;
+      --text-2: #36465f;
+      --muted: #5d6e87;
+      --blue: #2563eb;
+      --blue-soft: rgba(37, 99, 235, 0.12);
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.13);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.14);
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.13);
+      --neu-out: 9px 9px 20px #c4cedf, -9px -9px 20px #ffffff;
+      --neu-out-sm: 4px 4px 10px #c4cedf, -4px -4px 10px #ffffff;
+      --neu-in: inset 6px 6px 12px #c4cedf, inset -6px -6px 12px #ffffff;
+      --neu-in-sm: inset 3px 3px 7px #c4cedf, inset -3px -3px 7px #ffffff;
+      --neu-btn-grad: linear-gradient(145deg, #edf2fa, #dce4f0);
+    }
+
+    html[data-theme="dark"], :root {
+      --bg: #181c26;
+      --surface: #181c26;
+      --surface-2: #1f2431;
+      --solid: #141821;
+      --hairline: rgba(255, 255, 255, 0.045);
+      --hairline-hi: rgba(255, 255, 255, 0.10);
+      --text: #eef2f8;
+      --text-2: #c6d0e0;
+      --muted: #8896ae;
+      --blue: #4f8cff;
+      --blue-soft: rgba(79, 140, 255, 0.16);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.16);
+      --neu-out: 9px 9px 20px #0e1118, -9px -9px 20px #222836;
+      --neu-out-sm: 4px 4px 10px #0e1118, -4px -4px 10px #222836;
+      --neu-in: inset 6px 6px 12px #0e1118, inset -6px -6px 12px #222836;
+      --neu-in-sm: inset 3px 3px 7px #0e1118, inset -3px -3px 7px #222836;
+      --neu-btn-grad: linear-gradient(145deg, #1d222e, #151922);
+    }
+
+    html, body {
+      background: var(--bg) !important;
+      background-image: none !important;
+      color: var(--text) !important;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .sidebar {
+      background: var(--bg) !important;
+      backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+      border-right: none !important;
+      box-shadow: var(--neu-out) !important;
+      z-index: 20;
+    }
+    .header {
+      background: var(--bg) !important;
+      backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+      border-bottom: none !important;
+      box-shadow: var(--neu-out-sm) !important;
+    }
+    .mobile-dock {
+      background: var(--bg) !important;
+      backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+      border-top: none !important;
+      box-shadow: var(--neu-out) !important;
+    }
+
+    .card, .v-card, .modal-box, .copilot-drawer {
+      background: var(--bg) !important;
+      backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+      border: 1px solid var(--hairline) !important;
+      box-shadow: var(--neu-out) !important;
+      border-radius: 22px !important;
+      color: var(--text) !important;
+    }
+
+    .subcard, .phase, .logs, .chat-feed, details.tune, .seg, .banner {
+      background: var(--bg) !important;
+      border: 1px solid var(--hairline) !important;
+      box-shadow: var(--neu-in) !important;
+      border-radius: 16px !important;
+      color: var(--text) !important;
+    }
+
+    input[type="text"], input[type="password"], input[type="number"], select, textarea {
+      background: var(--bg) !important;
+      color: var(--text) !important;
+      border: 1px solid var(--hairline) !important;
+      box-shadow: var(--neu-in-sm) !important;
+      border-radius: 13px !important;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none !important;
+      border-color: var(--blue) !important;
+      box-shadow: var(--neu-in-sm), 0 0 0 2px var(--blue-soft) !important;
+    }
+
+    .btn, .icon-btn, .rail-btn, .dock-btn, .niche-pill, .style-card, .idea-chip, .chip, .seg-btn, .status-pill, .ist-tag, .copilot-fab {
+      background: var(--neu-btn-grad) !important;
+      color: var(--text-2) !important;
+      border: 1px solid var(--hairline) !important;
+      box-shadow: var(--neu-out-sm) !important;
+      transition: all 0.18s ease !important;
+    }
+    .btn:hover, .icon-btn:hover, .rail-btn:hover, .niche-pill:hover, .style-card:hover, .idea-chip:hover, .chip:hover, .seg-btn:hover {
+      color: var(--text) !important;
+      transform: translateY(-1px);
+    }
+    .btn:active, .icon-btn:active, .rail-btn.active, .dock-btn.active, .niche-pill.active, .style-card.active, .seg-btn.active {
+      background: var(--bg) !important;
+      box-shadow: var(--neu-in-sm) !important;
+      color: var(--blue) !important;
+      transform: translateY(0) !important;
+    }
+
+    .btn-primary, .copilot-fab {
+      background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
+      color: #ffffff !important;
+      border: none !important;
+      box-shadow: var(--neu-out-sm), 0 6px 18px rgba(37, 99, 235, 0.35) !important;
+    }
+    .btn-primary:hover, .copilot-fab:hover {
+      color: #ffffff !important;
+      filter: brightness(1.06);
+    }
+    .btn-primary:active {
+      box-shadow: inset 3px 3px 8px rgba(15, 23, 42, 0.35) !important;
+      color: #ffffff !important;
+    }
+
+    .badge {
+      background: var(--bg) !important;
+      box-shadow: var(--neu-in-sm) !important;
+      border: 1px solid var(--hairline) !important;
+      color: var(--text-2) !important;
+    }
+    .badge.ok { color: var(--green) !important; }
+    .badge.warn { color: var(--amber) !important; }
+    .badge.err { color: var(--red) !important; }
+    .rail-count { background: var(--bg) !important; box-shadow: var(--neu-in-sm) !important; color: var(--text-2) !important; }
+    .toast { background: var(--bg) !important; color: var(--text) !important; box-shadow: var(--neu-out) !important; border: 1px solid var(--hairline) !important; }
+    .msg { background: var(--bg) !important; color: var(--text) !important; box-shadow: var(--neu-out-sm) !important; border: 1px solid var(--hairline) !important; }
+    .msg.user { background: linear-gradient(135deg, #3b82f6, #2563eb) !important; color: #ffffff !important; }
+    .neu-row { padding: 10px 12px; border-radius: 13px; background: var(--bg); box-shadow: var(--neu-in-sm); border: 1px solid var(--hairline); }
+    .agent-card { padding: 14px; border-radius: 16px; background: var(--bg); box-shadow: var(--neu-out-sm); border: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 6px; }
+
+
+    @keyframes livePulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.25); } }
+    .pulse-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); display: inline-block; animation: livePulse 1.3s infinite ease-in-out; box-shadow: 0 0 10px var(--green); }
+    .agent-card { cursor: pointer; transition: transform 0.16s ease, box-shadow 0.16s ease; }
+    .agent-card:hover { transform: translateY(-2px); border-color: var(--blue) !important; }
+    .agent-card.is-running { border-color: var(--green) !important; box-shadow: var(--neu-out-sm), 0 0 0 1.5px var(--green-soft) !important; }
+    .niche-chip-btn { padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; background: var(--neu-btn-grad); color: var(--text-2); border: 1px solid var(--hairline); box-shadow: var(--neu-out-sm); transition: all 0.15s ease; }
+    .niche-chip-btn.active { background: var(--bg); box-shadow: var(--neu-in-sm); color: var(--blue); border-color: var(--blue); }
+
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <div class="app">
+    <!-- ==================== DESKTOP LEFT RAIL ==================== -->
+    <aside class="sidebar">
+      <div class="logo-wrap">
+        <div class="logo-orb">⚡</div>
+        <div>
+          <div class="logo-name">Shorts Empire</div>
+          <div class="logo-sub">Autonomous V3 Studio</div>
+        </div>
+      </div>
+
+      <nav class="rail-nav">
+        <button class="rail-btn active" data-page="newsroom" onclick="go('newsroom')"><span class="ic">🎯</span>Mission Control</button>
+        <button class="rail-btn" data-page="studio" onclick="go('studio')"><span class="ic">🎬</span>Create Studio</button>
+        <button class="rail-btn" data-page="vault" onclick="go('vault')"><span class="ic">🎞️</span>Videos &amp; Vault<span id="railVaultCount" class="rail-count">0</span></button>
+        <button class="rail-btn" data-page="channels" onclick="go('channels')"><span class="ic">🔌</span>Channels &amp; Queue</button>
+      </nav>
+
+      <div class="rail-foot">
+        <div class="status-pill">
+          <span><span id="sbDot" class="dot"></span> Supabase Cloud</span>
+          <span id="sbStateTxt" class="muted">...</span>
+        </div>
+        <div class="status-pill">
+          <span><span id="tgDot" class="dot"></span> Telegram Storage</span>
+          <span id="tgStateTxt" class="muted">...</span>
+        </div>
+        <div class="row" style="margin-top:4px;">
+          <button class="btn btn-sm" style="flex:1;" onclick="forceSync()">↻ Sync</button>
+          <button class="btn btn-sm" style="flex:1;" onclick="openUniModal()">⚙️ Defaults</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <div class="content-wrap">
+      <header class="header">
+        <div class="header-left">
+          <div class="logo-orb mob-brand" style="width:28px;height:28px;font-size:14px;">⚡</div>
+          <button id="navBackBtn" class="btn btn-sm" style="display:none;padding:5px 10px;border-radius:10px;" onclick="goBack()">← Back</button>
+          <h1 id="pageTitle" class="page-heading">Mission Control</h1>
+          <span id="istClock" class="ist-tag">--:-- IST</span>
+        </div>
+        <div class="header-right">
+          <button id="themeToggleBtn" type="button" class="btn btn-sm" style="padding:5px 10px;border-radius:12px;font-size:12px;" onclick="cycleStudioTheme()" title="Theme: Auto / Light / Dark">🖥️ Auto</button>
+          <button id="chromeNotifBtn" type="button" class="btn btn-sm" style="padding:5px 10px;border-radius:12px;font-size:12px;" onclick="toggleChromeAlerts()" title="Enable Real Chrome Desktop Notifications">🔔 Alerts: OFF</button>
+          <button id="notifBellBtn" type="button" class="icon-btn" style="position:relative;" onclick="toggleNotifCenter()" title="Notification Center">📬<span id="notifUnreadBadge" style="display:none;position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--red);color:#fff;font-size:10px;font-weight:800;line-height:16px;text-align:center;">0</span></button>
+          <button id="headerLiveBtn" type="button" class="btn btn-sm" style="padding:5px 10px;border-radius:12px;font-size:12px;" onclick="go('live')" title="Live Render Pipeline Logs">📡 Live <span id="railLiveCount" class="muted"></span></button>
+          <span id="topSyncBadge" class="badge">Syncing...</span>
+          <button class="icon-btn" title="AI Co-Pilot (Ctrl+K)" onclick="openCopilot()">✨</button>
+          <button class="icon-btn" title="Universal Settings" onclick="openUniModal()">⚙️</button>
+          <button class="icon-btn" title="PIN Lock" onclick="openPinModal()">🔒</button>
+        </div>
+      </header>
+
+      <main class="main-pad">
+
+        <!-- ==================== PAGE 1: STUDIO (CREATE) ==================== -->
+        <section id="page-studio" class="page">
+          <div class="card stack">
+            <div class="section-head" style="margin-bottom:0;">
+              <div>
+                <h2 class="h2">Produce a 9:16 Viral Short</h2>
+                <p id="studioSub" class="sub">Real-time internet photos + 5 visual themes + Hinglish AI narration</p>
+              </div>
+              <span id="studioChannelBadge" class="badge warn">Checking...</span>
+            </div>
+
+            <div>
+              <label class="lbl">1. Choose Category</label>
+              <div id="studioNichePills" class="niche-strip"></div>
+            </div>
+
+            <div>
+              <label class="lbl" for="topicInput">2. Topic <span class="muted">(leave blank to auto-pick #1 viral outlier)</span></label>
+              <input id="topicInput" type="text" placeholder="Type any topic, or tap a trending idea below..." />
+            </div>
+
+            <div>
+              <label class="lbl">3. Visual Theme &amp; Effects Pack</label>
+              <div id="styleCardsGrid" class="style-grid"></div>
+            </div>
+
+            <div class="row">
+              <button id="launchBtn" class="btn btn-primary" style="flex:1; min-width:200px; min-height:48px; font-size:15px;" onclick="launchRender()">
+                🚀 Generate 9:16 Short
+              </button>
+              <button class="btn" style="min-height:48px;" onclick="triggerScan(state.niche)">🧠 Scan &amp; Train</button>
+            </div>
+
+            <details class="tune">
+              <summary>Fine-Tune Voice, Approval, Platforms &amp; Schedule <span>▾</span></summary>
+              <div class="g2">
+                <div>
+                  <label class="lbl">Voice Speaker</label>
+                  <select id="ovSpeaker">
+                    <option value="shubh">Shubh — Deep Documentary Male</option>
+                    <option value="aditya">Aditya — Crisp News Anchor</option>
+                    <option value="rahul">Rahul — Energetic Sports/Viral</option>
+                    <option value="ritu">Ritu — Expressive Female</option>
+                    <option value="priya">Priya — Warm Narrator Female</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl">Approval Mode</label>
+                  <select id="ovApproval">
+                    <option value="approval_required">Review Before Posting</option>
+                    <option value="auto_publish">Auto-Publish on Schedule</option>
+                    <option value="draft_only">Save as Draft Only</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl">YouTube Visibility</label>
+                  <select id="ovPrivacy">
+                    <option value="unlisted">Unlisted</option>
+                    <option value="private">Private</option>
+                    <option value="public">Public</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl">Custom IST Time (optional)</label>
+                  <input id="ovSlot" type="text" placeholder="Auto next slot (e.g. 19:30)" />
+                </div>
+              </div>
+              <div class="row" style="margin-top:12px;">
+                <label class="row" style="cursor:pointer; font-weight:600;">
+                  <input type="checkbox" id="ovYt" checked /> YouTube Shorts
+                </label>
+                <label class="row" style="cursor:pointer; font-weight:600; margin-left:14px;">
+                  <input type="checkbox" id="ovIg" checked /> Instagram Reels
+                </label>
+              </div>
+            </details>
+          </div>
+
+          <!-- Instant Trending Ideas Strip right inside Studio -->
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <h3 class="h3">🔥 Instant Viral Ideas for This Category</h3>
+                <p class="sub">Tap any learned playbook idea or live headline to load it immediately</p>
+              </div>
+              <button class="btn btn-sm" onclick="go('brain')">Open Full Brain →</button>
+            </div>
+            <div id="studioQuickIdeas" class="g2">
+              <div class="muted">Loading live ideas...</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 2: VAULT & TELEGRAM STORAGE ==================== -->
+                <!-- ==================== PAGE 1B: UNIFIED NEWSROOM (V14.3) ==================== -->
+        <section id="page-newsroom" class="page active">
+          <!-- Super-Agent Live Pulse & Controls -->
+          <div class="card stack" style="gap:12px;">
+            <div class="section-head" style="margin-bottom:0;">
+              <div>
+                <h2 class="h2" style="margin:0;">Mission Control — 12 Agents + Super-Agent</h2>
+                <p id="nrSubLine" class="sub" style="margin-top:3px;">Syncing real-time status across all 7 niches...</p>
+              </div>
+              <div class="row" style="gap:8px;flex-wrap:wrap;">
+                <span id="nrCountdownBadge" class="badge ok">⏱ Next :00 Auto-Run: --m</span>
+                <button id="nrRunAllBtn" type="button" class="btn btn-primary btn-sm" onclick="nrRunAllAgentsNow(this)">⚡ Run All Agents Now</button>
+                <button type="button" class="btn btn-sm" onclick="loadUnifiedNewsroom()">↻ Refresh</button>
+              </div>
+            </div>
+
+            <div id="nrWatchdogBanner" class="neu-row" style="display:none;justify-content:space-between;align-items:center;gap:10px;border:1.5px solid var(--amber) !important;">
+              <div style="font-size:12.5px;font-weight:700;color:var(--amber);">⚠️ Scraper Watchdog: <span id="nrWatchdogTxt">Hourly scout delayed > 75 min!</span></div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="nrRunAllAgentsNow(this)">⚡ Auto-Restart Scraper</button>
+            </div>
+
+            <!-- Live Active Render Banner (Abhi Kya Ban Raha Hai) -->
+            <div id="nrActiveBanner" class="neu-row" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                <span id="nrPulseDot" class="dot ok"></span>
+                <div>
+                  <div id="nrActiveTitle" style="font-weight:700;font-size:13px;">Super-Agent S00 — Standing by for next hourly cycle</div>
+                  <div id="nrActiveMeta" class="muted" style="font-size:11.5px;">Checking active renders &amp; scheduled Story Packs...</div>
+                </div>
+              </div>
+              <div class="row" style="gap:6px;">
+                <span id="nrVaultBadge" class="badge">Vault: --</span>
+                <button type="button" class="btn btn-sm" onclick="go('live')">📡 Live Logs</button>
+              </div>
+            </div>
+
+            <!-- Per-Niche Filter Bar (Every Niche Has Its Own 12 Agents + Super-Agent!) -->
+            <div id="nrNicheBar" style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="niche-chip-btn active" data-niche="all" onclick="setNrNiche('all')">🌐 All 7 Niches</button>
+              <button type="button" class="niche-chip-btn" data-niche="tech_ai" onclick="setNrNiche('tech_ai')">🤖 Tech &amp; AI</button>
+              <button type="button" class="niche-chip-btn" data-niche="finance_business" onclick="setNrNiche('finance_business')">💰 Finance</button>
+              <button type="button" class="niche-chip-btn" data-niche="cricket_sports" onclick="setNrNiche('cricket_sports')">🏏 Cricket</button>
+              <button type="button" class="niche-chip-btn" data-niche="india_geopolitics" onclick="setNrNiche('india_geopolitics')">🇮🇳 Geopolitics</button>
+              <button type="button" class="niche-chip-btn" data-niche="science_mystery" onclick="setNrNiche('science_mystery')">🚀 Science</button>
+              <button type="button" class="niche-chip-btn" data-niche="history_untold" onclick="setNrNiche('history_untold')">🏛️ History</button>
+              <button type="button" class="niche-chip-btn" data-niche="breaking_news" onclick="setNrNiche('breaking_news')">⚡ Breaking</button>
+            </div>
+
+            <!-- 4 Clean Sub-Views -->
+            <div class="seg-bar" style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="nrSubAgents" type="button" class="seg-btn active" onclick="setNrSub('agents')">🤖 12 Agents + Super-Agent</button>
+              <button id="nrSubPlan" type="button" class="seg-btn" onclick="setNrSub('plan')">📅 7-Day Weekly Plan &amp; Queue</button>
+              <button id="nrSubResearch" type="button" class="seg-btn" onclick="setNrSub('research')">🔍 Research, Vault &amp; Brains</button>
+              <button id="nrSubTimeline" type="button" class="seg-btn" onclick="setNrSub('timeline')">📜 Live Event Feed</button>
+            </div>
+          </div>
+
+          <!-- SUB-VIEW 1: 12 AGENTS + SUPER-AGENT (CLICK ANY CARD FOR X-RAY!) -->
+          <div id="nrWrapAgents" class="stack" style="margin-top:12px;gap:14px;">
+            <div id="nrAgentsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:12px;"></div>
+          </div>
+
+          <!-- SUB-VIEW 2: 7-DAY WEEKLY PLAN + READY STORY PACKS + COMPLETED VIDEOS -->
+          <div id="nrWrapPlan" class="stack" style="display:none;margin-top:12px;gap:14px;">
+            <div class="card stack" style="gap:10px;">
+              <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;">
+                <div>
+                  <h3 class="h3" style="margin:0;">📅 Is Hafte Ka 7-Day Plan (Auto-Generated)</h3>
+                  <div id="nrPlanMeta" class="muted" style="font-size:12px;">Loading weekly schedule...</div>
+                </div>
+                <span id="nrPlanCountBadge" class="badge ok">0 Slots</span>
+              </div>
+              <div id="nrWeeklyGrid" class="stack" style="gap:12px;"></div>
+            </div>
+
+            <div class="card stack" style="gap:10px;">
+              <h3 class="h3" style="margin:0;">📦 Ready Story Packs (Vision-Verified Media Attached)</h3>
+              <div id="nrPacksGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;"></div>
+            </div>
+
+            <div class="card stack" style="gap:10px;">
+              <div class="row" style="justify-content:space-between;align-items:center;">
+                <h3 class="h3" style="margin:0;">✅ Ban Chuka Hai (Recent Rendered Videos)</h3>
+                <button type="button" class="btn btn-sm" onclick="go('vault')">Open Full Vault →</button>
+              </div>
+              <div id="nrCompletedGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;"></div>
+            </div>
+          </div>
+
+          <!-- SUB-VIEW 3: RESEARCH + HARVESTED VAULT + 7 NICHE BRAINS + CONNECTOR HEALTH -->
+          <div id="nrWrapResearch" class="stack" style="display:none;margin-top:12px;gap:14px;">
+            <div class="card stack" style="gap:10px;">
+              <div class="row" style="justify-content:space-between;align-items:center;">
+                <h3 class="h3" style="margin:0;">🧠 7 Isolated Niche Brains &amp; Harvested Media Vault</h3>
+                <button type="button" class="btn btn-sm" onclick="go('brain')">Advanced Spy &amp; Playbook →</button>
+              </div>
+              <div id="nrNichesGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:12px;"></div>
+            </div>
+
+            <div class="card stack" style="gap:10px;">
+              <h3 class="h3" style="margin:0;">🔥 Latest Researched Trends (Hourly Multi-Source Intel)</h3>
+              <div id="nrIntelList" class="stack" style="gap:8px;max-height:380px;overflow-y:auto;"></div>
+            </div>
+
+            <div id="nrGrowthCard" class="card stack" style="gap:10px;"></div>
+          </div>
+
+          <!-- SUB-VIEW 4: REAL-TIME CHRONOLOGICAL EVENT LOG -->
+          <div id="nrWrapTimeline" class="stack" style="display:none;margin-top:12px;gap:12px;">
+            <div class="card stack" style="gap:10px;">
+              <div class="row" style="justify-content:space-between;align-items:center;">
+                <h3 class="h3" style="margin:0;">📜 Live Agent Activity Timeline (Auto-Updates Every 20s)</h3>
+                <span id="nrLastCycleBadge" class="badge">Last Cycle: Checking...</span>
+              </div>
+              <div id="nrEventsFeed" class="stack" style="gap:8px;max-height:560px;overflow-y:auto;padding:4px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-vault" class="page">
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <h2 class="h2">Rendered Shorts Vault</h2>
+                <p id="vaultSub" class="sub">Stored in Supabase Vault • 1-click backup to Telegram Storage</p>
+              </div>
+              <div class="row">
+                <button class="btn btn-tg btn-sm" onclick="sendBriefToTelegram()">✈️ Send Brief to Telegram</button>
+                <button class="btn btn-sm" onclick="refreshAll()">↻ Refresh</button>
+              </div>
+            </div>
+            <div id="vaultGrid" class="vault-grid">
+              <div class="muted">Loading rendered Shorts...</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 3: CHANNELS & QUEUE (SEGMENTED) ==================== -->
+        <section id="page-channels" class="page">
+          <div class="between">
+            <div class="seg">
+              <button id="segAccBtn" class="seg-btn active" onclick="setChannelSub('accounts')">Connected Accounts</button>
+              <button id="segQueueBtn" class="seg-btn" onclick="setChannelSub('queue')">Schedule Queue</button>
+            </div>
+            <div class="row">
+              <button class="btn btn-ok btn-sm" onclick="openAddCatModal()">+ Custom Niche</button>
+              <button class="btn btn-sm" onclick="dispatchPublishDue()">🚀 Publish Due (CI)</button>
+            </div>
+          </div>
+
+          <div id="channelsAccountsWrap" class="stack">
+            <div id="channelAlertBanner" class="banner" style="display:none;"></div>
+            <div id="universalAccountsCard" class="card stack"></div>
+            <div id="categoryAccountsGrid" class="g2"></div>
+          </div>
+
+          <div id="channelsQueueWrap" class="card stack" style="display:none;">
+            <div class="section-head" style="margin-bottom:0;">
+              <div>
+                <h2 class="h2">Publishing Queue (IST)</h2>
+                <p class="sub">Approve, reschedule, revise with AI, send to Telegram, or publish</p>
+              </div>
+              <select id="queueFilter" style="width:auto; min-height:38px; font-size:13px;" onchange="renderQueue()">
+                <option value="all">All Statuses</option>
+                <option value="pending_approval">Pending Approval</option>
+                <option value="approved">Scheduled / Approved</option>
+                <option value="published">Published</option>
+                <option value="setup_needed">Setup Needed</option>
+              </select>
+            </div>
+            <div id="queueList" class="stack"></div>
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 4: SPY, HOURLY INTEL & 7 NICHE AGENTS ==================== -->
+        <section id="page-brain" class="page">
+          <!-- 3-Way Real Storage Proof -->
+          <div class="g3" id="storageCards">
+            <div class="subcard">
+              <div class="muted">Hourly Multi-Source Intel</div>
+              <strong id="proofIntelTitle" style="font-size:14px;">Loading Intel...</strong>
+              <div id="proofIntelSub" class="muted" style="margin-top:4px;">Indian/Global News, AI, Space &amp; History</div>
+            </div>
+            <div class="subcard">
+              <div class="muted">Cloud Sync Database</div>
+              <strong id="proofSbTitle" style="font-size:14px;">Supabase Postgres</strong>
+              <div id="proofSbSub" class="muted" style="margin-top:4px;">Loading counts...</div>
+            </div>
+            <div class="subcard">
+              <div class="muted">Media &amp; Alerts Archive</div>
+              <strong id="proofTgTitle" style="font-size:14px;">Telegram Storage</strong>
+              <div id="proofTgSub" class="muted" style="margin-top:4px;">Checking status...</div>
+            </div>
+          </div>
+
+          <!-- Clean Segmented Control inside Brain -->
+          <div class="between">
+            <div class="seg">
+              <button id="segAgentsBtn" class="seg-btn active" onclick="setBrainSub('agents')">🤖 7 Niche Agents</button>
+              <button id="segIntelBtn" class="seg-btn" onclick="setBrainSub('intel')">🌐 Hourly Intel</button>
+              <button id="segSpyBtn" class="seg-btn" onclick="setBrainSub('spy')">📺 YouTuber Spy</button>
+            </div>
+            <div class="row">
+              <button class="btn btn-ok btn-sm" onclick="runHourlyScoutFromUI()">⚡ Run Hourly Scout</button>
+              <button class="btn btn-primary btn-sm" onclick="triggerScan($('brainNicheSelect').value)">📡 Scan &amp; Train</button>
+            </div>
+          </div>
+
+          <!-- SUB-VIEW 1: 7 AUTONOMOUS SPECIALIST AGENTS -->
+          <div id="brainAgentsWrap" class="stack">
+            <div class="card">
+              <div class="section-head" style="margin-bottom:12px;">
+                <div>
+                  <h2 class="h2">Autonomous Per-Niche Specialist Agents</h2>
+                  <p id="agentsUpdatedSub" class="sub">ANALYSE → NO-REPEAT LOCK → THINK &amp; PLAN → EXECUTE → APPROVAL → SCHEDULE</p>
+                </div>
+                <button class="btn btn-sm" onclick="loadAgentsAndIntel()">↻ Refresh Agents</button>
+              </div>
+              <div id="agentsGrid" class="g2">
+                <div class="muted">Loading specialist agents...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-VIEW 2: HOURLY MULTI-SOURCE INTEL FEED -->
+          <div id="brainIntelWrap" class="card stack" style="display:none;">
+            <div class="section-head" style="margin-bottom:0;">
+              <div>
+                <h2 class="h2">Hourly Multi-Source Intel Feed</h2>
+                <p id="intelFeedSub" class="sub">Deduplicated Indian &amp; Global stories ranked by Cross-Source Heat Score + Real Photos</p>
+              </div>
+              <select id="intelNicheFilter" style="width:auto; min-height:38px; font-size:13px;" onchange="renderIntelFeed()">
+                <option value="all">All Categories</option>
+                <option value="breaking_news">Breaking News</option>
+                <option value="finance_business">Finance &amp; Business</option>
+                <option value="tech_ai">Tech &amp; AI</option>
+                <option value="india_geopolitics">India &amp; Geopolitics</option>
+                <option value="science_mystery">Science &amp; Space</option>
+                <option value="history_untold">History Untold</option>
+                <option value="cricket_sports">Cricket &amp; Sports</option>
+              </select>
+            </div>
+            <div id="intelFeedGrid" class="g2">
+              <div class="muted">Loading hourly stories...</div>
+            </div>
+          </div>
+
+          <!-- SUB-VIEW 3: YOUTUBER SPY & PLAYBOOKS -->
+          <div id="brainSpyWrap" class="card stack" style="display:none;">
+            <div class="section-head" style="margin-bottom:0;">
+              <div>
+                <h2 class="h2">YouTuber Spy Radar &amp; Self-Training</h2>
+                <p class="sub">Track top creators + live websites/news to auto-train viral hooks every day</p>
+              </div>
+              <div class="row">
+                <select id="brainNicheSelect" style="width:auto; min-height:38px; font-size:13px;" onchange="loadBrain(this.value)"></select>
+              </div>
+            </div>
+
+            <div class="subcard">
+              <div class="between" style="margin-bottom:10px;">
+                <strong>Watched YouTubers in This Niche</strong>
+                <span id="watchedCountBadge" class="badge info">0</span>
+              </div>
+              <div id="watchedList" class="row" style="margin-bottom:12px;"></div>
+              <div class="row">
+                <input id="addCreatorInput" type="text" placeholder="Add YouTuber @handle (e.g. @ThinkSchool or @AevyTV)" style="flex:1; min-width:200px; min-height:40px;" />
+                <button class="btn btn-ok btn-sm" style="min-height:40px;" onclick="addCreatorToWatchlist()">+ Add Creator</button>
+              </div>
+            </div>
+
+            <div class="g2">
+              <div class="subcard stack" style="gap:10px;">
+                <div class="between">
+                  <strong>Learned Playbook &amp; Hooks</strong>
+                  <span id="pbStyleBadge" class="badge">-</span>
+                </div>
+                <div id="pbHooksBox" class="muted"></div>
+                <div id="pbIdeasBox" class="stack" style="gap:8px;"></div>
+              </div>
+
+              <div class="subcard stack" style="gap:10px;">
+                <div class="between">
+                  <strong>Viral Outliers &amp; Live Web News</strong>
+                  <span id="outlierCountBadge" class="badge ok">0</span>
+                </div>
+                <div id="outliersBox" class="stack" style="gap:8px;"></div>
+                <div style="border-top:1px solid var(--hairline); padding-top:10px;">
+                  <strong style="font-size:13px;">Live Internet &amp; News Headlines</strong>
+                  <div id="liveNewsBox" class="stack" style="gap:6px; margin-top:8px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 5: LIVE TELEMETRY (MULTI-RUN) ==================== -->
+        <section id="page-live" class="page">
+          <div class="card stack">
+            <div class="section-head" style="margin-bottom:0;">
+              <div>
+                <h2 class="h2">Live Pipeline Activity</h2>
+                <p id="liveSub" class="sub">Click any running or completed run below to inspect its exact live status</p>
+              </div>
+              <div class="row">
+                <label class="row" style="cursor:pointer; font-size:12.5px; color:var(--muted);">
+                  <input type="checkbox" id="liveAutoPoll" checked onchange="togglePoll()" /> Auto 5s
+                </label>
+                <button id="stopRunBtn" class="btn btn-danger btn-sm" style="display:none;" onclick="controlSelectedRun('cancel_run')">⏹ Stop Run</button>
+                <button id="rerunBtn" class="btn btn-sm" style="display:none;" onclick="controlSelectedRun('rerun')">↻ Retry (Latest)</button>
+                <button class="btn btn-sm" onclick="loadLive()">↻ Refresh</button>
+              </div>
+            </div>
+
+            <!-- Multi-Run Quick Switcher Bar -->
+            <div id="liveRunTabs" class="row" style="gap:6px;"></div>
+
+            <div id="liveBanner" class="banner ok">Checking live pipeline...</div>
+            <div class="progress-bar"><div id="liveProgressFill" class="progress-fill" style="width:0%"></div></div>
+            <div id="liveFallbacks" class="row"></div>
+            <div id="livePhasesGrid" class="phase-grid"></div>
+          </div>
+
+          <div class="g2">
+            <div class="card stack" style="gap:12px;">
+              <div class="section-head" style="margin-bottom:0;">
+                <h3 class="h3">Execution Logs &amp; Cloud Runner Steps</h3>
+                <span id="liveStepsBadge" class="badge">0 steps</span>
+              </div>
+              <div id="ghStepsBox" class="row" style="gap:6px;"></div>
+              <div id="liveLogs" class="logs">Waiting for logs...</div>
+            </div>
+            <div class="card">
+              <div class="section-head">
+                <div>
+                  <h3 class="h3">Recent Cloud Runs</h3>
+                  <p class="sub">Tap any run to inspect its live progress &amp; logs</p>
+                </div>
+              </div>
+              <div id="liveRunsList" class="stack" style="gap:8px;"></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Desktop Floating AI Co-Pilot Button -->
+  <button class="copilot-fab" onclick="openCopilot()">✨ AI Co-Pilot</button>
+
+  <!-- Slide-Over Glass AI Co-Pilot Drawer -->
+  <div id="drawerMask" class="drawer-mask" onclick="closeCopilot()"></div>
+  <aside id="copilotDrawer" class="copilot-drawer" aria-label="AI Co-Pilot">
+    <div class="between" style="padding-bottom:12px; border-bottom:1px solid var(--hairline);">
+      <div>
+        <strong style="font-size:16px;">✨ AI Producer Co-Pilot</strong>
+        <div class="muted">Past • Present • Future • Full Control</div>
+      </div>
+      <button class="icon-btn" onclick="closeCopilot()">✕</button>
+    </div>
+    <div id="chatFeed" class="chat-feed"></div>
+    <div class="chips-row">
+      <button class="chip" onclick="sendChat('Abhi kya chal ra hai?')">Present</button>
+      <button class="chip" onclick="sendChat('Pichle runs aur errors batao')">Past</button>
+      <button class="chip" onclick="sendChat('Aage ka schedule kya hai?')">Future</button>
+      <button class="chip" onclick="sendChat('Kaunse YouTubers se seekha aur kahan store hai?')">Spy Proof</button>
+      <button class="chip" onclick="sendChat('Channel kaise connect karun?')">Connect Guide</button>
+      <button class="chip" onclick="sendChat('approve kar do')">Approve</button>
+    </div>
+    <div class="chat-bar">
+      <input id="chatInput" type="text" placeholder="Hinglish / English mein kuch bhi bolo..." onkeydown="if(event.key==='Enter') sendChat()" />
+      <button class="btn btn-primary btn-sm" style="min-height:46px; padding:0 16px;" onclick="sendChat()">Send</button>
+    </div>
+  </aside>
+
+  <!-- Mobile Floating Bottom Dock -->
+  <nav class="mobile-dock" aria-label="Mobile Navigation">
+    <button class="dock-btn active" data-page="newsroom" onclick="go('newsroom')"><span class="ic">🎯</span>Control</button>
+    <button class="dock-btn" data-page="studio" onclick="go('studio')"><span class="ic">🎬</span>Create</button>
+    <button class="dock-btn" data-page="vault" onclick="go('vault')"><span class="ic">🎞️</span>Videos</button>
+    <button class="dock-btn" data-page="channels" onclick="go('channels')"><span class="ic">🔌</span>Channels</button>
+  </nav>
+
+  <!-- ==================== MODALS ==================== -->
+  <div id="notifCenterModal" class="modal-bg" onclick="if(event.target===this) toggleNotifCenter(false)">
+    <div class="modal-box" style="max-width:540px;width:92vw;max-height:82vh;overflow-y:auto;">
+      <div class="between" style="margin-bottom:12px;">
+        <div>
+          <h3 class="h3" style="margin:0;">📬 Live Notification Center</h3>
+          <div class="muted" style="font-size:11.5px;">Real-time renders, hourly scouts, QA scores &amp; Chrome Desktop Alerts</div>
+        </div>
+        <div class="row" style="gap:6px;">
+          <button type="button" class="btn btn-sm" onclick="sendTestChromeNotif()">🔔 Test Chrome Alert</button>
+          <button type="button" class="icon-btn" onclick="toggleNotifCenter(false)">✕</button>
+        </div>
+      </div>
+      <div id="notifCenterList" class="stack" style="gap:8px;max-height:56vh;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <div id="videoQuickModal" class="modal-bg" onclick="if(event.target===this) closeVideoQuick()">
+    <div class="modal-box" style="max-width:440px;width:92vw;">
+      <div class="between" style="margin-bottom:10px;">
+        <h3 id="vqTitle" class="h3" style="margin:0;font-size:15px;">Video Preview</h3>
+        <button type="button" class="icon-btn" onclick="closeVideoQuick()">✕</button>
+      </div>
+      <video id="vqPlayer" controls playsinline style="width:100%;max-height:62vh;border-radius:16px;background:#000;"></video>
+      <div class="row" style="gap:8px;margin-top:10px;">
+        <a id="vqDownload" class="btn btn-primary btn-sm" style="flex:1;text-align:center;text-decoration:none;" target="_blank" rel="noopener">⬇ Download MP4</a>
+        <button type="button" class="btn btn-sm" onclick="closeVideoQuick()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="agentXrayModal" class="modal-bg" onclick="if(event.target===this) closeAgentXray()">
+    <div class="modal-box" style="max-width:600px;width:92vw;max-height:85vh;overflow-y:auto;">
+      <div class="between" style="margin-bottom:12px;">
+        <div>
+          <span id="xrayBadge" class="badge ok">S00</span>
+          <h3 id="xrayTitle" class="h3" style="margin:6px 0 0;">Agent X-Ray</h3>
+          <div id="xrayRole" class="muted" style="font-size:12px;"></div>
+        </div>
+        <button type="button" class="icon-btn" onclick="closeAgentXray()">✕</button>
+      </div>
+      <div class="stack" style="gap:10px;">
+        <div class="neu-row">
+          <div class="muted" style="font-size:11px;font-weight:700;text-transform:uppercase;">Abhi Ka Status &amp; Last Run</div>
+          <div id="xrayStatusLine" style="font-weight:700;font-size:13px;margin-top:4px;"></div>
+        </div>
+        <div class="neu-row">
+          <div class="muted" style="font-size:11px;font-weight:700;text-transform:uppercase;">Abhi Kya Kaam Kiya (Latest Proof)</div>
+          <div id="xraySummary" style="font-size:13px;margin-top:4px;line-height:1.45;"></div>
+        </div>
+        <div class="neu-row">
+          <div class="muted" style="font-size:11px;font-weight:700;text-transform:uppercase;">🎯 Aage Ka Target (Next Action)</div>
+          <div id="xrayNextTarget" style="font-size:13px;margin-top:4px;color:var(--blue);font-weight:700;"></div>
+        </div>
+        <div id="xrayMetricsWrap" class="neu-row" style="display:none;">
+          <div class="muted" style="font-size:11px;font-weight:700;text-transform:uppercase;">Verified Output Metrics</div>
+          <div id="xrayMetrics" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"></div>
+        </div>
+        <div>
+          <div class="muted" style="font-size:11px;font-weight:700;text-transform:uppercase;margin-bottom:6px;">Recent History For This Agent</div>
+          <div id="xrayHistory" class="stack" style="gap:6px;max-height:220px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pinModal" class="modal-bg">
+    <div class="modal-box">
+      <div class="between" style="margin-bottom:10px;"><h3 class="h3">🔒 Studio PIN</h3><button class="icon-btn" onclick="closeModal('pinModal')">✕</button></div>
+      <p class="sub" style="margin-bottom:14px;">Enter your Cloudflare <code>STUDIO_PIN</code> to unlock cloud controls.</p>
+      <input id="pinInput" type="password" placeholder="Enter PIN" onkeydown="if(event.key==='Enter') savePin()" />
+      <button class="btn btn-primary" style="width:100%; margin-top:12px;" onclick="savePin()">Unlock Studio</button>
+    </div>
+  </div>
+
+  <div id="igModal" class="modal-bg">
+    <div class="modal-box">
+      <div class="between" style="margin-bottom:10px;"><h3 class="h3">📸 Connect Instagram Reels</h3><button class="icon-btn" onclick="closeModal('igModal')">✕</button></div>
+      <p id="igModalSub" class="sub" style="margin-bottom:12px;">Live Meta Graph API verification (saves securely in Supabase RLS table).</p>
+      <input type="hidden" id="igModalNiche" />
+      <div class="stack" style="gap:10px;">
+        <div><label class="lbl">Instagram Business Account ID</label><input id="igUid" type="text" placeholder="e.g. 17841400000000000" /></div>
+        <div><label class="lbl">Long-Lived Graph Access Token</label><input id="igTok" type="password" placeholder="EAAG..." /></div>
+        <button id="igSubmitBtn" class="btn btn-primary" onclick="submitIgConnect()">Verify &amp; Connect</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ytSetupModal" class="modal-bg">
+    <div class="modal-box" style="max-width:520px;">
+      <div class="between" style="margin-bottom:10px;">
+        <h3 class="h3">▶️ Connect YouTube Channel</h3>
+        <button class="icon-btn" onclick="closeModal('ytSetupModal')">✕</button>
+      </div>
+      <p id="ytModalSub" class="sub" style="margin-bottom:12px;">Direct in-Studio setup — Cloudflare dashboard kholne ki koi zaroorat nahi!</p>
+      <input type="hidden" id="ytModalNiche" value="universal" />
+
+      <div class="seg" style="margin-bottom:14px; width:100%;">
+        <button id="ytTabOAuth" class="seg-btn active" style="flex:1;" onclick="setYtModalTab('oauth')">1-Click Google Login</button>
+        <button id="ytTabToken" class="seg-btn" style="flex:1;" onclick="setYtModalTab('token')">Direct Refresh Token</button>
+      </div>
+
+      <!-- TAB 1: In-UI OAuth App Setup + Instant Google Redirect -->
+      <div id="ytOAuthPane" class="stack" style="gap:10px;">
+        <div class="subcard" style="font-size:12px; color:var(--text-2); line-height:1.55;">
+          <strong>1-Time Google App Link:</strong> Google Cloud Console → <em>Credentials → OAuth Client ID (Web App)</em> mein ye Redirect URI add karo aur neeche ID &amp; Secret save kar do:
+          <div class="row" style="margin-top:7px;">
+            <input id="ytRedirectBox" type="text" readonly style="flex:1; font-size:11.5px; min-height:36px;" />
+            <button class="btn btn-sm" onclick="copyEl('ytRedirectBox')">Copy</button>
+          </div>
+        </div>
+        <div><label class="lbl">Google OAuth Client ID</label><input id="ytClientIdIn" type="text" placeholder="1234567890-xxxx.apps.googleusercontent.com" /></div>
+        <div><label class="lbl">Google OAuth Client Secret</label><input id="ytClientSecIn" type="password" placeholder="GOCSPX-..." /></div>
+        <button id="ytSaveOAuthBtn" class="btn btn-primary" onclick="saveYtAppAndConnect()">Save &amp; Continue with Google →</button>
+      </div>
+
+      <!-- TAB 2: Direct Refresh Token Paste -->
+      <div id="ytTokenPane" class="stack" style="gap:10px; display:none;">
+        <div><label class="lbl">YouTube OAuth Refresh Token</label><input id="ytRefreshTokIn" type="password" placeholder="1//0g..." /></div>
+        <div class="muted">Agar Google App pehle save nahi hai toh optional Client ID/Secret bhi yahan daal sakte ho:</div>
+        <div class="g2" style="gap:8px;">
+          <input id="ytTokCidIn" type="text" placeholder="Client ID (optional if saved)" style="min-height:40px; font-size:13px;" />
+          <input id="ytTokCsecIn" type="password" placeholder="Client Secret (optional)" style="min-height:40px; font-size:13px;" />
+        </div>
+        <button id="ytSaveTokBtn" class="btn btn-primary" onclick="submitYtDirectToken()">Verify &amp; Connect Channel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="addCatModal" class="modal-bg">
+    <div class="modal-box">
+      <div class="between" style="margin-bottom:10px;"><h3 class="h3">➕ Add Custom Category</h3><button class="icon-btn" onclick="closeModal('addCatModal')">✕</button></div>
+      <div class="stack" style="gap:10px;">
+        <div><label class="lbl">Category Name</label><input id="newCatName" type="text" placeholder="e.g. Indian Startups" /></div>
+        <div><label class="lbl">Live News Keywords (comma separated)</label><input id="newCatKw" type="text" placeholder="Zepto, Blinkit, startup funding India" /></div>
+        <div><label class="lbl">IST Posting Slots</label><input id="newCatSlots" type="text" value="10:00, 20:00" /></div>
+        <button class="btn btn-primary" onclick="submitCustomCat()">Create Category</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="uniModal" class="modal-bg">
+    <div class="modal-box">
+      <div class="between" style="margin-bottom:10px;"><h3 class="h3">⚙️ Universal Studio Defaults</h3><button class="icon-btn" onclick="closeModal('uniModal')">✕</button></div>
+      <div class="g2">
+        <div><label class="lbl">Default Style</label><select id="uStyle"><option value="aevy_doc">Aevy Doc</option><option value="finance_pro">Finance Pro</option><option value="tech_glass">Tech Glass</option><option value="mystery_dark">Mystery Dark</option><option value="viral_fast">Viral Fast</option></select></div>
+        <div><label class="lbl">Default Voice</label><select id="uVoice"><option value="shubh">Shubh</option><option value="aditya">Aditya</option><option value="rahul">Rahul</option><option value="ritu">Ritu</option><option value="priya">Priya</option></select></div>
+        <div><label class="lbl">Speaking Pace</label><input id="uPace" type="number" step="0.02" min="0.85" max="1.3" value="1.06" /></div>
+        <div><label class="lbl">Duplicate Guard (Days)</label><input id="uDup" type="number" min="1" max="120" value="30" /></div>
+        <div><label class="lbl">Default Approval</label><select id="uApp"><option value="approval_required">Review Before Post</option><option value="auto_publish">Auto-Publish</option><option value="draft_only">Draft Only</option></select></div>
+        <div><label class="lbl">Default YT Privacy</label><select id="uPriv"><option value="unlisted">Unlisted</option><option value="private">Private</option><option value="public">Public</option></select></div>
+      </div>
+      <button class="btn btn-primary" style="width:100%; margin-top:14px;" onclick="saveUniSettings()">Save Universal Defaults</button>
+    </div>
+  </div>
+
+  <script>
+    const STYLES = [
+      { id: "auto", name: "Auto Smart", desc: "Matches category", grad: "linear-gradient(90deg,#60a5fa,#34d399)" },
+      { id: "finance_pro", name: "Finance Pro", desc: "Gold Grid HUD", grad: "linear-gradient(90deg,#facc15,#10b981)" },
+      { id: "tech_glass", name: "Tech Glass", desc: "Cyan Cyber FX", grad: "linear-gradient(90deg,#38bdf8,#818cf8)" },
+      { id: "aevy_doc", name: "Aevy Doc", desc: "Editorial Stamp", grad: "linear-gradient(90deg,#fde047,#f97316)" },
+      { id: "mystery_dark", name: "Mystery Dark", desc: "Noir Dossier", grad: "linear-gradient(90deg,#f59e0b,#ef4444)" },
+      { id: "viral_fast", name: "Viral Fast", desc: "Broadcast Punch", grad: "linear-gradient(90deg,#bef264,#2563eb)" },
+    ];
+
+    const PAGE_TITLES = {
+      studio: "Studio", newsroom: "Mission Control",
+      vault: "Vault & Telegram",
+      channels: "Channels & Queue",
+      brain: "Spy & Brain",
+      live: "Live Activity",
+    };
+
+    const state = {
+      page: "newsroom",
+      channelSub: "accounts",
+      niche: "finance_business",
+      style: "auto",
+      settings: null,
+      readiness: null,
+      channelsMeta: null,
+      tgMeta: null,
+      vaultVideos: [],
+      vaultData: null,
+      queue: [],
+      brainIdeas: [],
+      brainNews: [],
+      brainSub: 'agents',
+      agentsMap: {},
+      intelItems: [],
+      intelStats: {},
+      quickIdeas: [],
+      pollTimer: null,
+      selectedGhRunId: '',
+      selectedRunId: '',
+      lastLiveData: null,
+      chatHistory: [],
+      chat: [
+        {
+          role: "bot",
+          text: "Namaste! Main **Shorts Empire AI Co-Pilot** hun.\nAb studio clean & fast hai — mujhse kuch bhi poochho ya command do: **\"abhi kya chal ra hai\"**, **\"channel kaise connect karun\"**, **\"kaunse YouTubers se seekha\"**, ya **\"approve kar do\"**."
+        }
+      ],
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const md = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>");
+
+    function toast(msg, kind = "") {
+      const el = $("toast");
+      el.textContent = msg;
+      el.className = "toast show " + kind;
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.className = "toast"; }, 3400);
+    }
+
+    function updateClock() {
+      const d = new Date(Date.now() + 19800000);
+      $("istClock").textContent = `${String(d.getUTCHours()).padStart(2,"0")}:${String(d.getUTCMinutes()).padStart(2,"0")} IST`;
+    }
+    setInterval(updateClock, 10000);
+    updateClock();
+
+    function getPin() { return localStorage.getItem("studio_pin") || ""; }
+    function openModal(id) { $(id).classList.add("open"); }
+    function closeModal(id) { $(id).classList.remove("open"); }
+    function openPinModal() { $("pinInput").value = getPin(); openModal("pinModal"); setTimeout(() => $("pinInput").focus(), 60); }
+    function savePin() { localStorage.setItem("studio_pin", $("pinInput").value.trim()); closeModal("pinModal"); refreshAll(); }
+    function copyEl(id) {
+      const el = $(id);
+      if (!el) return;
+      navigator.clipboard?.writeText(el.value).then(() => toast("Copied!", "ok")).catch(() => { el.select(); document.execCommand("copy"); toast("Copied!", "ok"); });
+    }
+
+    function openCopilot() {
+      $("drawerMask").classList.add("open");
+      $("copilotDrawer").classList.add("open");
+      renderChat();
+      setTimeout(() => $("chatInput")?.focus(), 180);
+    }
+    function closeCopilot() {
+      $("drawerMask").classList.remove("open");
+      $("copilotDrawer").classList.remove("open");
+    }
+    window.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCopilot(); }
+      if (e.key === "Escape") closeCopilot();
+    });
+
+    async function api(path, opts = {}) {
+      const headers = { ...(opts.headers || {}) };
+      const pin = getPin();
+      if (pin) headers["x-studio-pin"] = pin;
+      if (opts.body && typeof opts.body !== "string") {
+        headers["Content-Type"] = "application/json";
+        opts.body = JSON.stringify(opts.body);
+      }
+      const res = await fetch(path, { ...opts, headers });
+      const data = await res.json().catch(() => ({ ok: false, error: `HTTP ${res.status}` }));
+      if (res.status === 401 && data.pin_required) {
+        openPinModal();
+        throw new Error("Studio PIN required");
+      }
+      return { status: res.status, ...data };
+    }
+
+    const _navHistory = [];
+    function goBack() {
+      if (_navHistory.length) {
+        const prev = _navHistory.pop();
+        go(prev, true);
+      } else {
+        go("studio", true);
+      }
+    }
+    function go(page, fromBack = false) {
+      if (!fromBack && state.page && state.page !== page) {
+        _navHistory.push(state.page);
+        if (_navHistory.length > 12) _navHistory.shift();
+      }
+      const backBtn = $("navBackBtn");
+      if (backBtn) backBtn.style.display = _navHistory.length ? "inline-flex" : "none";
+      state.page = page;
+      $("pageTitle").textContent = PAGE_TITLES[page] || "Studio";
+      document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+      const target = $("page-" + page);
+      if (target) target.classList.add("active");
+      document.querySelectorAll(".rail-btn, .dock-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.page === page);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (page === "channels") loadChannels();
+      if (page === "brain") { loadAgentsAndIntel(); loadBrain($("brainNicheSelect").value || state.niche); }
+      if (page === "live") loadLive();
+      if (page === "newsroom") loadUnifiedNewsroom();
+    }
+
+    function setChannelSub(sub) {
+      state.channelSub = sub;
+      $("segAccBtn").classList.toggle("active", sub === "accounts");
+      $("segQueueBtn").classList.toggle("active", sub === "queue");
+      $("channelsAccountsWrap").style.display = sub === "accounts" ? "flex" : "none";
+      $("channelsQueueWrap").style.display = sub === "queue" ? "flex" : "none";
+    }
+
+    // ==================== STUDIO ====================
+    function renderStyleCards() {
+      $("styleCardsGrid").innerHTML = STYLES.map((st) => `
+        <button class="style-card ${state.style === st.id ? "active" : ""}" onclick="pickStyle('${st.id}')">
+          <div class="swatch" style="background:${st.grad};"></div>
+          <strong style="font-size:13px;">${esc(st.name)}</strong>
+          <span class="muted">${esc(st.desc)}</span>
+        </button>
+      `).join("");
+    }
+    function pickStyle(id) { state.style = id; renderStyleCards(); }
+
+    function renderStudioControls() {
+      const cats = state.settings?.categories || {};
+      const keys = Object.keys(cats);
+      if (!keys.length) return;
+      if (!cats[state.niche]) state.niche = keys[0];
+
+      $("studioNichePills").innerHTML = keys.map((k) => {
+        const c = cats[k];
+        return `<button class="niche-pill ${k === state.niche ? "active" : ""}" onclick="pickNiche('${esc(k)}')">${esc(c.emoji || "🎬")} ${esc(c.label || k)}</button>`;
+      }).join("");
+
+      const bSel = $("brainNicheSelect");
+      const prev = bSel.value || state.niche;
+      bSel.innerHTML = keys.map((k) => `<option value="${esc(k)}">${esc(cats[k].label || k)}</option>`).join("");
+      bSel.value = cats[prev] ? prev : keys[0];
+
+      const cur = cats[state.niche];
+      $("studioSub").textContent = `${cur.label} • Slots: ${(cur.schedule_slots_ist || []).join(", ") || "Auto"} IST`;
+      $("ovSpeaker").value = cur.speaker || "shubh";
+      $("ovApproval").value = cur.approval_mode || "approval_required";
+      $("ovPrivacy").value = cur.yt_privacy || "unlisted";
+      $("ovYt").checked = cur.yt_enabled !== false;
+      $("ovIg").checked = cur.ig_enabled !== false;
+
+      const rd = state.readiness?.by_category?.[state.niche] || state.readiness || {};
+      const ytOk = rd.youtube?.configured;
+      const igOk = rd.instagram?.configured;
+      const b = $("studioChannelBadge");
+      b.className = "badge " + (ytOk || igOk ? "ok" : "warn");
+      b.textContent = ytOk && igOk ? "YT + IG Connected" : ytOk ? "YouTube Ready" : igOk ? "Instagram Ready" : "Connect Channel";
+      renderStyleCards();
+    }
+
+    function pickNiche(k) {
+      state.niche = k;
+      renderStudioControls();
+      loadQuickIdeas(k);
+    }
+
+    async function loadQuickIdeas(niche) {
+      try {
+        const res = await api(`/api/trends?niche=${encodeURIComponent(niche)}`);
+        if (!res.ok) return;
+        const pbIdeas = (res.playbook?.top_ideas || []).slice(0, 4).map((x) => ({ title: x.topic, meta: `Playbook • ${x.viral_score || 90}/100` }));
+        const newsIdeas = (res.items || []).slice(0, 4).map((x) => ({ title: x.title, meta: `Live • ${x.source}` }));
+        state.quickIdeas = [...pbIdeas, ...newsIdeas].slice(0, 6);
+        $("studioQuickIdeas").innerHTML = state.quickIdeas.length
+          ? state.quickIdeas.map((it, i) => `
+              <button class="idea-chip" onclick="useQuickIdea(${i})">
+                <div style="min-width:0;">
+                  <div style="font-weight:600; font-size:13px; overflow:hidden; text-overflow:ellipsis;">${esc(it.title)}</div>
+                  <div class="muted">${esc(it.meta)}</div>
+                </div>
+                <span class="badge info">Use</span>
+              </button>
+            `).join("")
+          : `<div class="muted">Tap Scan &amp; Train to fetch fresh viral ideas for this category.</div>`;
+      } catch {}
+    }
+
+    function useQuickIdea(idx) {
+      const it = state.quickIdeas[idx];
+      if (!it) return;
+      $("topicInput").value = it.title;
+      $("topicInput").focus();
+      toast("Topic loaded! Tap Generate 9:16 Short.", "ok");
+    }
+
+    async function launchRender() {
+      const btn = $("launchBtn");
+      btn.disabled = true; btn.textContent = "Dispatching to Cloud...";
+      try {
+        const plats = [];
+        if ($("ovYt").checked) plats.push("youtube");
+        if ($("ovIg").checked) plats.push("instagram");
+        const res = await api("/api/trigger", {
+          method: "POST",
+          body: {
+            action: "auto_render",
+            niche: state.niche,
+            topic: $("topicInput").value.trim(),
+            style: state.style,
+            speaker: $("ovSpeaker").value,
+            approval_mode: $("ovApproval").value,
+            yt_privacy: $("ovPrivacy").value,
+            schedule_for_ist: $("ovSlot").value.trim(),
+            platforms: plats,
+          },
+        });
+        if (!res.ok) {
+          toast(res.error || "Dispatch failed", "err");
+        } else {
+          toast(res.message || "Short render started!", "ok");
+          $("topicInput").value = "";
+          go("live");
+        }
+      } catch (e) { toast(e.message, "err"); }
+      finally { btn.disabled = false; btn.textContent = "🚀 Generate 9:16 Short"; }
+    }
+
+    async function triggerScan(niche) {
+      toast("Starting YouTuber Spy & Playbook Self-Training...", "ok");
+      try {
+        const res = await api("/api/trigger", { method: "POST", body: { action: "daily_scan", niche: niche || state.niche } });
+        toast(res.ok ? "Scan & Train queued on GitHub Actions!" : (res.error || "Scan failed"), res.ok ? "ok" : "err");
+        if (res.ok) go("live");
+      } catch (e) { toast(e.message, "err"); }
+    }
+
+    // ==================== VAULT & TELEGRAM STORAGE ====================
+    function renderVault() {
+      const vids = state.vaultVideos || [];
+      if ($("railVidCount")) $("railVidCount").textContent = String(vids.length);
+      if ($("railVaultCount")) $("railVaultCount").textContent = String(vids.length);
+      $("vaultSub").textContent = `${vids.length} Shorts synced • 1-click Telegram Storage backup`;
+      $("vaultGrid").innerHTML = vids.length
+        ? vids.map((v, i) => `
+            <div class="v-card">
+              ${(v.video_url || v.tg_stream_url) ? `<video src="${esc(v.video_url || v.tg_stream_url)}" controls preload="metadata" playsinline></video>` : `<div style="height:240px;display:grid;place-items:center;" class="muted">No MP4</div>`}
+              <div class="v-body">
+                <span class="badge info" style="align-self:flex-start;">${esc(v.content_mode || v.channel_id || "short")}</span>
+                <strong style="font-size:13.5px; line-height:1.35;">${esc(v.topic || v.title || "Untitled")}</strong>
+                <div class="row" style="margin-top:auto;">
+                  ${v.video_url ? `<a class="btn btn-sm" style="flex:1;" href="${esc(v.video_url)}" target="_blank">MP4</a>` : ""}
+                  <button class="btn btn-tg btn-sm" style="flex:1;" onclick="sendVaultToTelegram(${i})">✈️ Telegram</button>
+                  <button class="btn btn-ok btn-sm" style="flex:1;" onclick="queueVaultItem(${i})">+ Queue</button>
+                </div>
+              </div>
+            </div>
+          `).join("")
+        : `<div class="muted">No rendered Shorts yet. Create one in Studio!</div>`;
+    }
+
+    async function sendVaultToTelegram(idx) {
+      const v = state.vaultVideos[idx];
+      if (!v?.video_url) return toast("No public MP4 URL available", "err");
+      toast("Sending Short to Telegram Storage...", "ok");
+      try {
+        const res = await api("/api/telegram", {
+          method: "POST",
+          body: { action: "send_video", video_url: v.video_url, title: v.topic || v.title, niche: v.content_mode || v.channel_id },
+        });
+        toast(res.ok ? res.message : (res.error || "Telegram failed"), res.ok ? "ok" : "err");
+      } catch (e) { toast(e.message, "err"); }
+    }
+
+    async function sendBriefToTelegram() {
+      toast("Sending Daily Brief to Telegram...", "ok");
+      const res = await api("/api/telegram", { method: "POST", body: { action: "send_brief" } });
+      toast(res.ok ? res.message : (res.error || "Telegram failed"), res.ok ? "ok" : "err");
+    }
+
+    async function queueVaultItem(idx) {
+      const v = state.vaultVideos[idx];
+      if (!v) return;
+      const res = await api("/api/schedule", {
+        method: "POST",
+        body: { action: "create_draft", niche: v.content_mode || v.channel_id || "tech_ai", topic: v.topic || v.title, video_url: v.video_url || "" },
+      });
+      toast(res.ok ? res.message : (res.error || "Failed"), res.ok ? "ok" : "err");
+      if (res.ok) { await refreshAll(); go("channels"); setChannelSub("queue"); }
+    }
+
+    // ==================== CHANNELS & QUEUE ====================
+    async function loadChannels() {
+      try {
+        const res = await api("/api/channels");
+        if (res.ok) { state.channelsMeta = res; state.readiness = res.readiness; renderChannels(); }
+      } catch {}
+    }
+
+    function renderChannels() {
+      const meta = state.channelsMeta || {};
+      const cats = state.settings?.categories || {};
+      const rdAll = state.readiness || meta.readiness || {};
+
+      const banner = $("channelAlertBanner");
+      if (meta.credentials_table_missing) {
+        banner.style.display = "block";
+        banner.innerHTML = `⚠️ Supabase mein <code>channel_credentials</code> table missing hai — SQL Editor mein run karo.`;
+      } else if (meta.redirect_uri && !meta.yt_oauth_app_ready) {
+        banner.style.display = "block";
+        banner.innerHTML = `ℹ️ <strong>YouTube Ready in 30 Seconds:</strong> Kisi bhi <strong>Connect YouTube</strong> button par click karo — wahi popup mein apna Google Client ID/Secret ya Refresh Token save karke direct channel link kar sakte ho!`;
+      } else {
+        banner.style.display = "none";
+      }
+
+      const uYt = rdAll.youtube || {};
+      const uIg = rdAll.instagram || {};
+      $("universalAccountsCard").innerHTML = `
+        <div class="between">
+          <div>
+            <h3 class="h3">🌐 Default (Universal) Channels</h3>
+            <p class="sub">Used automatically for any category that does not have its own dedicated channel</p>
+          </div>
+          <span class="badge info">Universal Fallback</span>
+        </div>
+        <div class="g2">
+          <div class="subcard between">
+            <div>
+              <strong>▶️ YouTube Shorts</strong>
+              <div class="muted">${esc(uYt.connected_account || uYt.status || "Not Connected")}</div>
+            </div>
+            <div class="row">
+              <button class="btn btn-yt btn-sm" onclick="connectYt('universal')">${uYt.configured ? "Switch" : "Connect YouTube"}</button>
+              ${uYt.connected_account ? `<button class="btn btn-danger btn-sm" onclick="disconnectAcc('youtube','universal')">✕</button>` : ""}
+            </div>
+          </div>
+          <div class="subcard between">
+            <div>
+              <strong>📸 Instagram Reels</strong>
+              <div class="muted">${esc(uIg.connected_account || uIg.status || "Not Connected")}</div>
+            </div>
+            <div class="row">
+              <button class="btn btn-ig btn-sm" onclick="openIgModal('universal','Universal Default')">${uIg.configured ? "Update" : "Connect Instagram"}</button>
+              ${uIg.connected_account ? `<button class="btn btn-danger btn-sm" onclick="disconnectAcc('instagram','universal')">✕</button>` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+
+      $("categoryAccountsGrid").innerHTML = Object.entries(cats).map(([slug, c]) => {
+        const cr = rdAll.by_category?.[slug] || {};
+        const yt = cr.youtube || {};
+        const ig = cr.instagram || {};
+        const ytOwn = Boolean(meta.connected_rows?.[`youtube:${slug}`]);
+        const igOwn = Boolean(meta.connected_rows?.[`instagram:${slug}`]);
+        return `
+          <div class="card stack" style="gap:12px; padding:16px;">
+            <div class="between">
+              <strong style="font-size:15px;">${esc(c.emoji || "🎬")} ${esc(c.label || slug)}</strong>
+              <span class="badge ${yt.configured || ig.configured ? "ok" : "warn"}">${yt.configured || ig.configured ? "Ready" : "Setup"}</span>
+            </div>
+
+            <div class="subcard between">
+              <div>
+                <div style="font-weight:700; font-size:13px;">▶️ YouTube</div>
+                <div class="muted">${esc(yt.connected_account || c.yt_channel_handle || (yt.configured ? "Using Universal" : "Not linked"))}</div>
+              </div>
+              <div class="row">
+                <button class="btn btn-yt btn-sm" onclick="connectYt('${esc(slug)}')">${ytOwn ? "Change" : "Connect"}</button>
+                ${ytOwn ? `<button class="btn btn-danger btn-sm" onclick="disconnectAcc('youtube','${esc(slug)}')">✕</button>` : ""}
+              </div>
+            </div>
+
+            <div class="subcard between">
+              <div>
+                <div style="font-weight:700; font-size:13px;">📸 Instagram</div>
+                <div class="muted">${esc(ig.connected_account || c.ig_account_handle || (ig.configured ? "Using Universal" : "Not linked"))}</div>
+              </div>
+              <div class="row">
+                <button class="btn btn-ig btn-sm" onclick="openIgModal('${esc(slug)}','${esc(c.label || slug)}')">${igOwn ? "Change" : "Connect"}</button>
+                ${igOwn ? `<button class="btn btn-danger btn-sm" onclick="disconnectAcc('instagram','${esc(slug)}')">✕</button>` : ""}
+              </div>
+            </div>
+
+            <div class="g2" style="gap:10px;">
+              <div>
+                <label class="lbl">IST Schedule Slots</label>
+                <input id="slots_${esc(slug)}" type="text" style="min-height:40px; font-size:13.5px;" value="${esc((c.schedule_slots_ist || []).join(", "))}" />
+              </div>
+              <div>
+                <label class="lbl">Publishing Rule</label>
+                <select id="app_${esc(slug)}" style="min-height:40px; font-size:13.5px;">
+                  <option value="approval_required" ${c.approval_mode === "approval_required" ? "selected" : ""}>Review First</option>
+                  <option value="auto_publish" ${c.approval_mode === "auto_publish" ? "selected" : ""}>Auto-Publish</option>
+                  <option value="draft_only" ${c.approval_mode === "draft_only" ? "selected" : ""}>Draft Only</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="between">
+              <span class="muted">Style: <strong>${esc(c.style || "auto")}</strong> • Voice: <strong>${esc(c.speaker || "shubh")}</strong></span>
+              <button class="btn btn-ok btn-sm" onclick="saveCatRule('${esc(slug)}')">Save</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setYtModalTab(tab) {
+      $("ytTabOAuth").classList.toggle("active", tab === "oauth");
+      $("ytTabToken").classList.toggle("active", tab === "token");
+      $("ytOAuthPane").style.display = tab === "oauth" ? "flex" : "none";
+      $("ytTokenPane").style.display = tab === "token" ? "flex" : "none";
+    }
+
+    async function connectYt(niche) {
+      $("ytModalNiche").value = niche;
+      $("ytModalSub").textContent = `Linking YouTube channel for: ${niche === "universal" ? "Universal Default" : niche}`;
+      try {
+        const res = await api("/api/oauth/youtube", { method: "POST", body: { niche } });
+        if (res.ok && res.auth_url) { window.location.href = res.auth_url; return; }
+        if (res.setup_needed) {
+          $("ytRedirectBox").value = res.redirect_uri || `${location.origin}/api/oauth/youtube`;
+          setYtModalTab("oauth");
+          openModal("ytSetupModal");
+          return;
+        }
+        toast(res.error || "YouTube OAuth failed", "err");
+      } catch (e) { toast(e.message, "err"); }
+    }
+
+    async function saveYtAppAndConnect() {
+      const btn = $("ytSaveOAuthBtn");
+      const cid = $("ytClientIdIn").value.trim();
+      const csec = $("ytClientSecIn").value.trim();
+      const niche = $("ytModalNiche").value || "universal";
+      if (!cid || !csec) return toast("Client ID aur Client Secret dono enter karo", "err");
+      btn.disabled = true; btn.textContent = "Saving & Starting Google Login...";
+      try {
+        const sRes = await api("/api/channels", { method: "POST", body: { action: "save_youtube_app", client_id: cid, client_secret: csec } });
+        if (!sRes.ok) { toast(sRes.error || "Save failed", "err"); return; }
+        toast(sRes.message || "Saved!", "ok");
+        const oRes = await api("/api/oauth/youtube", { method: "POST", body: { niche } });
+        if (oRes.ok && oRes.auth_url) { window.location.href = oRes.auth_url; return; }
+        closeModal("ytSetupModal");
+        refreshAll();
+      } catch (e) { toast(e.message, "err"); }
+      finally { btn.disabled = false; btn.textContent = "Save & Continue with Google →"; }
+    }
+
+    async function submitYtDirectToken() {
+      const btn = $("ytSaveTokBtn");
+      const tok = $("ytRefreshTokIn").value.trim();
+      const niche = $("ytModalNiche").value || "universal";
+      if (!tok) return toast("Refresh Token paste karo", "err");
+      btn.disabled = true; btn.textContent = "Verifying with Google...";
+      try {
+        const res = await api("/api/channels", {
+          method: "POST",
+          body: {
+            action: "connect_youtube_token",
+            niche,
+            refresh_token: tok,
+            client_id: $("ytTokCidIn").value.trim(),
+            client_secret: $("ytTokCsecIn").value.trim(),
+          },
+        });
+        if (res.ok) { closeModal("ytSetupModal"); toast(res.message || "YouTube Connected!", "ok"); refreshAll(); }
+        else toast(res.error || "Verify failed", "err");
+      } catch (e) { toast(e.message, "err"); }
+      finally { btn.disabled = false; btn.textContent = "Verify & Connect Channel"; }
+    }
+
+    function openIgModal(niche, label) {
+      $("igModalNiche").value = niche;
+      $("igModalSub").textContent = `Live Meta Graph API verification for ${label}`;
+      $("igUid").value = ""; $("igTok").value = "";
+      openModal("igModal");
+    }
+
+    async function submitIgConnect() {
+      const btn = $("igSubmitBtn");
+      btn.disabled = true; btn.textContent = "Verifying...";
+      try {
+        const res = await api("/api/channels", {
+          method: "POST",
+          body: { action: "connect_instagram", niche: $("igModalNiche").value, ig_user_id: $("igUid").value.trim(), ig_access_token: $("igTok").value.trim() },
+        });
+        if (res.ok) { closeModal("igModal"); toast(res.message || "Instagram Connected!", "ok"); refreshAll(); }
+        else toast(res.error || "Verify failed", "err");
+      } catch (e) { toast(e.message, "err"); }
+      finally { btn.disabled = false; btn.textContent = "Verify & Connect"; }
+    }
+
+    async function disconnectAcc(platform, niche) {
+      if (!confirm(`Disconnect ${platform} from ${niche}?`)) return;
+      const res = await api("/api/channels", { method: "POST", body: { action: "disconnect", platform, niche } });
+      toast(res.ok ? res.message : res.error, res.ok ? "ok" : "err");
+      if (res.ok) refreshAll();
+    }
+
+    async function saveCatRule(slug) {
+      const res = await api("/api/settings", {
+        method: "POST",
+        body: { action: "upsert_category", slug, schedule_slots_ist: $("slots_" + slug).value, approval_mode: $("app_" + slug).value },
+      });
+      toast(res.ok ? `Saved ${slug}!` : (res.error || "Save failed"), res.ok ? "ok" : "err");
+      if (res.ok) refreshAll();
+    }
+
+    function openAddCatModal() { $("newCatName").value = ""; openModal("addCatModal"); }
+    async function submitCustomCat() {
+      const label = $("newCatName").value.trim();
+      if (!label) return toast("Enter category name", "err");
+      const res = await api("/api/settings", {
+        method: "POST",
+        body: { action: "upsert_category", label, keywords: $("newCatKw").value.trim(), schedule_slots_ist: $("newCatSlots").value.trim() },
+      });
+      if (res.ok) { closeModal("addCatModal"); toast(`Added "${label}"!`, "ok"); refreshAll(); }
+      else toast(res.error || "Failed", "err");
+    }
+
+    function renderQueue() {
+      const f = $("queueFilter").value;
+      const all = state.queue || [];
+      $("railQueueCount").textContent = all.filter((x) => x.status === "pending_approval" || x.status === "approved").length;
+      const list = all.filter((x) => f === "all" || x.status === f);
+      $("queueList").innerHTML = list.length
+        ? list.map((it) => {
+            const pm = it.publish_meta || {};
+            const cls = it.status === "published" ? "ok" : it.status === "approved" ? "info" : it.status === "failed" ? "err" : "warn";
+            return `
+              <div class="subcard stack" style="gap:10px;">
+                <div class="between">
+                  <div class="row">
+                    <span class="badge ${cls}">${esc(it.status)}</span>
+                    <span class="badge">${esc(it.niche)}</span>
+                    <span class="muted">${esc(it.scheduled_for_ist || "-")}</span>
+                  </div>
+                  <span class="muted">#${esc(it.id)} v${esc(it.version || 1)}</span>
+                </div>
+                <strong>${esc(it.topic || it.title)}</strong>
+                <div class="row">
+                  <span class="badge">YT: ${esc(pm.yt_status || "-")}</span>
+                  <span class="badge">IG: ${esc(pm.ig_status || "-")}</span>
+                  ${pm.yt_url ? `<a class="badge ok" href="${esc(pm.yt_url)}" target="_blank">YouTube ↗</a>` : ""}
+                  ${pm.ig_url ? `<a class="badge ok" href="${esc(pm.ig_url)}" target="_blank">Instagram ↗</a>` : ""}
+                </div>
+                <div class="row">
+                  ${(it.status === "pending_approval" || it.status === "draft") ? `<button class="btn btn-ok btn-sm" onclick="queueAct('approve',${it.id})">✓ Approve</button>` : ""}
+                  ${(it.status === "approved" || it.status === "setup_needed" || it.status === "failed") ? `<button class="btn btn-primary btn-sm" onclick="publishDraft(${it.id})">Publish Now</button>` : ""}
+                  ${it.video_url ? `<button class="btn btn-tg btn-sm" onclick="sendQueueToTg(${it.id})">✈️ Telegram</button>` : ""}
+                  <button class="btn btn-sm" onclick="reschedDraft(${it.id})">🕒 Time</button>
+                  <button class="btn btn-sm" onclick="reviseDraft(${it.id})">✏️ Revise</button>
+                  ${it.status !== "cancelled" ? `<button class="btn btn-danger btn-sm" onclick="queueAct('cancel',${it.id})">Cancel</button>` : ""}
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<div class="muted">No items in queue for "${esc(f)}".</div>`;
+    }
+
+    async function queueAct(action, draft_id, extra = {}) {
+      const res = await api("/api/schedule", { method: "POST", body: { action, draft_id, ...extra } });
+      toast(res.ok ? (res.message || "Updated!") : (res.error || "Failed"), res.ok ? "ok" : "err");
+      if (res.ok) refreshAll();
+    }
+    function reschedDraft(id) {
+      const t = prompt("New IST timestamp (e.g. 2026-12-05T19:30:00+05:30):");
+      if (t) queueAct("reschedule", id, { scheduled_for_ist: t.trim() });
+    }
+    function reviseDraft(id) {
+      const fb = prompt("Kya change karwana hai? (e.g. hook aur tez karo, real photos zyada daalo):");
+      if (fb) queueAct("revise", id, { feedback: fb.trim() });
+    }
+    async function publishDraft(id) {
+      toast("Publishing...", "ok");
+      const res = await api("/api/publish", { method: "POST", body: { draft_id: id } });
+      toast(res.ok ? `Published #${id}!` : (res.error || `Status: ${res.status}`), res.ok ? "ok" : "err");
+      refreshAll();
+    }
+    async function sendQueueToTg(id) {
+      const it = state.queue.find((x) => Number(x.id) === Number(id));
+      if (!it?.video_url) return toast("No MP4 URL", "err");
+      const res = await api("/api/telegram", { method: "POST", body: { action: "send_video", video_url: it.video_url, title: it.topic, niche: it.niche } });
+      toast(res.ok ? res.message : res.error, res.ok ? "ok" : "err");
+    }
+    async function dispatchPublishDue() {
+      const res = await api("/api/publish", { method: "POST", body: { use_ci: true } });
+      toast(res.ok ? res.message : res.error, res.ok ? "ok" : "err");
+    }
+
+    // ==================== BRAIN & SPY ====================
+    async function loadBrain(niche) {
+      try {
+        const res = await api(`/api/trends?niche=${encodeURIComponent(niche || state.niche)}`);
+        if (!res.ok) return;
+        const sp = res.storage_proof || {};
+        $("proofSbTitle").textContent = `Supabase (${sp.channels_watched || 0} Creators • ${sp.outliers_tracked || 0} Outliers)`;
+        $("proofSbSub").textContent = `Updated: ${sp.playbook_updated_at || "Run Scan & Train"}`;
+
+        const wl = res.watchlist_channels || [];
+        $("watchedCountBadge").textContent = wl.length;
+        $("watchedList").innerHTML = wl.length
+          ? wl.map((c) => `<span class="badge info">${esc(c.handle)} (${Number(c.median_views || 0).toLocaleString()})</span>`).join("")
+          : `<span class="muted">No YouTubers added for this category yet — add one below!</span>`;
+
+        const pb = res.playbook;
+        $("pbStyleBadge").textContent = pb?.recommended_style || "untrained";
+        $("pbHooksBox").innerHTML = (pb?.winning_hooks || []).length
+          ? `<strong>Learned Hooks:</strong><br>` + pb.winning_hooks.map((h) => `• ${esc(h)}`).join("<br>")
+          : "Run Scan & Train to learn winning hooks.";
+
+        state.brainIdeas = pb?.top_ideas || [];
+        $("pbIdeasBox").innerHTML = state.brainIdeas.length
+          ? state.brainIdeas.map((id, i) => `
+              <div class="idea-chip" onclick="useBrainIdea('${esc(res.niche)}', ${i})">
+                <div style="min-width:0;">
+                  <strong style="font-size:13px;">${esc(id.topic)}</strong>
+                  <div class="muted">${esc(id.why_viral || "")}</div>
+                </div>
+                <span class="badge info">Use</span>
+              </div>
+            `).join("")
+          : `<div class="muted">No trained ideas yet.</div>`;
+
+        const outs = res.outliers || [];
+        $("outlierCountBadge").textContent = outs.length;
+        $("outliersBox").innerHTML = outs.slice(0, 6).map((o) => `
+          <div class="subcard" style="padding:10px;">
+            <span class="badge ok">${esc(o.outlier_score)}x</span> <strong>${esc(o.channel_handle)}</strong>
+            <div class="muted" style="margin-top:4px;">${esc(o.title)} (${Number(o.views || 0).toLocaleString()} views)</div>
+          </div>
+        `).join("") || `<div class="muted">No outliers tracked yet.</div>`;
+
+        state.brainNews = res.items || [];
+        $("liveNewsBox").innerHTML = state.brainNews.slice(0, 7).map((it, i) => `
+          <div class="between" style="padding:6px 0; border-bottom:1px solid var(--hairline);">
+            <span style="font-size:12.5px; flex:1;">${esc(it.title)} <span class="muted">(${esc(it.source)})</span></span>
+            <button class="btn btn-sm" onclick="useBrainNews('${esc(res.niche)}', ${i})">Use</button>
+          </div>
+        `).join("") || `<div class="muted">No headlines fetched.</div>`;
+      } catch {}
+    }
+
+    function useBrainIdea(niche, idx) {
+      const it = state.brainIdeas[idx];
+      if (!it) return;
+      state.niche = niche; renderStudioControls();
+      $("topicInput").value = it.topic;
+      go("studio"); toast("Idea loaded in Studio!", "ok");
+    }
+    function useBrainNews(niche, idx) {
+      const it = state.brainNews[idx];
+      if (!it) return;
+      state.niche = niche; renderStudioControls();
+      $("topicInput").value = it.title;
+      go("studio"); toast("Headline loaded in Studio!", "ok");
+    }
+
+    async function addCreatorToWatchlist() {
+      const inp = $("addCreatorInput");
+      const handle = inp.value.trim();
+      const niche = $("brainNicheSelect").value || state.niche;
+      if (!handle) return toast("Enter a YouTuber @handle", "err");
+      const res = await api("/api/trends", { method: "POST", body: { action: "add_creator", niche, handle } });
+      toast(res.ok ? res.message : (res.error || "Failed"), res.ok ? "ok" : "err");
+      if (res.ok) { inp.value = ""; loadBrain(niche); }
+    }
+
+    // ==================== LIVE TELEMETRY (MULTI-RUN) ====================
+    function selectLiveRun(ghId, runId = "") {
+      state.selectedGhRunId = String(ghId || "");
+      state.selectedRunId = String(runId || "");
+      loadLive();
+    }
+
+    async function controlSelectedRun(action) {
+      const gid = state.lastLiveData?.selected_gh_run_id || state.selectedGhRunId;
+      if (!gid) return toast("No cloud run selected", "err");
+      if (action === "cancel_run" && !confirm("Stop this running GitHub Actions job?")) return;
+      const tel = state.lastLiveData?.telemetry || {};
+      const selGh = (state.lastLiveData?.recent_runs || []).find((r) => String(r.id) === String(gid)) || {};
+      const payload = {
+        action,
+        gh_run_id: gid,
+        niche: tel.niche || selGh.niche || "",
+        topic: tel.topic || selGh.topic || "",
+        style: tel.style || "auto",
+      };
+      const res = await api("/api/telemetry", { method: "POST", body: payload });
+      toast(res.ok ? res.message : (res.error || "Action failed"), res.ok ? "ok" : "err");
+      if (action === "rerun" && res.ok) { state.selectedGhRunId = ""; state.selectedRunId = ""; }
+      setTimeout(loadLive, 2200);
+    }
+
+    async function loadLive() {
+      try {
+        const qs = new URLSearchParams();
+        if (state.selectedGhRunId) qs.set("gh_run_id", state.selectedGhRunId);
+        else if (state.selectedRunId) qs.set("run_id", state.selectedRunId);
+        const res = await api("/api/telemetry" + (qs.toString() ? `?${qs.toString()}` : ""));
+        if (!res.ok) return;
+        state.lastLiveData = res;
+
+        // Sidebar live active counter badge
+        const activeCnt = Number(res.active_runs_count || 0);
+        const rc = $("railLiveCount");
+        if (rc) {
+          rc.style.display = activeCnt > 0 ? "inline-block" : "none";
+          rc.textContent = `${activeCnt} LIVE`;
+        }
+
+        const tel = res.telemetry || {};
+        const selGhId = String(res.selected_gh_run_id || "");
+        const runs = res.recent_runs || [];
+        const selGhObj = runs.find((r) => String(r.id) === selGhId) || null;
+        const isRunning = tel.status === "running" || selGhObj?.status === "in_progress" || selGhObj?.status === "queued";
+
+        $("stopRunBtn").style.display = (selGhId && isRunning) ? "inline-flex" : "none";
+        $("rerunBtn").style.display = (selGhId && !isRunning) ? "inline-flex" : "none";
+
+        // Top Multi-Run Switcher Pills (highlights all running jobs + latest 4)
+        $("liveRunTabs").innerHTML = runs.slice(0, 6).map((r) => {
+          const active = String(r.id) === selGhId;
+          const live = r.status === "in_progress" || r.status === "queued";
+          return `
+            <button class="niche-pill ${active ? "active" : ""}" style="min-height:34px; padding:5px 12px; font-size:12px;" onclick="selectLiveRun('${esc(r.id)}', '${esc(r.matched_run_id || "")}')">
+              <span class="dot ${live ? "live" : r.conclusion === "success" ? "ok" : "err"}"></span>
+              Run #${esc(r.run_number)}${r.niche ? ` • ${esc(r.niche)}` : ""}${live ? " (LIVE)" : ""}
+            </button>
+          `;
+        }).join("");
+
+        const st = String(tel.status || "idle").toUpperCase();
+        const b = $("liveBanner");
+        b.className = "banner " + (st === "FAILED" ? "" : "ok");
+        b.innerHTML = `<strong>${selGhObj ? `RUN #${esc(selGhObj.run_number)} • ` : ""}${esc(st)}</strong> — ${esc(tel.current_step || "Idle")} <span class="muted">(${esc(tel.niche || "-")} • ${esc(tel.style || "-")})</span>`;
+        $("liveSub").textContent = `Topic: ${tel.topic || selGhObj?.topic || "-"} • Polled ${res.polled_at_ist || ""}`;
+
+        const phases = Object.entries(tel.phases || {});
+        const doneCount = phases.filter(([, p]) => p.status === "completed" || p.status === "skipped").length;
+        const pct = phases.length ? Math.round((doneCount / phases.length) * 100) : 0;
+        $("liveProgressFill").style.width = `${st === "COMPLETED" ? 100 : pct}%`;
+
+        $("liveFallbacks").innerHTML = (tel.fallbacks_used || []).map((f) => `<span class="badge warn">Fallback: ${esc(f)}</span>`).join("");
+        $("livePhasesGrid").innerHTML = phases.map(([k, p]) => `
+          <div class="phase ${esc(p.status || "pending")}">
+            <div class="between">
+              <strong style="font-size:12.5px;">${esc(p.label || k)}</strong>
+              <span class="badge ${p.status === "completed" ? "ok" : p.status === "running" ? "info" : p.status === "failed" ? "err" : ""}">${esc(p.status || "pending")}</span>
+            </div>
+            <div class="muted" style="margin-top:4px;">${esc(p.detail || "Waiting...")}</div>
+          </div>
+        `).join("");
+
+        const ghSteps = res.github_steps || [];
+        $("liveStepsBadge").textContent = `${ghSteps.length} runner steps`;
+        $("ghStepsBox").innerHTML = ghSteps.slice(0, 14).map((stObj) => {
+          const cls = stObj.conclusion === "success" ? "ok" : stObj.status === "in_progress" ? "info" : stObj.conclusion === "failure" ? "err" : "";
+          return `<span class="badge ${cls}" style="font-size:10.5px;">${stObj.status === "in_progress" ? "⏳ " : stObj.conclusion === "success" ? "✓ " : ""}${esc(stObj.name)}</span>`;
+        }).join("");
+
+        $("liveLogs").textContent = (tel.logs || []).join("\n") || "No execution logs yet.";
+
+        $("liveRunsList").innerHTML = runs.map((r) => {
+          const selected = String(r.id) === selGhId;
+          const live = r.status === "in_progress" || r.status === "queued";
+          return `
+            <div class="subcard run-card ${selected ? "selected" : ""}" onclick="selectLiveRun('${esc(r.id)}', '${esc(r.matched_run_id || "")}')">
+              <div class="between">
+                <div>
+                  <strong>Run #${esc(r.run_number)}</strong> <span class="muted">(${esc(r.niche || r.event)})</span>
+                  <div class="muted" style="margin-top:2px;">${esc(r.topic || r.created_at || "")}</div>
+                </div>
+                <div class="row">
+                  <span class="badge ${r.conclusion === "success" ? "ok" : live ? "info" : "err"}">${esc(r.conclusion || r.status)}</span>
+                  <a class="btn btn-sm" href="${esc(r.html_url)}" target="_blank" onclick="event.stopPropagation()">GH ↗</a>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("") || `<div class="muted">No recent runs.</div>`;
+      } catch {}
+    }
+
+    function togglePoll() {
+      clearInterval(state.pollTimer);
+      if ($("liveAutoPoll").checked) {
+        state.pollTimer = setInterval(() => { if (state.page === "live") loadLive(); }, 5000);
+      }
+    }
+
+    // ==================== AI CO-PILOT CHAT ====================
+    function renderChat() {
+      const box = $("chatFeed");
+      box.innerHTML = state.chat.map((m) => `<div class="msg ${m.role}">${md(m.text)}</div>`).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendChat(quick = "") {
+      const inp = $("chatInput");
+      const msg = (quick || inp.value || "").trim();
+      if (!msg) return;
+      if (!quick) inp.value = "";
+      state.chat.push({ role: "user", text: msg });
+      state.chat.push({ role: "bot", text: "Thinking..." });
+      renderChat();
+      try {
+        const _histSnap = (state.chatHistory || []).slice(-8);
+        state.chatHistory.push({ role: "user", text: msg });
+        const res = await api("/api/chat", { method: "POST", body: { message: msg, history: _histSnap } });
+        if (res.ok && res.reply) {
+          state.chatHistory.push({ role: "assistant", text: String(res.reply).slice(0, 900) });
+          if (state.chatHistory.length > 16) state.chatHistory = state.chatHistory.slice(-16);
+          const _metaTag = res.provider ? `\n\n_⚡ ${res.provider}${res.tool_used ? " • Tool: " + res.tool_used : ""}_` : "";
+          res.reply = res.reply + _metaTag;
+        }
+        state.chat.pop();
+        state.chat.push({ role: "bot", text: res.reply || res.error || "No response" });
+        renderChat();
+        if (Array.isArray(res.refresh) && res.refresh.length) refreshAll();
+      } catch (e) {
+        state.chat.pop();
+        state.chat.push({ role: "bot", text: `⚠️ ${e.message}` });
+        renderChat();
+      }
+    }
+
+    // ==================== UNIVERSAL SETTINGS & SYNC ====================
+    function openUniModal() {
+      const u = state.settings?.universal || {};
+      const p = state.settings?.platforms || {};
+      $("uStyle").value = u.default_style || "aevy_doc";
+      $("uVoice").value = u.default_speaker || "shubh";
+      $("uPace").value = u.default_pace || 1.06;
+      $("uDup").value = u.duplicate_guard_days || 30;
+      $("uApp").value = u.approval_mode || "approval_required";
+      $("uPriv").value = p.youtube?.default_privacy || "unlisted";
+      openModal("uniModal");
+    }
+
+    async function saveUniSettings() {
+      const next = structuredClone(state.settings || {});
+      next.universal = {
+        ...(next.universal || {}),
+        default_style: $("uStyle").value,
+        default_speaker: $("uVoice").value,
+        default_pace: Number($("uPace").value) || 1.06,
+        duplicate_guard_days: Number($("uDup").value) || 30,
+        approval_mode: $("uApp").value,
+      };
+      next.platforms = next.platforms || { youtube: {}, instagram: {} };
+      next.platforms.youtube = { ...(next.platforms.youtube || {}), default_privacy: $("uPriv").value };
+      const res = await api("/api/settings", { method: "POST", body: { action: "save_all", settings: next } });
+      if (res.ok) { closeModal("uniModal"); toast("Universal defaults saved!", "ok"); refreshAll(); }
+      else toast(res.error || "Failed", "err");
+    }
+
+    async function forceSync() {
+      toast("Syncing Cloud DB & Runners...", "ok");
+      const res = await api("/api/vault", { method: "POST", body: { action: "force_sync", dispatch_ci: false } });
+      if (res.ok) { applyVault(res); toast("Cloud Synced!", "ok"); }
+    }
+
+    function applyVault(d) {
+      state.vaultData = d;
+      state.vaultVideos = d.videos || [];
+      state.settings = d.settings || state.settings;
+      state.readiness = d.platform_readiness || state.readiness;
+      const st = d.sync_status?.supabase?.state || "Error";
+      $("sbDot").className = "dot " + (st === "Synced" ? "ok" : st === "Partial" ? "warn" : "err");
+      $("sbStateTxt").textContent = st;
+      $("topSyncBadge").className = "badge " + (st === "Synced" ? "ok" : st === "Partial" ? "warn" : "err");
+      $("topSyncBadge").textContent = st === "Synced" ? `Synced • ${state.vaultVideos.length} vids` : st;
+      if ($("railVaultCount")) $("railVaultCount").textContent = String(state.vaultVideos.length || 0);
+      renderStudioControls();
+      renderVault();
+    }
+
+    function applyTelegramMeta(t) {
+      state.tgMeta = t;
+      const ok = Boolean(t?.configured);
+      $("tgDot").className = "dot " + (ok ? "ok" : "warn");
+      $("tgStateTxt").textContent = ok ? "Connected" : "Setup Needed";
+      $("proofTgTitle").textContent = ok ? "Telegram Storage (Active)" : "Telegram Storage (Env Needed)";
+      $("proofTgSub").textContent = ok
+        ? "1-click Shorts backup & daily briefs ready"
+        : "Add TELEGRAM_BOT_TOKEN & TELEGRAM_CHAT_ID in Cloudflare Pages Env";
+    }
+
+    async function refreshAll() {
+      try {
+        const [vRes, qRes, cRes, tgRes] = await Promise.all([
+          api("/api/vault"),
+          api("/api/schedule"),
+          api("/api/channels"),
+          api("/api/telegram").catch(() => ({ ok: false, configured: false })),
+        ]);
+        if (vRes.ok) applyVault(vRes);
+        if (qRes.ok) { state.queue = qRes.items || []; renderQueue(); }
+        if (cRes.ok) { state.channelsMeta = cRes; state.readiness = cRes.readiness; renderStudioControls(); renderChannels(); }
+        applyTelegramMeta(tgRes);
+        loadQuickIdeas(state.niche);
+        loadAgentsAndIntel();
+        loadLive();
+      } catch {}
+    }
+
+
+    // ==================== 7 SPECIALIST AGENTS & HOURLY INTEL ====================
+    function setBrainSub(sub) {
+      state.brainSub = sub;
+      $("segAgentsBtn").classList.toggle("active", sub === "agents");
+      $("segIntelBtn").classList.toggle("active", sub === "intel");
+      $("segSpyBtn").classList.toggle("active", sub === "spy");
+      $("brainAgentsWrap").style.display = sub === "agents" ? "flex" : "none";
+      $("brainIntelWrap").style.display = sub === "intel" ? "flex" : "none";
+      $("brainSpyWrap").style.display = sub === "spy" ? "flex" : "none";
+    }
+
+    async function loadAgentsAndIntel() {
+      try {
+        const res = await api("/api/agents");
+        if (!res.ok) return;
+        state.agentsMap = res.agents || {};
+        state.intelItems = res.intel_items || [];
+        state.intelStats = res.intel_stats || {};
+
+        const st = state.intelStats;
+        $("proofIntelTitle").textContent = `${st.unique_stories || state.intelItems.length} Live Stories (${st.stories_with_real_images || 0} w/ Photos)`;
+        $("proofIntelSub").textContent = res.intel_updated_at
+          ? `Scouted ${res.intel_updated_at} • India: ${st.india_stories || 0}`
+          : "Tap Run Hourly Scout to populate live intel";
+        $("agentsUpdatedSub").textContent = res.agents_updated_at
+          ? `Last Agent Cycle: ${res.agents_updated_at} • ANALYSE → NO-REPEAT → PLAN → EXECUTE`
+          : "ANALYSE → NO-REPEAT LOCK → THINK & PLAN → EXECUTE → APPROVAL → SCHEDULE";
+        $("intelFeedSub").textContent = `${state.intelItems.length} deduplicated stories across Indian & Global feeds`;
+
+        renderAgents();
+        renderIntelFeed();
+      } catch {}
+    }
+
+    function renderAgents() {
+      const entries = Object.values(state.agentsMap || {});
+      const grid = $("agentsGrid");
+      if (!entries.length) {
+        grid.innerHTML = `<div class="muted">No agent plan synced yet — tap <strong>⚡ Run Hourly Scout</strong> above!</div>`;
+        return;
+      }
+      grid.innerHTML = entries.map((ag) => {
+        const pCls = ag.phase === "planned" ? "info" : ag.phase === "awaiting_approval" ? "warn" : ag.phase === "failed" ? "err" : "ok";
+        const archs = (ag.visual_blueprint?.preferred_archetypes || []).slice(0, 4).join(" • ");
+        return `
+          <div class="subcard stack" style="gap:10px;">
+            <div class="between">
+              <div>
+                <strong style="font-size:14.5px;">🤖 ${esc(ag.agent_name || ag.niche)}</strong>
+                <div class="muted">${esc(ag.role || ag.niche)}</div>
+              </div>
+              <span class="badge ${pCls}">${esc(ag.phase || "ready")}</span>
+            </div>
+
+            <div class="row">
+              <span class="badge">Analysed: ${esc(ag.analysed_intel_count || 0)}</span>
+              <span class="badge ok">No-Repeat Blocked: ${esc(ag.skipped_duplicates_count || 0)}</span>
+              <span class="badge info">Photos: ${esc(ag.pre_cached_images || 0)}</span>
+            </div>
+
+            <div style="padding:10px 12px; border-radius:11px; background:rgba(255,255,255,0.035); border:1px solid var(--hairline);">
+              <div class="muted" style="margin-bottom:3px;">Next Planned Topic (${esc(ag.chosen_source || "intel")}):</div>
+              <strong style="font-size:13.5px; line-height:1.35;">${esc(ag.chosen_topic || "-")}</strong>
+              <div class="muted" style="margin-top:5px;">Style: <strong>${esc(ag.style)}</strong> • Voice: <strong>${esc(ag.speaker)}</strong> • Templates: ${esc(archs || "auto")}</div>
+            </div>
+
+            <div class="between">
+              <span class="muted">Slots: ${esc((ag.schedule_slots_ist || []).join(", ") || "Auto")} IST</span>
+              <div class="row">
+                <button class="btn btn-sm" onclick="loadAgentTopicToStudio('${esc(ag.niche)}')">Edit</button>
+                <button class="btn btn-primary btn-sm" onclick="executeAgentFromUI('${esc(ag.niche)}')">🚀 Execute</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function loadAgentTopicToStudio(niche) {
+      const ag = state.agentsMap?.[niche];
+      if (!ag) return;
+      state.niche = niche;
+      state.style = ag.style || "auto";
+      renderStudioControls();
+      $("topicInput").value = ag.chosen_topic || "";
+      go("studio");
+      toast(`${ag.agent_name} plan loaded in Studio!`, "ok");
+    }
+
+    async function executeAgentFromUI(niche) {
+      const ag = state.agentsMap?.[niche];
+      if (!ag) return;
+      toast(`Launching ${ag.agent_name}...`, "ok");
+      try {
+        const res = await api("/api/agents", {
+          method: "POST",
+          body: {
+            action: "execute_agent",
+            niche: ag.niche,
+            topic: ag.chosen_topic,
+            style: ag.style,
+            speaker: ag.speaker,
+          },
+        });
+        toast(res.ok ? res.message : (res.error || "Dispatch failed"), res.ok ? "ok" : "err");
+        if (res.ok) go("live");
+      } catch (e) { toast(e.message, "err"); }
+    }
+
+    async function runHourlyScoutFromUI() {
+      toast("Starting Hourly Multi-Source Intel Scout + 7-Agent Planner...", "ok");
+      try {
+        const res = await api("/api/agents", { method: "POST", body: { action: "run_scout" } });
+        toast(res.ok ? res.message : (res.error || "Scout dispatch failed"), res.ok ? "ok" : "err");
+      } catch (e) { toast(e.message, "err"); }
+    }
+
+    function renderIntelFeed() {
+      const f = $("intelNicheFilter").value;
+      const items = (state.intelItems || []).filter((it) => f === "all" || it.niche === f);
+      const grid = $("intelFeedGrid");
+      if (!items.length) {
+        grid.innerHTML = `<div class="muted">No intel stories cached for "${esc(f)}". Tap ⚡ Run Hourly Scout!</div>`;
+        return;
+      }
+      grid.innerHTML = items.slice(0, 30).map((it, idx) => {
+        const thumb = (it.image_urls && it.image_urls[0]) ? it.image_urls[0] : "";
+        return `
+          <div class="subcard" style="display:flex; gap:12px; align-items:flex-start;">
+            ${thumb ? `<img src="${esc(thumb)}" alt="" style="width:76px; height:76px; object-fit:cover; border-radius:10px; flex-shrink:0; background:#0b0f19;" onerror="this.style.display='none'" />` : ""}
+            <div style="min-width:0; flex:1; display:flex; flex-direction:column; gap:6px;">
+              <div class="row" style="gap:5px;">
+                <span class="badge warn">🔥 Heat ${esc(it.heat_score || 1)}</span>
+                <span class="badge ${it.region === "IN" ? "ok" : "info"}">${esc(it.region || "IN")}</span>
+                <span class="badge">${esc(it.niche)}</span>
+              </div>
+              <strong style="font-size:13px; line-height:1.35;">${esc(it.title)}</strong>
+              <div class="between">
+                <span class="muted">${esc((it.sources || []).slice(0, 2).join(", "))} • ${(it.image_urls || []).length} img</span>
+                <button class="btn btn-primary btn-sm" onclick="useIntelStory(${idx}, '${esc(f)}')">Use Topic</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function useIntelStory(idx, filterVal) {
+      const items = (state.intelItems || []).filter((it) => filterVal === "all" || it.niche === filterVal);
+      const it = items[idx];
+      if (!it) return;
+      state.niche = it.niche || state.niche;
+      renderStudioControls();
+      $("topicInput").value = it.title;
+      go("studio");
+      toast("Live Intel story loaded in Studio!", "ok");
+    }
+
+    (async function boot() {
+      renderStyleCards();
+      renderChat();
+      togglePoll();
+      const params = new URLSearchParams(location.search);
+      if (params.get("connected")) toast(`${params.get("connected").toUpperCase()} connected!`, "ok");
+      if (params.get("tab")) {
+        const map = { create: "studio", channels: "channels", spy: "brain", live: "live", vault: "vault" };
+        go(map[params.get("tab")] || "studio");
+      }
+      await refreshAll();
+    })();
+
+    // ==================== V16.1 THEME SWITCHER + TRANSPARENT MISSION CONTROL OS ====================
+    function applyStudioTheme(pref) {
+      const p = pref || localStorage.getItem("studio_theme_pref") || "auto";
+      localStorage.setItem("studio_theme_pref", p);
+      const sysLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+      const eff = p === "auto" ? (sysLight ? "light" : "dark") : p;
+      document.documentElement.setAttribute("data-theme", eff);
+      document.documentElement.setAttribute("data-theme-pref", p);
+      const btn = $("themeToggleBtn");
+      if (btn) btn.textContent = p === "auto" ? (eff === "light" ? "🖥️ Auto (Day)" : "🖥️ Auto (Night)") : (p === "light" ? "☀️ Light" : "🌙 Dark");
+    }
+    function cycleStudioTheme() {
+      const cur = localStorage.getItem("studio_theme_pref") || "auto";
+      const next = cur === "auto" ? "light" : (cur === "light" ? "dark" : "auto");
+      applyStudioTheme(next);
+      toast("🎨 Theme: " + next.toUpperCase(), "ok");
+    }
+    applyStudioTheme();
+    if (window.matchMedia) {
+      window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
+        if ((localStorage.getItem("studio_theme_pref") || "auto") === "auto") applyStudioTheme("auto");
+      });
+    }
+
+    window._nrData = null;
+    window._nrNiche = "all";
+    window._nrSub = "agents";
+    window._nrPacks = {};
+    window._nrPlanTopics = {};
+
+    function updateHourlyCountdown() {
+      const el = $("nrCountdownBadge");
+      if (!el) return;
+      const now = new Date();
+      const minsLeft = 60 - now.getMinutes();
+      el.textContent = `⏱ Next :00 Auto-Run: ${minsLeft}m`;
+    }
+    updateHourlyCountdown();
+    setInterval(updateHourlyCountdown, 15000);
+
+    function setNrNiche(nk) {
+      window._nrNiche = nk || "all";
+      document.querySelectorAll("#nrNicheBar .niche-chip-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.niche === window._nrNiche);
+      });
+      renderMissionControl();
+    }
+
+    function setNrSub(sub) {
+      window._nrSub = sub || "agents";
+      const map = { agents: ["nrSubAgents", "nrWrapAgents"], plan: ["nrSubPlan", "nrWrapPlan"], research: ["nrSubResearch", "nrWrapResearch"], timeline: ["nrSubTimeline", "nrWrapTimeline"] };
+      for (const [k, [btnId, wrapId]] of Object.entries(map)) {
+        $(btnId)?.classList.toggle("active", k === window._nrSub);
+        if ($(wrapId)) $(wrapId).style.display = k === window._nrSub ? "flex" : "none";
+      }
+    }
+
+    function openAgentXray(aid) {
+      const d = window._nrData || {};
+      const af = d.agent_feed || {};
+      const nk = window._nrNiche || "all";
+      const srcMap = (nk !== "all" && af.by_niche && af.by_niche[nk]) ? af.by_niche[nk] : (af.agents || {});
+      const a = srcMap[aid] || (af.agents || {})[aid];
+      if (!a) return;
+
+      const st = String(a.status || "idle").toLowerCase();
+      $("xrayBadge").className = "badge " + (st === "running" || st === "ok" ? "ok" : (st === "warn" ? "warn" : (st === "error" ? "err" : "")));
+      $("xrayBadge").textContent = `${a.id || aid} • ${nk === "all" ? "GLOBAL" : nk.toUpperCase()}`;
+      $("xrayTitle").textContent = a.name || aid;
+      $("xrayRole").textContent = a.role || "";
+      $("xrayStatusLine").textContent = `${st === "running" ? "🟢 RUNNING RIGHT NOW" : st === "ok" ? "✅ COMPLETED" : st === "warn" ? "🟡 WARNING" : "⏸️ STANDBY"}  •  Last active: ${a.last_run_ist || "Pending first run"}  •  Total runs: ${a.runs_count || 0}`;
+      $("xraySummary").textContent = a.last_summary || "No work logged yet for this niche.";
+      $("xrayNextTarget").textContent = a.next_target || "Await next scheduled hourly/render cycle";
+
+      const m = a.metrics || {};
+      const mKeys = Object.keys(m);
+      if (mKeys.length) {
+        $("xrayMetricsWrap").style.display = "block";
+        $("xrayMetrics").innerHTML = mKeys.map((k) => `<span class="badge">${esc(k)}: <b>${esc(String(m[k]))}</b></span>`).join("");
+      } else {
+        $("xrayMetricsWrap").style.display = "none";
+      }
+
+      const evs = (Array.isArray(af.events) ? af.events : []).filter((e) => e.agent_id === aid && (nk === "all" || e.niche === nk || e.niche === "all"));
+      $("xrayHistory").innerHTML = evs.length ? evs.slice(0, 12).map((e) => `
+        <div class="neu-row" style="font-size:12px;">
+          <div class="row" style="justify-content:space-between;">
+            <b>${esc(e.niche || "all")}</b>
+            <span class="muted" style="font-size:11px;">${esc(e.ts_ist || "")}</span>
+          </div>
+          <div style="margin-top:3px;color:var(--text-2);">${esc(e.summary)}</div>
+        </div>
+      `).join("") : `<div class="muted" style="font-size:12px;">Is agent ke liye abhi koi recent event history nahi hai — ⚡ Run All Agents Now chalao.</div>`;
+
+      $("agentXrayModal").classList.add("open");
+    }
+
+    function closeAgentXray() {
+      $("agentXrayModal")?.classList.remove("open");
+    }
+
+    async function nrRunAllAgentsNow(btn) {
+      const orig = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⏳ Dispatching 12 Agents...";
+      try {
+        const r = await api("/api/newsroom", { method: "POST", body: JSON.stringify({ action: "run_agents_now" }) });
+        if (!r || !r.ok) {
+          toast("❌ " + (r?.error || "Failed to dispatch agents"), "err");
+        } else {
+          toast("⚡ All 12 Agents + Weekly Planner triggered! Live status auto-update hoga.", "ok");
+        }
+      } catch (e) {
+        toast("❌ " + (e?.message || String(e)), "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = orig;
+      }
+    }
+
+    async function nrRenderPlanSlot(btn) {
+      const key = btn?.dataset?.slotkey || "";
+      const item = window._nrPlanTopics[key];
+      if (!item) return;
+      const orig = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⏳ Starting...";
+      try {
+        const payload = item.pack_id
+          ? { action: "render_pack", niche: item.niche, pack_id: item.pack_id, topic: item.topic }
+          : { action: "render_topic", niche: item.niche, topic: item.topic };
+        const r = await api("/api/newsroom", { method: "POST", body: JSON.stringify(payload) });
+        if (!r || !r.ok) {
+          toast("❌ " + (r?.error || "Dispatch failed"), "err");
+          btn.disabled = false;
+          btn.textContent = orig;
+          return;
+        }
+        toast("🎬 Render started! Abhi Mission Control & Live Logs mein real-time dikhega.", "ok");
+        setTimeout(() => loadUnifiedNewsroom(true), 2500);
+      } catch (e) {
+        toast("❌ " + (e?.message || String(e)), "err");
+        btn.disabled = false;
+        btn.textContent = orig;
+      }
+    }
+
+    async function nrHandlePack(btn, action) {
+      const pid = btn?.dataset?.pid || "";
+      const p = window._nrPacks[pid];
+      if (!p) { toast("Story Pack not found — press Refresh", "err"); return; }
+      const origTxt = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = action === "render" ? "⏳ Starting..." : "⏳ Dropping...";
+      try {
+        const payload = action === "render"
+          ? { action: "render_pack", niche: p.niche, pack_id: p.pack_id, topic: p.topic }
+          : { action: "drop_pack", niche: p.niche, pack_id: p.pack_id };
+        const r = await api("/api/newsroom", { method: "POST", body: JSON.stringify(payload) });
+        if (!r || !r.ok) {
+          toast("❌ " + (r?.error || "Action failed"), "err");
+          btn.disabled = false;
+          btn.textContent = origTxt;
+          return;
+        }
+        if (action === "render") {
+          toast("✅ Render dispatched! Live Activity mein track karo.", "ok");
+          go("live");
+        } else {
+          toast("🗑️ Story Pack dropped.", "ok");
+          loadUnifiedNewsroom(true);
+        }
+      } catch (e) {
+        toast("❌ " + (e?.message || String(e)), "err");
+        btn.disabled = false;
+        btn.textContent = origTxt;
+      }
+    }
+
+    function renderMissionControl() {
+      const d = window._nrData;
+      if (!d) return;
+      const nk = window._nrNiche || "all";
+      const af = d.agent_feed || {};
+      const vc = d.vault_channel || {};
+      if ($("nrVaultBadge")) $("nrVaultBadge").textContent = vc.vault_channel_id ? "Vault: " + (vc.title || "Connected") : "Vault: Ready";
+
+      // 1. Super-Agent Active Render Pulse Bar
+      const ar = af.active_render;
+      const isFreshActive = ar && ar.ts_unix && ((Date.now() / 1000) - Number(ar.ts_unix) < 1200);
+      if (isFreshActive) {
+        if ($("nrPulseDot")) $("nrPulseDot").className = "pulse-dot";
+        if ($("nrActiveTitle")) $("nrActiveTitle").textContent = `🎬 ABHI BAN RAHA HAI (${ar.niche}): ${ar.topic}`;
+        if ($("nrActiveMeta")) $("nrActiveMeta").textContent = `Live Stage: ${ar.stage} • Active Agent: ${ar.agent_id} ${ar.agent_name} • Updated ${ar.updated_ist}`;
+      } else {
+        if ($("nrPulseDot")) $("nrPulseDot").className = "dot ok";
+        if ($("nrActiveTitle")) $("nrActiveTitle").textContent = `Super-Agent S00 — All 7 Niches Armed & Monitoring`;
+        if ($("nrActiveMeta")) $("nrActiveMeta").textContent = `Last Hourly Cycle: ${af.last_hourly_cycle_ist || "Pending"} • Click any agent card below for full X-Ray`;
+      }
+
+      // 2. 12 Agents + S00 Super-Agent Cards (Per-Niche Filtered + Clickable!)
+      const agentsMap = (nk !== "all" && af.by_niche && af.by_niche[nk]) ? af.by_niche[nk] : (af.agents || {});
+      const order = ["S00", "A01", "A02", "A03", "A04", "A05", "A06", "A07", "A08", "A09", "A10", "A11", "A12"];
+      const ids = order.filter((id) => agentsMap[id]);
+      if ($("nrAgentsGrid")) {
+        $("nrAgentsGrid").innerHTML = ids.length ? ids.map((aid) => {
+          const a = agentsMap[aid] || {};
+          const st = String(a.status || "idle").toLowerCase();
+          const stLabel = st === "running" ? "● RUNNING" : (st === "ok" ? "✓ DONE" : (st === "warn" ? "⚠ WARN" : "STANDBY"));
+          const stCls = st === "running" || st === "ok" ? "ok" : (st === "warn" ? "warn" : (st === "error" ? "err" : ""));
+          return `
+            <div class="agent-card ${st === "running" ? "is-running" : ""}" onclick="openAgentXray('${esc(aid)}')" title="Click for full Agent X-Ray">
+              <div class="row" style="justify-content:space-between;align-items:center;">
+                <span class="badge ${stCls}">${st === "running" ? '<span class="pulse-dot" style="width:7px;height:7px;margin-right:4px;"></span>' : ""}${esc(aid)} • ${stLabel}</span>
+                <span class="muted" style="font-size:10.5px;">${esc(a.last_run_ist ? a.last_run_ist.replace(/^\d+\s+\w+\s+\d+,\s*/, "") : "Standby")}</span>
+              </div>
+              <div style="font-weight:800;font-size:13.5px;">${esc(a.name || aid)}</div>
+              <div class="neu-row" style="font-size:11.5px;line-height:1.38;">${esc(a.last_summary || "Ready for next autonomous cycle.")}</div>
+              <div class="muted" style="font-size:11px;margin-top:auto;">🎯 Next: <b style="color:var(--blue);">${esc((a.next_target || "Next cycle").slice(0, 56))}</b></div>
+            </div>`;
+        }).join("") : `<div class="card"><div class="muted">Agent ledger initializing — press <b>⚡ Run All Agents Now</b>.</div></div>`;
+      }
+
+      // 3. 7-Day Weekly Plan Board
+      const wp = d.weekly_plan || { days: [] };
+      window._nrPlanTopics = {};
+      let visibleSlots = 0;
+      const daysHtml = (wp.days || []).map((day, dIdx) => {
+        const slots = (day.slots || []).filter((s) => nk === "all" || s.niche === nk);
+        if (!slots.length) return "";
+        visibleSlots += slots.length;
+        return `
+          <div class="neu-row stack" style="gap:8px;padding:12px;">
+            <div class="row" style="justify-content:space-between;align-items:center;">
+              <strong style="font-size:13.5px;">📆 ${esc(day.day_label)} <span class="muted" style="font-weight:500;">(${esc(day.date)})</span></strong>
+              <span class="badge">${slots.length} Video(s)</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;">
+              ${slots.map((s, sIdx) => {
+                const sk = `d${dIdx}_s${sIdx}_${s.niche}`;
+                window._nrPlanTopics[sk] = s;
+                return `
+                  <div class="agent-card" style="cursor:default;padding:11px;">
+                    <div class="row" style="justify-content:space-between;align-items:center;">
+                      <span class="badge">${esc(s.niche)}</span>
+                      <span class="muted" style="font-size:11px;">🕒 ${esc(s.slot_ist)}</span>
+                    </div>
+                    <div style="font-weight:700;font-size:12.5px;line-height:1.35;">${esc(s.topic)}</div>
+                    <div class="muted" style="font-size:11px;">${esc(s.reason)} • 🎞️ ${s.clips_count || 0} • 🖼️ ${s.photos_count || 0}</div>
+                    <button type="button" class="btn btn-primary btn-sm" style="margin-top:auto;" data-slotkey="${esc(sk)}" onclick="nrRenderPlanSlot(this)">▶ Render Now</button>
+                  </div>`;
+              }).join("")}
+            </div>
+          </div>`;
+      }).join("");
+      if ($("nrPlanMeta")) $("nrPlanMeta").textContent = wp.generated_ist ? `Generated ${wp.generated_ist} • Showing ${nk === "all" ? "all 7 niches" : nk}` : "Press ⚡ Run All Agents Now to build fresh 7-day schedule";
+      if ($("nrPlanCountBadge")) $("nrPlanCountBadge").textContent = `${visibleSlots} Planned Slots`;
+      if ($("nrWeeklyGrid")) $("nrWeeklyGrid").innerHTML = daysHtml || `<div class="muted">No weekly slots found for this niche yet.</div>`;
+
+      // 4. Story Packs (Filtered by Niche)
+      const packs = (d.story_packs || []).filter((p) => nk === "all" || p.niche === nk);
+      window._nrPacks = {};
+      for (const p of packs) if (p && p.pack_id) window._nrPacks[p.pack_id] = p;
+      if ($("nrPacksGrid")) {
+        $("nrPacksGrid").innerHTML = packs.length ? packs.map((p) => `
+          <div class="agent-card" style="cursor:default;">
+            <div class="row" style="justify-content:space-between;align-items:center;">
+              <span class="badge">${esc(p.niche)}</span>
+              <span class="badge ${p.urgency === "breaking" ? "err" : "ok"}">${esc(p.urgency || "prime")} • ${p.trend_score || 0}</span>
+            </div>
+            <div style="font-weight:700;font-size:13.5px;line-height:1.35;">${esc(p.topic)}</div>
+            <div class="muted" style="font-size:11.5px;">🎞️ ${(p.vault_clips || []).length} Clips • 🖼️ ${(p.vault_photos || []).length} Verified Photos • 🕒 ${esc(p.scheduled_slot_ist || "Auto")}</div>
+            <div class="row" style="gap:8px;margin-top:auto;">
+              <button type="button" class="btn btn-primary btn-sm" style="flex:1;" data-pid="${esc(p.pack_id)}" onclick="nrHandlePack(this, 'render')">▶ Render</button>
+              <button type="button" class="btn btn-sm" data-pid="${esc(p.pack_id)}" onclick="nrHandlePack(this, 'drop')">🗑 Drop</button>
+            </div>
+          </div>
+        `).join("") : `<div class="muted" style="font-size:12px;">No queued Story Packs for this filter — press ⚡ Run All Agents Now.</div>`;
+      }
+
+      // 5. Completed Videos (Ban Chuka Hai)
+      const vids = (d.recent_videos || []).filter((v) => nk === "all" || (v.niche || "").toLowerCase() === nk);
+      if ($("nrCompletedGrid")) {
+        window._nrRecentVids = {};
+        for (const v of vids) window._nrRecentVids[String(v.id)] = v;
+        $("nrCompletedGrid").innerHTML = vids.length ? vids.slice(0, 9).map((v) => `
+          <div class="agent-card" style="padding:11px;gap:6px;" onclick="openVideoQuick('${esc(String(v.id))}')" title="Click to preview & download MP4">
+            <div class="row" style="justify-content:space-between;">
+              <span class="badge">${esc(v.niche || "short")}</span>
+              <span class="badge ok">▶ QA ${v.qa_score || "--"}</span>
+            </div>
+            <div style="font-weight:700;font-size:12.5px;line-height:1.3;">${esc(v.topic || "Rendered Short")}</div>
+            <div class="muted" style="font-size:11px;">Status: ${esc(v.status || "ready")} • Click to Watch</div>
+          </div>
+        `).join("") : `<div class="muted" style="font-size:12px;">Open Videos &amp; Vault tab to play &amp; download rendered Shorts.</div>`;
+      }
+
+      // 6. Research, Vault & 7 Niche Brains
+      const niches = (d.niches || []).filter((n) => nk === "all" || n.niche === nk);
+      if ($("nrNichesGrid")) {
+        $("nrNichesGrid").innerHTML = niches.map((n) => `
+          <div class="agent-card" style="cursor:pointer;" onclick="setNrNiche('${esc(n.niche)}');setNrSub('agents');">
+            <div class="row" style="justify-content:space-between;">
+              <strong>${esc(n.niche)}</strong>
+              <span class="badge ok">${n.agents_count || 12} Agents + S00</span>
+            </div>
+            <div class="muted" style="font-size:12px;">Packs: <b>${n.ready_packs_count}</b> • Clips: <b>${n.vault_clips}</b> • Photos: <b>${n.vault_photos}</b> • QA: <b>${n.avg_qa_score || "--"}</b></div>
+            <div class="neu-row" style="font-size:11.5px;">${(n.learned_rules || []).slice(-2).map((r) => "• " + esc(r)).join("<br>") || "Self-learning updates after each render."}</div>
+          </div>
+        `).join("");
+      }
+      const intel = (d.intel_stories || []).filter((s) => nk === "all" || (s.niche || "").toLowerCase() === nk);
+      if ($("nrIntelList")) {
+        window._nrIntelMap = {};
+        $("nrIntelList").innerHTML = intel.length ? intel.slice(0, 20).map((s, idxI) => {
+          const ik = "intel_" + idxI;
+          window._nrIntelMap[ik] = s;
+          return `
+          <div class="neu-row row" style="justify-content:space-between;align-items:center;gap:10px;">
+            <div style="min-width:0;">
+              <span class="badge" style="margin-right:6px;">${esc(s.niche || "news")}</span>
+              <span style="font-weight:600;font-size:12.5px;">${esc(s.title || "")}</span>
+            </div>
+            <div class="row" style="gap:6px;flex-shrink:0;">
+              <span class="badge ok" style="white-space:nowrap;">🔥 ${s.heat_score || 0}</span>
+              <button type="button" class="btn btn-primary btn-sm" style="padding:4px 9px;font-size:11px;" data-ikey="${esc(ik)}" onclick="nrProduceIntel(this)">▶ Make Short</button>
+            </div>
+          </div>`;
+        }).join("") : `<div class="muted" style="font-size:12px;">No recent intel headlines for this filter yet.</div>`;
+      }
+
+      const g = d.growth || {};
+      const conns = (d.health && d.health.connectors) || [];
+      if ($("nrGrowthCard")) {
+        $("nrGrowthCard").innerHTML = `
+          <div class="row" style="justify-content:space-between;">
+            <h3 class="h3" style="margin:0;">Agent 12 Growth &amp; Connector Health</h3>
+            <span class="badge">${g.total_synced || 0} Synced • ${(g.total_views || 0).toLocaleString()} Views</span>
+          </div>
+          <div class="stack" style="gap:8px;">
+            ${conns.map((c) => `<div class="neu-row row" style="justify-content:space-between;"><span><b>${esc(c.connector)}</b> — <span class="muted">${esc(c.detail)}</span></span><span class="badge ${c.status === "healthy" ? "ok" : "warn"}">${esc(c.status)}</span></div>`).join("")}
+          </div>`;
+      }
+
+      // 7. Live Chronological Event Feed
+      if ($("nrLastCycleBadge")) $("nrLastCycleBadge").textContent = af.last_hourly_cycle_ist ? "Last Cycle: " + af.last_hourly_cycle_ist : "Last Cycle: Pending";
+      const evs = (Array.isArray(af.events) ? af.events : []).filter((e) => nk === "all" || e.niche === nk || e.niche === "all");
+      if ($("nrEventsFeed")) {
+        $("nrEventsFeed").innerHTML = evs.length ? evs.slice(0, 45).map((ev) => `
+          <div class="neu-row" style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;cursor:pointer;" onclick="openAgentXray('${esc(ev.agent_id)}')">
+            <div style="min-width:0;">
+              <span class="badge ${ev.status === "running" || ev.status === "ok" ? "ok" : "warn"}" style="margin-right:6px;">${esc(ev.agent_id)}</span>
+              <b>${esc(ev.agent_name)}</b> <span class="muted">(${esc(ev.niche || "all")})</span>
+              <div style="font-size:12px;margin-top:3px;color:var(--text-2);">${esc(ev.summary)}</div>
+              ${ev.next_target ? `<div class="muted" style="font-size:11px;margin-top:2px;">🎯 Next: ${esc(ev.next_target)}</div>` : ""}
+            </div>
+            <span class="muted" style="font-size:11px;white-space:nowrap;">${esc(ev.ts_ist || "")}</span>
+          </div>
+        `).join("") : `<div class="muted" style="font-size:12px;">No events logged for this filter yet.</div>`;
+      }
+      if ($("nrSubLine")) $("nrSubLine").textContent = `Live ${d.time_ist || ""} • ${nk === "all" ? "All 7 Niches" : nk} • ${visibleSlots} Weekly Slots • ${packs.length} Ready Packs`;
+    }
+
+    async function loadUnifiedNewsroom(silent = false) {
+      try {
+        const d = await api("/api/newsroom?t=" + Date.now());
+        if (!d || !d.ok) {
+          if (!silent) toast("❌ Mission Control API error: " + (d?.error || "unknown"), "err");
+          return;
+        }
+        window._nrData = d;
+        renderMissionControl();
+        if (!silent) toast("🎯 Mission Control synced live!", "ok");
+      } catch (e) {
+        if (!silent) toast("❌ Load error: " + (e?.message || String(e)), "err");
+      }
+    }
+
+    // Boot Mission Control immediately on load + Auto-poll every 20s for true real-time status!
+    setTimeout(() => loadUnifiedNewsroom(true), 250);
+    setInterval(() => {
+      if (state.page === "newsroom") loadUnifiedNewsroom(true);
+    }, 20000);
+  
+    // ==================== V17.1 CHROME DESKTOP NOTIFICATIONS + WATCHDOG + ZERO DEAD CLICKS ====================
+    window._notifLog = [];
+    window._lastSeenEvTs = Number(localStorage.getItem("se_last_ev_ts") || 0);
+    window._unreadNotifs = 0;
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
+
+    function refreshChromeAlertBtn() {
+      const btn = $("chromeNotifBtn");
+      if (!btn) return;
+      const supported = "Notification" in window;
+      const on = supported && Notification.permission === "granted" && localStorage.getItem("se_chrome_alerts") !== "off";
+      btn.textContent = !supported ? "🔔 Alerts N/A" : (on ? "🔔 Chrome: ON" : "🔔 Alerts: OFF");
+      btn.classList.toggle("active", on);
+    }
+    refreshChromeAlertBtn();
+
+    async function toggleChromeAlerts() {
+      if (!("Notification" in window)) {
+        toast("Browser notifications not supported here.", "err");
+        return;
+      }
+      if (Notification.permission === "granted") {
+        const cur = localStorage.getItem("se_chrome_alerts") !== "off";
+        localStorage.setItem("se_chrome_alerts", cur ? "off" : "on");
+        refreshChromeAlertBtn();
+        toast(cur ? "🔕 Chrome Desktop Alerts paused" : "🔔 Chrome Desktop Alerts ON!", "ok");
+        if (!cur) sendChromeNotif("Shorts Empire Alerts Active", "You will now receive live Chrome alerts for renders, trends & scraper health.");
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      if (perm === "granted") {
+        localStorage.setItem("se_chrome_alerts", "on");
+        refreshChromeAlertBtn();
+        toast("🔔 Chrome Desktop Notifications ENABLED!", "ok");
+        sendChromeNotif("Shorts Empire OS Connected", "Live Chrome desktop alerts are now active!");
+      } else {
+        toast("⚠️ Allow notifications in Chrome site settings (lock icon next to URL).", "err");
+      }
+    }
+
+    function sendChromeNotif(title, body) {
+      try {
+        if (!("Notification" in window) || Notification.permission !== "granted") return;
+        if (localStorage.getItem("se_chrome_alerts") === "off") return;
+        if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+          navigator.serviceWorker.ready.then((reg) => {
+            reg.showNotification(title, { body, tag: "shorts-empire-os", renotify: true });
+          }).catch(() => { new Notification(title, { body }); });
+        } else {
+          new Notification(title, { body });
+        }
+      } catch (_) {}
+    }
+
+    function sendTestChromeNotif() {
+      if (!("Notification" in window) || Notification.permission !== "granted") {
+        toggleChromeAlerts();
+        return;
+      }
+      localStorage.setItem("se_chrome_alerts", "on");
+      refreshChromeAlertBtn();
+      sendChromeNotif("🎬 Shorts Empire Test Alert", "Chrome Desktop Notifications 100% working!");
+      toast("🔔 Test notification sent to Chrome!", "ok");
+    }
+
+    function renderNotifCenter() {
+      const badge = $("notifUnreadBadge");
+      if (badge) {
+        badge.style.display = window._unreadNotifs > 0 ? "inline-block" : "none";
+        badge.textContent = String(Math.min(99, window._unreadNotifs));
+      }
+      const list = $("notifCenterList");
+      if (!list) return;
+      list.innerHTML = window._notifLog.length ? window._notifLog.slice(0, 35).map((n) => `
+        <div class="neu-row" style="cursor:pointer;" onclick="toggleNotifCenter(false);${n.agent_id ? `openAgentXray('${esc(n.agent_id)}')` : ""}">
+          <div class="row" style="justify-content:space-between;">
+            <span class="badge ${n.status === "ok" || n.status === "running" ? "ok" : "warn"}">${esc(n.agent_id || "SYS")} • ${esc(n.title)}</span>
+            <span class="muted" style="font-size:10.5px;">${esc(n.ts_ist || "")}</span>
+          </div>
+          <div style="font-size:12px;margin-top:4px;color:var(--text-2);">${esc(n.body)}</div>
+        </div>
+      `).join("") : `<div class="muted" style="font-size:12px;">No notifications yet — press ⚡ Run All Agents Now or Test Chrome Alert.</div>`;
+    }
+
+    function toggleNotifCenter(forceState) {
+      const m = $("notifCenterModal");
+      if (!m) return;
+      const open = typeof forceState === "boolean" ? forceState : !m.classList.contains("open");
+      m.classList.toggle("open", open);
+      if (open) {
+        window._unreadNotifs = 0;
+        renderNotifCenter();
+      }
+    }
+
+    function openVideoQuick(vidId) {
+      const v = (window._nrRecentVids || {})[String(vidId)];
+      if (!v || !v.video_url) {
+        go("vault");
+        return;
+      }
+      $("vqTitle").textContent = (v.topic || "Rendered Short").slice(0, 56);
+      $("vqPlayer").src = v.video_url;
+      $("vqDownload").href = v.video_url;
+      $("videoQuickModal").classList.add("open");
+    }
+    function closeVideoQuick() {
+      const p = $("vqPlayer");
+      if (p) { p.pause(); p.removeAttribute("src"); }
+      $("videoQuickModal")?.classList.remove("open");
+    }
+
+    async function nrProduceIntel(btn) {
+      const s = (window._nrIntelMap || {})[btn?.dataset?.ikey || ""];
+      if (!s || !s.title) return;
+      const orig = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⏳...";
+      try {
+        const r = await api("/api/newsroom", { method: "POST", body: JSON.stringify({ action: "render_topic", niche: s.niche || "breaking_news", topic: s.title }) });
+        if (r && r.ok) {
+          toast("🎬 Dispatched from live intel! Tracking in Mission Control.", "ok");
+          sendChromeNotif("🎬 Render Started", s.title);
+        } else {
+          toast("❌ " + (r?.error || "Dispatch failed"), "err");
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = orig;
+      }
+    }
+
+    // Hook into renderMissionControl to drive Live Notifications + 75-Min Scraper Watchdog!
+    const _origRenderMC = renderMissionControl;
+    renderMissionControl = function () {
+      _origRenderMC();
+      const d = window._nrData || {};
+      const evs = Array.isArray(d?.agent_feed?.events) ? d.agent_feed.events : [];
+      window._notifLog = evs.slice(0, 35).map((e) => ({
+        agent_id: e.agent_id,
+        title: e.agent_name || e.agent_id,
+        body: e.summary || "",
+        ts_ist: e.ts_ist || "",
+        status: e.status || "ok",
+        ts_unix: Number(e.ts_unix || 0),
+      }));
+
+      if (evs.length) {
+        const newestTs = Number(evs[0].ts_unix || 0);
+        if (newestTs > window._lastSeenEvTs) {
+          const freshCount = evs.filter((e) => Number(e.ts_unix || 0) > window._lastSeenEvTs).length;
+          if (window._lastSeenEvTs > 0) {
+            window._unreadNotifs += freshCount;
+            sendChromeNotif(`⚡ ${evs[0].agent_id} ${evs[0].agent_name}`, evs[0].summary || "Agent cycle updated");
+          }
+          window._lastSeenEvTs = newestTs;
+          localStorage.setItem("se_last_ev_ts", String(newestTs));
+        }
+
+        // 75-Minute Scraper Dead-Man Watchdog
+        const ageMin = Math.round(((Date.now() / 1000) - newestTs) / 60);
+        const wd = $("nrWatchdogBanner");
+        if (wd) {
+          if (ageMin > 75) {
+            wd.style.display = "flex";
+            if ($("nrWatchdogTxt")) $("nrWatchdogTxt").textContent = `Last agent activity was ${ageMin} mins ago (>75m threshold).`;
+          } else {
+            wd.style.display = "none";
+          }
+        }
+      }
+      renderNotifCenter();
+    };
+
+  </script>
+</body>
+</html>

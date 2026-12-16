@@ -1,0 +1,246 @@
+{
+  "video_id": "task_1e5837b3422d4537917162071cd13f24",
+  "title": "Rohit Sharma Pull Shot Physics and Data",
+  "topic": "Rohit Sharma Pull Shot Physics and Data",
+  "niche": "Cricket",
+  "format_blueprint": "HIDDEN_HISTORY_TWIST",
+  "visual_theme": "cyber_explainer",
+  "transition_style": "crossfade",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "total_frames": 1458,
+  "total_duration_seconds": 48.6,
+  "shots": [
+    {
+      "shot_id": 1,
+      "beat_type": "hook",
+      "archetype": "full_bleed_broll",
+      "headline": "Rohit's Signature Shot",
+      "sub_headline": "Mastering the fast bounce",
+      "transition_type": "crossfade",
+      "start_frame": 0,
+      "duration_in_frames": 84,
+      "props": {
+        "headline": "Rohit's Signature Shot",
+        "subHeadline": "Mastering the fast bounce",
+        "primaryColor": "#06b6d4",
+        "secondaryColor": "#8b5cf6",
+        "mediaUrl": "assets/task_1e5837b3422d4537917162071cd13f24/shot_01_5ef08b1400d2.jpg",
+        "showOverlay": true,
+        "badgeText": "Rohit's Signature Shot",
+        "sourceCitation": "sportskeeda.com",
+        "creditText": "Credit: sportskeeda.com",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "zoom_in"
+      },
+      "media_credit": {
+        "url": "https://staticg.sportskeeda.com/editor/2026/01/cb47c-17681381170844-1920.jpg",
+        "title": "Rohit Sharma plays his trademark pull for six against CSK bowler in IND vs NZ 2026 1st ODI [Watch]",
+        "source_url": "https://www.sportskeeda.com/cricket/news-rohit-sharma-plays-trademark-pull-six-csk-bowler-ind-vs-nz-2026-1st-odi-watch",
+        "source_name": "sportskeeda.com"
+      }
+    },
+    {
+      "shot_id": 2,
+      "beat_type": "setup",
+      "archetype": "full_bleed_broll",
+      "headline": "Unmatched Timing",
+      "sub_headline": "Flawless execution on short balls",
+      "transition_type": "slide_wipe",
+      "start_frame": 84,
+      "duration_in_frames": 207,
+      "props": {
+        "headline": "Unmatched Timing",
+        "subHeadline": "Flawless execution on short balls",
+        "primaryColor": "#06b6d4",
+        "secondaryColor": "#8b5cf6",
+        "mediaUrl": "assets/task_1e5837b3422d4537917162071cd13f24/shot_02_b51c5f3fb947.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "news18.com",
+        "creditText": "Credit: news18.com",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "right"
+      },
+      "media_credit": {
+        "url": "https://images.news18.com/ibnlive/uploads/2025/05/Rohit-Sharma-pull-2025-05-8bbf0681b700f27a1b7b2d6190a708e7-16x9.png",
+        "title": "Data Speaks: Is Rohit Sharma The Best Pull Shot Player In T20 Cricket?",
+        "source_url": "https://www.news18.com/cricket/data-speaks-is-rohit-sharma-the-best-pull-shot-player-in-t20-cricket-ws-l-9345561.html",
+        "source_name": "news18.com"
+      }
+    },
+    {
+      "shot_id": 3,
+      "beat_type": "setup",
+      "archetype": "full_bleed_broll",
+      "headline": "The Sixth Over",
+      "sub_headline": "Fast bowler tests with short ball",
+      "transition_type": "zoom_punch",
+      "start_frame": 291,
+      "duration_in_frames": 333,
+      "props": {
+        "headline": "The Sixth Over",
+        "subHeadline": "Fast bowler tests with short ball",
+        "primaryColor": "#06b6d4",
+        "secondaryColor": "#8b5cf6",
+        "mediaUrl": "assets/task_1e5837b3422d4537917162071cd13f24/shot_04_07399f3fd9c7.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "en.wikipedia.org",
+        "creditText": "Credit: en.wikipedia.org",
+        "calloutStyle": "highlighter_bar",
+        "accentLabel": "THE SIXTH OVER",
+        "panDirection": "zoom_out"
+      },
+      "media_credit": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/New_Zealand_v_India%2C_1st_Test_%28November_2026%29_%E2%80%93_01.jpg/1280px-New_Zealand_v_India%2C_1st_Test_%28November_2026%29_%E2%80%93_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "title": "Indian cricket team in New Zealand in 2026–27 New_Zealand_v_India,_1st_Test_(November_2026)_–_01.jpg",
+        "source_url": "https://en.wikipedia.org/wiki/Indian_cricket_team_in_New_Zealand_in_2026%E2%80%9327",
+        "source_name": "Wikipedia"
+      }
+    },
+    {
+      "shot_id": 4,
+      "beat_type": "proof",
+      "archetype": "full_bleed_broll",
+      "headline": "Data Speaks Truth",
+      "sub_headline": "Analysing ball-by-ball metrics",
+      "transition_type": "flash_cut",
+      "start_frame": 624,
+      "duration_in_frames": 96,
+      "props": {
+        "headline": "Data Speaks Truth",
+        "subHeadline": "Analysing ball-by-ball metrics",
+        "primaryColor": "#06b6d4",
+        "secondaryColor": "#8b5cf6",
+        "mediaUrl": "assets/task_1e5837b3422d4537917162071cd13f24/shot_07_5e47a2e5dbee.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "flux.1-schnell",
+        "creditText": "Credit: flux.1-schnell",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "left"
+      },
+      "media_credit": {
+        "source_name": "AI illustration",
+        "attribution": "FLUX.1-schnell"
+      }
+    },
+    {
+      "shot_id": 5,
+      "beat_type": "proof",
+      "archetype": "full_bleed_broll",
+      "headline": "Analyst Database",
+      "sub_headline": "Studying T20 fast bowling stats",
+      "transition_type": "crossfade",
+      "start_frame": 720,
+      "duration_in_frames": 93,
+      "props": {
+        "headline": "Analyst Database",
+        "subHeadline": "Studying T20 fast bowling stats",
+        "primaryColor": "#06b6d4",
+        "secondaryColor": "#8b5cf6",
+        "mediaUrl": "assets/task_1e5837b3422d4537917162071cd13f24/shot_08_057620270cad.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "flux.1-schnell",
+        "creditText": "Credit: flux.1-schnell",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "zoom_in"
+      },
+      "media_credit": {
+        "source_name": "AI illustration",
+        "attribution": "FLUX.1-schnell"
+      }
+    },
+    {
+      "shot_id": 6,
+      "beat_type": "proof",
+      "archetype": "full_bleed_broll",
+      "headline": "Control vs Speed",
+      "sub_headline": "High strike rate combined with middle contact",
+      "transition_type": "slide_wipe",
+      "start_frame": 813,
+      "duration_in_frames": 415,
+      "props": {
+        "headline": "Control vs Speed",
+        "subHeadline": "High strike rate combined with middle contact",
+        "primaryColor": "#06b6d4",
+        "secondaryColor": "#8b5cf6",
+        "mediaUrl": "assets/task_1e5837b3422d4537917162071cd13f24/shot_09_7f487d08bf26.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "flux.1-schnell",
+        "creditText": "Credit: flux.1-schnell",
+        "calloutStyle": "highlighter_bar",
+        "accentLabel": "CONTROL VS SPEED",
+        "panDirection": "right"
+      },
+      "media_credit": {
+        "source_name": "AI illustration",
+        "attribution": "FLUX.1-schnell"
+      }
+    },
+    {
+      "shot_id": 7,
+      "beat_type": "proof",
+      "archetype": "full_bleed_broll",
+      "headline": "The Extra Second",
+      "sub_headline": "Natural gift or pure muscle memory?",
+      "transition_type": "zoom_punch",
+      "start_frame": 1228,
+      "duration_in_frames": 80,
+      "props": {
+        "headline": "The Extra Second",
+        "subHeadline": "Natural gift or pure muscle memory?",
+        "primaryColor": "#06b6d4",
+        "secondaryColor": "#8b5cf6",
+        "mediaUrl": "assets/task_1e5837b3422d4537917162071cd13f24/shot_12_96db747f3f6b.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "flux.1-schnell",
+        "creditText": "Credit: flux.1-schnell",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "zoom_out"
+      },
+      "media_credit": {
+        "source_name": "AI illustration",
+        "attribution": "FLUX.1-schnell"
+      }
+    },
+    {
+      "shot_id": 8,
+      "beat_type": "cta",
+      "archetype": "full_bleed_broll",
+      "headline": "Have Your Say",
+      "sub_headline": "Follow for more deep cricket insights",
+      "transition_type": "flash_cut",
+      "start_frame": 1308,
+      "duration_in_frames": 150,
+      "props": {
+        "headline": "Have Your Say",
+        "subHeadline": "Follow for more deep cricket insights",
+        "primaryColor": "#06b6d4",
+        "secondaryColor": "#8b5cf6",
+        "mediaUrl": "assets/task_1e5837b3422d4537917162071cd13f24/shot_13_2202cbdca2ca.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "flux.1-schnell",
+        "creditText": "Credit: flux.1-schnell",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "left"
+      },
+      "media_credit": {
+        "source_name": "AI illustration",
+        "attribution": "FLUX.1-schnell"
+      }
+    }
+  ]
+}

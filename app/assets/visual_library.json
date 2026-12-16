@@ -1,0 +1,4289 @@
+{
+  "version": "1.0",
+  "total_visuals": 156,
+  "niches": [
+    "finance_markets",
+    "tech_ai_chips",
+    "defence_geopolitics",
+    "cricket_sports",
+    "science_mystery_history",
+    "cinema_culture_business",
+    "energy_climate",
+    "aviation_mobility",
+    "psychology_productivity",
+    "global_economy_brands",
+    "cyber_future_space",
+    "viral_evidence_cards"
+  ],
+  "visuals": [
+    {
+      "id": "vl_fin_nse_floor",
+      "name": "Indian Stock Market Trading Floor",
+      "niche": "finance_markets",
+      "search_query": "stock market trading screen nifty sensex bse mumbai editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "nifty",
+        "sensex",
+        "stock",
+        "market",
+        "trader",
+        "bse",
+        "nse"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_fin_rbi_hq",
+      "name": "RBI Headquarters Mumbai",
+      "niche": "finance_markets",
+      "search_query": "Reserve Bank of India headquarters Mumbai building editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "rbi",
+        "interest",
+        "inflation",
+        "rupee",
+        "bank",
+        "policy"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_fin_ipo_bell",
+      "name": "IPO Listing Bell Ceremony",
+      "niche": "finance_markets",
+      "search_query": "NSE BSE IPO listing bell ceremony Mumbai stock exchange photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "ipo",
+        "listing",
+        "shares",
+        "investor",
+        "public"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_fin_startup_hq",
+      "name": "Indian Fintech Startup Office",
+      "niche": "finance_markets",
+      "search_query": "modern fintech startup office Bengaluru glass building engineers photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "startup",
+        "fintech",
+        "founder",
+        "unicorn",
+        "funding"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_fin_bull_bear",
+      "name": "Stock Market Bull & Bear",
+      "niche": "finance_markets",
+      "search_query": "Mumbai Dalal Street bull statue financial district photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "bull",
+        "bear",
+        "rally",
+        "crash",
+        "correction"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_fin_upi_pay",
+      "name": "UPI Digital Payments India",
+      "niche": "finance_markets",
+      "search_query": "UPI QR code mobile payment shopkeeper India editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "upi",
+        "payment",
+        "digital",
+        "phonepe",
+        "paytm",
+        "fintech"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_fin_gold_vault",
+      "name": "Gold Reserves & Bullion Vault",
+      "niche": "finance_markets",
+      "search_query": "gold bars bullion reserve bank vault close up editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "gold",
+        "silver",
+        "reserve",
+        "bullion",
+        "wealth"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_fin_rupee_currency",
+      "name": "Indian Rupee Currency Notes",
+      "niche": "finance_markets",
+      "search_query": "Indian rupee 500 currency notes finance banking photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "rupee",
+        "crore",
+        "lakh",
+        "cash",
+        "money",
+        "salary"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_fin_wall_street",
+      "name": "Wall Street Global Markets",
+      "niche": "finance_markets",
+      "search_query": "Wall Street New York Stock Exchange exterior editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "us",
+        "fed",
+        "dollar",
+        "tariff",
+        "nasdaq",
+        "wall street"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_fin_crypto_chart",
+      "name": "Live Trading Candlesticks Monitor",
+      "niche": "finance_markets",
+      "search_query": "financial analyst multi monitor stock candlestick chart dark room",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "chart",
+        "candle",
+        "intraday",
+        "algo",
+        "intelligence",
+        "ai trading"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_fin_tax_audit",
+      "name": "Corporate Boardroom Deal",
+      "niche": "finance_markets",
+      "search_query": "corporate executives signing business deal boardroom photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "deal",
+        "acquisition",
+        "merger",
+        "valuation",
+        "revenue"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_fin_port_trade",
+      "name": "Global Export Container Port",
+      "niche": "finance_markets",
+      "search_query": "JNPT Mumbai shipping container cargo port crane aerial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "export",
+        "import",
+        "tariff",
+        "trade",
+        "pli",
+        "manufacturing"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_fin_factory_make",
+      "name": "Modern Manufacturing Assembly",
+      "niche": "finance_markets",
+      "search_query": "automated electronics factory assembly line India Make in India photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "factory",
+        "manufacturing",
+        "plant",
+        "production",
+        "industry"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_tech_wafer",
+      "name": "Semiconductor Silicon Wafer",
+      "niche": "tech_ai_chips",
+      "search_query": "semiconductor silicon wafer microchip cleanroom lithography photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "chip",
+        "semiconductor",
+        "wafer",
+        "nm",
+        "silicon",
+        "tsmc"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_tech_gpu_rack",
+      "name": "AI Data Center GPU Cluster",
+      "niche": "tech_ai_chips",
+      "search_query": "AI supercomputer GPU server rack glowing blue data center photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "gpu",
+        "ai",
+        "data center",
+        "nvidia",
+        "server",
+        "compute"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_tech_huawei_hq",
+      "name": "Huawei Campus & Hardware",
+      "niche": "tech_ai_chips",
+      "search_query": "Huawei headquarters Shenzhen campus tech hardware editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "huawei",
+        "ascend",
+        "kirin",
+        "china tech",
+        "harmony"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_tech_nvidia_ceo",
+      "name": "Jensen Huang NVIDIA Keynote",
+      "niche": "tech_ai_chips",
+      "search_query": "Jensen Huang NVIDIA keynote leather jacket GPU stage editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "jensen",
+        "nvidia",
+        "blackwell",
+        "cuda"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_tech_asml_euv",
+      "name": "ASML EUV Lithography Machine",
+      "niche": "tech_ai_chips",
+      "search_query": "ASML EUV lithography semiconductor machine cleanroom photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "asml",
+        "lithography",
+        "sanctions",
+        "export ban",
+        "euv"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_tech_robotics",
+      "name": "Humanoid & Industrial Robotics",
+      "niche": "tech_ai_chips",
+      "search_query": "advanced humanoid robot laboratory engineering photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "robot",
+        "humanoid",
+        "automation",
+        "tesla",
+        "optimus"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_tech_smartphone",
+      "name": "Flagship Smartphone Teardown",
+      "niche": "tech_ai_chips",
+      "search_query": "smartphone internal processor chip motherboard macro editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "smartphone",
+        "iphone",
+        "apple",
+        "samsung",
+        "processor"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_tech_cyber_ops",
+      "name": "Cybersecurity Operations Center",
+      "niche": "tech_ai_chips",
+      "search_query": "cybersecurity operations center dark monitors threat map photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "hack",
+        "cyber",
+        "security",
+        "breach",
+        "ban",
+        "sanction"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_tech_quantum",
+      "name": "Quantum Computer Chandelier",
+      "niche": "tech_ai_chips",
+      "search_query": "quantum computer gold dilution refrigerator lab editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "quantum",
+        "supercomputer",
+        "breakthrough",
+        "physics"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_tech_ev_battery",
+      "name": "EV Gigafactory Battery Pack",
+      "niche": "tech_ai_chips",
+      "search_query": "electric vehicle lithium battery pack manufacturing factory photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "ev",
+        "battery",
+        "tesla",
+        "byd",
+        "charging"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_tech_code_dev",
+      "name": "AI Developer Terminal Setup",
+      "niche": "tech_ai_chips",
+      "search_query": "software engineer coding AI neural network dual screen dark studio",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "code",
+        "model",
+        "llm",
+        "openai",
+        "google",
+        "claude"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_tech_satellite_net",
+      "name": "Low Earth Orbit Satellite",
+      "niche": "tech_ai_chips",
+      "search_query": "communications satellite in space Earth horizon NASA photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "starlink",
+        "satellite",
+        "internet",
+        "orbit",
+        "telecom"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_tech_microchip_macro",
+      "name": "AI Processor Die Close-Up",
+      "niche": "tech_ai_chips",
+      "search_query": "microchip processor circuit gold pins macro photography",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "processor",
+        "cpu",
+        "npu",
+        "tpu",
+        "scaling",
+        "architecture"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_def_missile_launch",
+      "name": "DRDO Missile Test Launch",
+      "niche": "defence_geopolitics",
+      "search_query": "DRDO India missile launch test firing Odisha Chandipur photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "missile",
+        "drdo",
+        "brahmos",
+        "agni",
+        "tomahawk",
+        "test",
+        "launch"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_def_fighter_jet",
+      "name": "IAF Fighter Jet Formation",
+      "niche": "defence_geopolitics",
+      "search_query": "Indian Air Force Rafale Tejas fighter jet flying editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "iaf",
+        "jet",
+        "rafale",
+        "tejas",
+        "aircraft",
+        "air force"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_def_highway_strip",
+      "name": "Emergency Highway Airstrip Landing",
+      "niche": "defence_geopolitics",
+      "search_query": "Indian Air Force Indian Army aircraft landing expressway highway photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "highway",
+        "expressway",
+        "corridor",
+        "landing",
+        "runway",
+        "microlight",
+        "amritsar",
+        "jamnagar"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_def_army_convoy",
+      "name": "Indian Army Tactical Patrol",
+      "niche": "defence_geopolitics",
+      "search_query": "Indian Army soldiers border tactical patrol Ladakh editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "army",
+        "soldiers",
+        "border",
+        "ladakh",
+        "patrol",
+        "troops"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_def_aircraft_carrier",
+      "name": "INS Vikrant Naval Fleet",
+      "niche": "defence_geopolitics",
+      "search_query": "Indian Navy INS Vikrant aircraft carrier warship ocean photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "navy",
+        "ship",
+        "carrier",
+        "submarine",
+        "ocean",
+        "maritime"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_def_drone_swarm",
+      "name": "Military Reconnaissance UAV Drone",
+      "niche": "defence_geopolitics",
+      "search_query": "military tactical UAV drone surveillance flight editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "drone",
+        "uav",
+        "stealth",
+        "strike",
+        "unmanned"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_def_radar_base",
+      "name": "Air Defence Radar Battery",
+      "niche": "defence_geopolitics",
+      "search_query": "S-400 Akash air defence missile radar system military photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "radar",
+        "defence",
+        "shield",
+        "intercept",
+        "airspace"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_def_parliament",
+      "name": "Indian Parliament New Delhi",
+      "niche": "defence_geopolitics",
+      "search_query": "New Parliament House of India New Delhi exterior editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "parliament",
+        "government",
+        "policy",
+        "modi",
+        "ministry",
+        "delhi"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_def_white_house",
+      "name": "White House Washington DC",
+      "niche": "defence_geopolitics",
+      "search_query": "White House Washington DC exterior geopolitical news photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "washington",
+        "usa",
+        "trump",
+        "pentagon",
+        "sanctions",
+        "tariff"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_def_beijing_square",
+      "name": "Beijing Geopolitical Summit",
+      "niche": "defence_geopolitics",
+      "search_query": "Beijing Great Hall of the People China diplomacy editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "china",
+        "beijing",
+        "xi",
+        "pla",
+        "taiwan"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_def_space_isro",
+      "name": "ISRO Rocket Launch Sriharikota",
+      "niche": "defence_geopolitics",
+      "search_query": "ISRO LVM3 PSLV rocket launch Sriharikota pad editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "isro",
+        "rocket",
+        "space",
+        "chandrayaan",
+        "gaganyaan",
+        "orbit"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_def_tank_armor",
+      "name": "Main Battle Tank Exercise",
+      "niche": "defence_geopolitics",
+      "search_query": "Indian Army Arjun T-90 main battle tank desert exercise photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "tank",
+        "armor",
+        "desert",
+        "exercise",
+        "artillery"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_def_diplomacy",
+      "name": "Global Summit Flags Diplomacy",
+      "niche": "defence_geopolitics",
+      "search_query": "G20 international summit flags diplomatic handshake photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "summit",
+        "treaty",
+        "deal",
+        "alliance",
+        "export",
+        "philippines"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_spt_rohit_bat",
+      "name": "Rohit Sharma Batting Action",
+      "niche": "cricket_sports",
+      "search_query": "Rohit Sharma Mumbai Indians India cricket batting match photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "rohit",
+        "hitman",
+        "sharma",
+        "captain",
+        "mumbai"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_spt_virat_bat",
+      "name": "Virat Kohli Batting Action",
+      "niche": "cricket_sports",
+      "search_query": "Virat Kohli RCB India cricket batting celebration match photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "virat",
+        "kohli",
+        "rcb",
+        "king",
+        "century"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_spt_ipl_stadium",
+      "name": "Packed IPL Night Stadium",
+      "niche": "cricket_sports",
+      "search_query": "Wankhede Chinnaswamy IPL cricket stadium floodlights crowd night photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "ipl",
+        "stadium",
+        "wankhede",
+        "crowd",
+        "fans",
+        "match"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_spt_ipl_trophy",
+      "name": "IPL Championship Trophy",
+      "niche": "cricket_sports",
+      "search_query": "IPL cricket trophy gold cup ceremony podium photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "trophy",
+        "cup",
+        "champion",
+        "title",
+        "winner",
+        "final"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_spt_auction_paddle",
+      "name": "IPL Mega Auction Hall",
+      "niche": "cricket_sports",
+      "search_query": "IPL player auction hall bidding paddle crores editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "auction",
+        "salary",
+        "earned",
+        "crore",
+        "price",
+        "retention",
+        "contract"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_spt_bumrah_bowl",
+      "name": "Fast Bowler Delivery Action",
+      "niche": "cricket_sports",
+      "search_query": "Jasprit Bumrah fast bowling cricket match stadium photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "bowler",
+        "bumrah",
+        "pace",
+        "wicket",
+        "yorker"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_spt_dhoni_keeper",
+      "name": "MS Dhoni Captaincy Moment",
+      "niche": "cricket_sports",
+      "search_query": "MS Dhoni CSK cricket stadium crowd yellow jersey photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "dhoni",
+        "csk",
+        "chennai",
+        "finisher",
+        "keeper"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_spt_hardik_mi",
+      "name": "Hardik Pandya All-Rounder",
+      "niche": "cricket_sports",
+      "search_query": "Hardik Pandya Mumbai Indians cricket captain match photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "hardik",
+        "pandya",
+        "allrounder",
+        "captaincy"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_spt_scoreboard",
+      "name": "Cricket Live Scoreboard Screen",
+      "niche": "cricket_sports",
+      "search_query": "cricket stadium giant LED scoreboard match stats night photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "runs",
+        "record",
+        "stats",
+        "strike rate",
+        "average",
+        "matches"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_spt_team_huddle",
+      "name": "Team India Dressing Room Huddle",
+      "niche": "cricket_sports",
+      "search_query": "Indian cricket team blue jersey huddle field celebration photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "team india",
+        "bcci",
+        "squad",
+        "return",
+        "series",
+        "world cup"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_spt_olympics_track",
+      "name": "Athletics & Olympic Arena",
+      "niche": "cricket_sports",
+      "search_query": "Olympic track athletics sprinter javelin stadium editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "olympics",
+        "medal",
+        "neeraj",
+        "athlete",
+        "gold"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_spt_football_arena",
+      "name": "Global Football Stadium",
+      "niche": "cricket_sports",
+      "search_query": "European football stadium night match players action photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "football",
+        "fifa",
+        "messi",
+        "ronaldo",
+        "goal"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_spt_chess_board",
+      "name": "Grandmaster Chess Championship",
+      "niche": "cricket_sports",
+      "search_query": "world chess championship players clock board tournament photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "chess",
+        "gukesh",
+        "magnus",
+        "grandmaster",
+        "fide"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_sci_dna_lab",
+      "name": "Ancient DNA Genomics Lab",
+      "niche": "science_mystery_history",
+      "search_query": "genetics DNA sequencing scientist laboratory microscope editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "dna",
+        "genome",
+        "ancient",
+        "genetics",
+        "evolution",
+        "ice age"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_sci_fossil_dig",
+      "name": "Archaeological Excavation Site",
+      "niche": "science_mystery_history",
+      "search_query": "archaeology fossil excavation trench paleontologist digging photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "fossil",
+        "excavation",
+        "archaeology",
+        "buried",
+        "ditch",
+        "graveyard",
+        "bones"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_sci_amphibian_real",
+      "name": "Real Wild Frog Close-Up",
+      "niche": "science_mystery_history",
+      "search_query": "real wild frog amphibian pond nature documentary macro wildlife photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "frog",
+        "amphibian",
+        "species",
+        "pond",
+        "wildlife",
+        "nature"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_sci_ice_age",
+      "name": "Glacier Ice Age Landscape",
+      "niche": "science_mystery_history",
+      "search_query": "ancient glacier snow tundra ice age valley documentary landscape photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "ice age",
+        "glacier",
+        "europe",
+        "prehistoric",
+        "30000",
+        "climate"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_sci_deep_ocean",
+      "name": "Deep Sea Exploration Submersible",
+      "niche": "science_mystery_history",
+      "search_query": "deep ocean underwater research submarine hydrothermal vent photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "ocean",
+        "deep sea",
+        "titanic",
+        "submarine",
+        "marine"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_sci_cosmos_jwst",
+      "name": "James Webb Deep Space Nebula",
+      "niche": "science_mystery_history",
+      "search_query": "James Webb Space Telescope deep space galaxy nebula NASA photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "galaxy",
+        "black hole",
+        "nasa",
+        "planet",
+        "universe",
+        "star"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_sci_brain_scan",
+      "name": "Neuroscience Brain MRI Scan",
+      "niche": "science_mystery_history",
+      "search_query": "human brain MRI fMRI neuroscience research laboratory screen photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "brain",
+        "psychology",
+        "memory",
+        "mind",
+        "neuroscience",
+        "dopamine"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_sci_museum_bones",
+      "name": "Natural History Museum Specimen",
+      "niche": "science_mystery_history",
+      "search_query": "natural history museum skeleton fossil glass case editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "skeleton",
+        "specimen",
+        "museum",
+        "discovery",
+        "scientist"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_sci_ancient_ruins",
+      "name": "Ancient Civilization Temple Ruins",
+      "niche": "science_mystery_history",
+      "search_query": "ancient stone temple ruins archaeological heritage site photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "ancient",
+        "civilization",
+        "empire",
+        "dynasty",
+        "ruins",
+        "roman",
+        "harappa"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_sci_volcano_earth",
+      "name": "Volcano & Earth Geology",
+      "niche": "science_mystery_history",
+      "search_query": "active volcano lava aerial geology documentary photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "volcano",
+        "earthquake",
+        "tectonic",
+        "eruption",
+        "geology"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_sci_medical_micro",
+      "name": "Electron Microscope Bio Lab",
+      "niche": "science_mystery_history",
+      "search_query": "scientist examining petri dish microscope medical breakthrough photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "virus",
+        "bacteria",
+        "medicine",
+        "cure",
+        "cells",
+        "research"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_sci_archive_doc",
+      "name": "Historical Archival Newspaper",
+      "niche": "science_mystery_history",
+      "search_query": "vintage archival newspaper black and white historical document photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "1992",
+        "history",
+        "scam",
+        "archive",
+        "document",
+        "secret"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_sci_cave_art",
+      "name": "Prehistoric Cave Paintings",
+      "niche": "science_mystery_history",
+      "search_query": "prehistoric Paleolithic cave paintings stone wall archaeology photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "cave",
+        "human",
+        "ancestors",
+        "tribe",
+        "migration",
+        "stone age"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ent_srk_stage",
+      "name": "Shah Rukh Khan Event Appearance",
+      "niche": "cinema_culture_business",
+      "search_query": "Shah Rukh Khan Bollywood actor red carpet press event editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "shah rukh",
+        "srk",
+        "bollywood",
+        "king khan",
+        "actor"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ent_cinema_hall",
+      "name": "Packed Movie Theater Premiere",
+      "niche": "cinema_culture_business",
+      "search_query": "cinema hall movie theater big screen audience premiere photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "box office",
+        "movie",
+        "film",
+        "blockbuster",
+        "cinema",
+        "crore"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ent_award_stage",
+      "name": "National Film Award Ceremony",
+      "niche": "cinema_culture_business",
+      "search_query": "Indian film awards golden trophy stage spotlight editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "award",
+        "oscar",
+        "national award",
+        "president",
+        "honor"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ent_studio_cam",
+      "name": "Film Production Cinema Camera",
+      "niche": "cinema_culture_business",
+      "search_query": "cinema film camera movie set crew lights studio production photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "director",
+        "shoot",
+        "production",
+        "studio",
+        "netflix",
+        "ott"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ent_brand_billboard",
+      "name": "Times Square / Mumbai Billboard",
+      "niche": "cinema_culture_business",
+      "search_query": "giant glowing LED billboard city skyline night advertising photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "brand",
+        "marketing",
+        "campaign",
+        "viral",
+        "ad",
+        "billion"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ent_luxury_car",
+      "name": "Luxury Supercar Showroom",
+      "niche": "cinema_culture_business",
+      "search_query": "luxury supercar showroom spotlight automotive editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "luxury",
+        "car",
+        "ferrari",
+        "rolls",
+        "billionaire",
+        "net worth"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ent_creator_desk",
+      "name": "Pro YouTube Creator Studio",
+      "niche": "cinema_culture_business",
+      "search_query": "podcast studio microphone acoustic panels cinematic lighting photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "youtube",
+        "creator",
+        "podcast",
+        "followers",
+        "subscribers",
+        "reel"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ent_headline_press",
+      "name": "Global Newsroom Press Desk",
+      "niche": "cinema_culture_business",
+      "search_query": "television newsroom broadcast studio anchors monitors editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "breaking",
+        "news",
+        "headline",
+        "media",
+        "report",
+        "viral"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ent_courtroom",
+      "name": "Supreme Court Legal Justice",
+      "niche": "cinema_culture_business",
+      "search_query": "Supreme Court of India New Delhi exterior architecture photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "court",
+        "law",
+        "verdict",
+        "scam",
+        "arrest",
+        "case",
+        "investigation"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ent_university",
+      "name": "IIT / Global Research Campus",
+      "niche": "cinema_culture_business",
+      "search_query": "IIT campus university lecture hall students innovation photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "student",
+        "exam",
+        "iit",
+        "education",
+        "degree",
+        "job"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ent_city_skyline",
+      "name": "Mumbai / Bengaluru Skyline Night",
+      "niche": "cinema_culture_business",
+      "search_query": "Mumbai Marine Drive Bandra Worli Sea Link night skyline photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "mumbai",
+        "bengaluru",
+        "delhi",
+        "india",
+        "city",
+        "infrastructure"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ent_train_infra",
+      "name": "Vande Bharat Express Infrastructure",
+      "niche": "cinema_culture_business",
+      "search_query": "Vande Bharat Express bullet train India railway bridge editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "train",
+        "railway",
+        "expressway",
+        "bridge",
+        "infra",
+        "nhai"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ent_crowd_celebrate",
+      "name": "Massive Indian Public Celebration",
+      "niche": "cinema_culture_business",
+      "search_query": "Indian crowd celebrating tricolor flags stadium street night photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "crowd",
+        "fans",
+        "viral",
+        "record",
+        "nation",
+        "proud"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eng_solar_park",
+      "name": "Giant Solar Energy Park India",
+      "niche": "energy_climate",
+      "search_query": "Bhadla solar power park aerial desert India renewable energy photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "solar",
+        "renewable",
+        "green",
+        "power",
+        "electricity"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eng_nuclear_plant",
+      "name": "Nuclear Power Reactor Cooling",
+      "niche": "energy_climate",
+      "search_query": "nuclear power plant cooling towers energy editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "nuclear",
+        "uranium",
+        "reactor",
+        "thorium",
+        "atomic"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eng_oil_refinery",
+      "name": "Oil Refinery & Crude Tanker",
+      "niche": "energy_climate",
+      "search_query": "oil refinery petrochemical plant night lights energy photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "oil",
+        "crude",
+        "opec",
+        "petrol",
+        "diesel",
+        "gas",
+        "refinery"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eng_wind_turbines",
+      "name": "Offshore Wind Turbine Farm",
+      "niche": "energy_climate",
+      "search_query": "wind turbines coastline aerial clean energy photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "wind",
+        "turbine",
+        "climate",
+        "carbon",
+        "net zero"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eng_hydro_dam",
+      "name": "Mega Hydroelectric Dam",
+      "niche": "energy_climate",
+      "search_query": "Tehri Bhakra mega hydroelectric dam reservoir aerial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "dam",
+        "water",
+        "river",
+        "hydro",
+        "flood"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eng_lithium_mine",
+      "name": "Lithium Rare Earth Mining",
+      "niche": "energy_climate",
+      "search_query": "open pit lithium rare earth mineral mine aerial editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "lithium",
+        "mining",
+        "rare earth",
+        "cobalt",
+        "mineral"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eng_grid_tower",
+      "name": "High Voltage Power Grid",
+      "niche": "energy_climate",
+      "search_query": "high voltage electricity transmission towers sunset photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "grid",
+        "blackout",
+        "megawatt",
+        "energy"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eng_hydrogen",
+      "name": "Green Hydrogen Electrolyzer",
+      "niche": "energy_climate",
+      "search_query": "green hydrogen industrial storage tanks clean tech facility photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "hydrogen",
+        "fuel cell",
+        "clean fuel"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eng_forest_fire",
+      "name": "Wildfire & Extreme Heat",
+      "niche": "energy_climate",
+      "search_query": "aerial forest wildfire smoke climate documentary photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "heatwave",
+        "fire",
+        "drought",
+        "warming"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eng_glacier_melt",
+      "name": "Melting Arctic Ice Sheet",
+      "niche": "energy_climate",
+      "search_query": "Arctic glacier icebergs melting ocean aerial documentary photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "arctic",
+        "antarctica",
+        "melting",
+        "sea level"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eng_air_pollution",
+      "name": "City Smog & AQI Monitoring",
+      "niche": "energy_climate",
+      "search_query": "winter smog skyline air quality editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "aqi",
+        "smog",
+        "pollution",
+        "air"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eng_agri_drone",
+      "name": "Precision Agri-Tech Farming",
+      "niche": "energy_climate",
+      "search_query": "agricultural drone spraying green farm field India photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "farming",
+        "agriculture",
+        "crop",
+        "farmer",
+        "food"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eng_ocean_plastic",
+      "name": "Ocean Cleanup Vessel",
+      "niche": "energy_climate",
+      "search_query": "ocean environmental research ship cleanup documentary photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "plastic",
+        "waste",
+        "recycle",
+        "ocean"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_mob_airbus_boeing",
+      "name": "Commercial Jet Takeoff",
+      "niche": "aviation_mobility",
+      "search_query": "Air India IndiGo Airbus Boeing commercial jet takeoff photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "airline",
+        "flight",
+        "boeing",
+        "airbus",
+        "indigo",
+        "airport"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_mob_airport_hub",
+      "name": "Mega International Airport Terminal",
+      "niche": "aviation_mobility",
+      "search_query": "modern international airport terminal runway aerial night photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "airport",
+        "terminal",
+        "aviation",
+        "pilot",
+        "dgca"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_mob_cockpit_hud",
+      "name": "Aircraft Pilot Cockpit View",
+      "niche": "aviation_mobility",
+      "search_query": "modern aircraft glass cockpit avionics night instruments photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "cockpit",
+        "pilot",
+        "radar",
+        "autopilot",
+        "crash"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_mob_hyperloop_metro",
+      "name": "Modern Metro Rail Viaduct",
+      "niche": "aviation_mobility",
+      "search_query": "Delhi Mumbai Metro elevated train urban transit photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "metro",
+        "transit",
+        "commute",
+        "bullet train"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_mob_expressway",
+      "name": "8-Lane Greenfield Expressway",
+      "niche": "aviation_mobility",
+      "search_query": "Delhi Mumbai Amritsar Jamnagar expressway highway aerial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "expressway",
+        "nhai",
+        "toll",
+        "fastag",
+        "highway",
+        "corridor"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_mob_cargo_plane",
+      "name": "Military C-17 Transport Jet",
+      "niche": "aviation_mobility",
+      "search_query": "Indian Air Force C-17 Globemaster cargo aircraft runway photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "transport",
+        "airlift",
+        "cargo",
+        "rescue",
+        "c17"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_mob_ev_scooter",
+      "name": "Electric Two-Wheeler Revolution",
+      "niche": "aviation_mobility",
+      "search_query": "electric scooter charging station urban India street photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "scooter",
+        "ola",
+        "ather",
+        "two wheeler",
+        "ev"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_mob_auto_factory",
+      "name": "Robotic Car Assembly Line",
+      "niche": "aviation_mobility",
+      "search_query": "robotic arms welding car chassis automotive factory photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "tata",
+        "mahindra",
+        "maruti",
+        "hyundai",
+        "auto",
+        "car"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_mob_shipping_lane",
+      "name": "Strait Maritime Shipping Route",
+      "niche": "aviation_mobility",
+      "search_query": "massive container cargo vessel sailing strait aerial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "red sea",
+        "suez",
+        "malacca",
+        "shipping",
+        "freight"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_mob_rocket_engine",
+      "name": "Cryogenic Rocket Engine Test",
+      "niche": "aviation_mobility",
+      "search_query": "cryogenic rocket engine static hot fire test stand flames photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "cryogenic",
+        "nozzle",
+        "thruster",
+        "propulsion",
+        "engine"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_mob_helicopter",
+      "name": "Army Tactical Helicopter",
+      "niche": "aviation_mobility",
+      "search_query": "Indian Army Prachand Apache attack helicopter flying photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "helicopter",
+        "chopper",
+        "apache",
+        "prachand"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_mob_submarine",
+      "name": "Submarine Surfacing Ocean",
+      "niche": "aviation_mobility",
+      "search_query": "naval diesel nuclear submarine surfacing ocean aerial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "submarine",
+        "underwater",
+        "torpedo",
+        "ins"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_mob_bridge_arch",
+      "name": "Chenab Rail Arch Bridge",
+      "niche": "aviation_mobility",
+      "search_query": "Chenab railway arch bridge Jammu Kashmir mountains photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "chenab",
+        "bridge",
+        "tunnel",
+        "kashmir",
+        "atal"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_psy_chess_focus",
+      "name": "Strategic Chess Endgame Focus",
+      "niche": "psychology_productivity",
+      "search_query": "chess king piece dark dramatic lighting strategy macro photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "strategy",
+        "mindset",
+        "psychology",
+        "chess",
+        "manipulation",
+        "power"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_psy_clock_time",
+      "name": "Luxury Mechanical Watch Gears",
+      "niche": "psychology_productivity",
+      "search_query": "mechanical watch gears macro precision time management photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "time",
+        "habit",
+        "routine",
+        "24 hours",
+        "discipline",
+        "productivity"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_psy_phone_scroll",
+      "name": "Late Night Smartphone Dopamine",
+      "niche": "psychology_productivity",
+      "search_query": "person face lit by smartphone screen dark room scrolling photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "dopamine",
+        "addiction",
+        "scrolling",
+        "social media",
+        "attention"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_psy_boardroom_pitch",
+      "name": "High-Stakes Negotiation Table",
+      "niche": "psychology_productivity",
+      "search_query": "business leaders intense negotiation table dark moody photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "negotiation",
+        "body language",
+        "persuasion",
+        "sales",
+        "trust"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_psy_crowd_blur",
+      "name": "Lone Focus in Moving Crowd",
+      "niche": "psychology_productivity",
+      "search_query": "single person standing still motion blurred city crowd photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "lonely",
+        "focus",
+        "1 percent",
+        "top",
+        "different",
+        "crowd"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_psy_library_study",
+      "name": "Deep Work Book & Desk",
+      "niche": "psychology_productivity",
+      "search_query": "minimalist dark study desk lamp notebook coffee deep work photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "study",
+        "learn",
+        "book",
+        "reading",
+        "iq",
+        "memory"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_psy_mirror_shadow",
+      "name": "Dark Psychology Silhouette",
+      "niche": "psychology_productivity",
+      "search_query": "dramatic silhouette person standing neon shadow mystery photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "dark psychology",
+        "shadow",
+        "trick",
+        "secret",
+        "human nature"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_psy_sleep_recovery",
+      "name": "Circadian Sleep & Health",
+      "niche": "psychology_productivity",
+      "search_query": "calm night bedroom moonlight sleep neuroscience editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "sleep",
+        "tired",
+        "stress",
+        "cortisol",
+        "burnout",
+        "health"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_psy_gym_grit",
+      "name": "Athletic Discipline Training",
+      "niche": "psychology_productivity",
+      "search_query": "athlete dark gym workout sweat determination cinematic photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "discipline",
+        "gym",
+        "fitness",
+        "strength",
+        "willpower"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_psy_money_trap",
+      "name": "Consumer Credit & Debt Trap",
+      "niche": "psychology_productivity",
+      "search_query": "credit cards luxury shopping bags dark financial warning photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "debt",
+        "emi",
+        "middle class",
+        "trap",
+        "spend",
+        "rich"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_psy_stage_speaker",
+      "name": "Public Speaking Confidence",
+      "niche": "psychology_productivity",
+      "search_query": "keynote speaker silhouette stage spotlight auditorium crowd photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "speaking",
+        "confidence",
+        "charisma",
+        "leader",
+        "communication"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_psy_labyrinth",
+      "name": "Decision Maze Perspective",
+      "niche": "psychology_productivity",
+      "search_query": "architectural geometric maze top down perspective photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "trap",
+        "bias",
+        "illusion",
+        "paradox",
+        "decision",
+        "choice"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_psy_hourglass",
+      "name": "Urgency Sand Hourglass",
+      "niche": "psychology_productivity",
+      "search_query": "glass hourglass falling sand dramatic dark studio lighting photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "regret",
+        "age",
+        "20s",
+        "30s",
+        "deadline",
+        "future"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eco_apple_store",
+      "name": "Apple Glass Flagship Store",
+      "niche": "global_economy_brands",
+      "search_query": "Apple Store Mumbai BKC glass architecture interior photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "apple",
+        "iphone",
+        "tim cook",
+        "ecosystem",
+        "pricing"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eco_amazon_wh",
+      "name": "E-Commerce Robotic Warehouse",
+      "niche": "global_economy_brands",
+      "search_query": "automated e-commerce fulfillment warehouse robots conveyor photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "amazon",
+        "flipkart",
+        "quick commerce",
+        "blinkit",
+        "zepto",
+        "delivery"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eco_coffee_brand",
+      "name": "Global Retail Brand Storefront",
+      "niche": "global_economy_brands",
+      "search_query": "busy luxury coffee shop retail storefront city street photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "starbucks",
+        "mcdonalds",
+        "zara",
+        "nike",
+        "retail",
+        "franchise"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eco_reliance_hq",
+      "name": "Indian Conglomerate Headquarters",
+      "niche": "global_economy_brands",
+      "search_query": "Reliance Tata Adani corporate tower Mumbai glass skyscraper photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "ambani",
+        "reliance",
+        "jio",
+        "tata",
+        "adani",
+        "conglomerate"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eco_real_estate",
+      "name": "Luxury High-Rise Real Estate",
+      "niche": "global_economy_brands",
+      "search_query": "Gurgaon Mumbai luxury high rise apartment towers aerial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "real estate",
+        "property",
+        "rent",
+        "housing",
+        "flat",
+        "bubble"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eco_pharma_lab",
+      "name": "Pharmaceutical Cleanroom Plant",
+      "niche": "global_economy_brands",
+      "search_query": "pharmaceutical vaccine vial production line sterile lab photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "pharma",
+        "medicine",
+        "healthcare",
+        "hospital",
+        "vaccine"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eco_gold_jewelry",
+      "name": "Indian Jewellery Market Gold",
+      "niche": "global_economy_brands",
+      "search_query": "gold jewellery showroom bullion display editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "tanishq",
+        "gold",
+        "jewellery",
+        "wedding",
+        "luxury"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eco_bank_atm",
+      "name": "Banking & Credit Ecosystem",
+      "niche": "global_economy_brands",
+      "search_query": "modern bank branch digital kiosk finance building photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "hdfc",
+        "sbi",
+        "icici",
+        "loan",
+        "bank",
+        "credit",
+        "scam"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eco_telecom_5g",
+      "name": "5G Telecom Tower Network",
+      "niche": "global_economy_brands",
+      "search_query": "5G cellular telecom antenna tower city skyline sunset photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "5g",
+        "6g",
+        "jio",
+        "airtel",
+        "spectrum",
+        "telecom"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eco_supply_chain",
+      "name": "Global Logistics Freight Hub",
+      "niche": "global_economy_brands",
+      "search_query": "freight cargo planes trucks logistics hub night aerial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "supply chain",
+        "logistics",
+        "shortage",
+        "china plus one"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eco_semicon_fab",
+      "name": "Cleanroom Chip Fab India",
+      "niche": "global_economy_brands",
+      "search_query": "semiconductor fab workers bunny suits sterile cleanroom photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "dholera",
+        "fab",
+        "tata electronics",
+        "micron",
+        "chip plant"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eco_tourism_hub",
+      "name": "Luxury Resort & Global Travel",
+      "niche": "global_economy_brands",
+      "search_query": "luxury coastal resort skyline tourism aerial editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "tourism",
+        "hotel",
+        "travel",
+        "visa",
+        "maldives",
+        "lakshadweep"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_eco_startup_pitch",
+      "name": "Venture Capital Pitch Stage",
+      "niche": "global_economy_brands",
+      "search_query": "startup founder pitching investors dark auditorium screen photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "vc",
+        "shark tank",
+        "funding",
+        "valuation",
+        "burn",
+        "profit"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_fut_mars_rover",
+      "name": "Mars Surface Exploration",
+      "niche": "cyber_future_space",
+      "search_query": "NASA Perseverance Mars rover red planet surface photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "mars",
+        "rover",
+        "spacex",
+        "starship",
+        "elon"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_fut_moon_south",
+      "name": "Lunar South Pole Lander",
+      "niche": "cyber_future_space",
+      "search_query": "Moon crater surface Earth rising lunar lander NASA ISRO photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "moon",
+        "lunar",
+        "chandrayaan",
+        "artemis"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_fut_space_station",
+      "name": "Orbital Space Station Earth",
+      "niche": "cyber_future_space",
+      "search_query": "International Space Station orbiting glowing blue Earth NASA photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "iss",
+        "astronaut",
+        "station",
+        "zero gravity",
+        "spacewalk"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_fut_vr_headset",
+      "name": "Spatial Computing Mixed Reality",
+      "niche": "cyber_future_space",
+      "search_query": "futuristic spatial computing VR AR headset tech demo photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "vr",
+        "ar",
+        "apple vision",
+        "metaverse",
+        "spatial"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_fut_bionic_hand",
+      "name": "Brain-Computer Interface Biotech",
+      "niche": "cyber_future_space",
+      "search_query": "bionic robotic prosthetic hand neural interface lab photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "neuralink",
+        "bionic",
+        "implant",
+        "cyborg",
+        "biotech"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_fut_autonomous_car",
+      "name": "Self-Driving LiDAR Sensor Car",
+      "niche": "cyber_future_space",
+      "search_query": "autonomous robotaxi self driving car lidar city street night photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "self driving",
+        "robotaxi",
+        "waymo",
+        "fsd",
+        "autonomous"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_fut_smart_city",
+      "name": "Futuristic Smart City Neon",
+      "niche": "cyber_future_space",
+      "search_query": "futuristic neon skyline Tokyo Singapore smart city night aerial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "smart city",
+        "2030",
+        "2050",
+        "future",
+        "megacity"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_fut_server_fiber",
+      "name": "Subsea Fiber Optic Cables",
+      "niche": "cyber_future_space",
+      "search_query": "glowing fiber optic data cables dark macro technology photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "internet",
+        "fiber",
+        "undersea cable",
+        "bandwidth",
+        "cloud"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_fut_drone_delivery",
+      "name": "Autonomous Delivery Drone",
+      "niche": "cyber_future_space",
+      "search_query": "commercial delivery drone carrying package over suburbs photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "delivery drone",
+        "air taxi",
+        "evtol",
+        "flying car"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_fut_3d_printer",
+      "name": "Industrial Metal 3D Printing",
+      "niche": "cyber_future_space",
+      "search_query": "industrial laser metal 3D printer aerospace component sparks photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "3d print",
+        "additive",
+        "aerospace",
+        "prototype"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_fut_fusion_tokamak",
+      "name": "Nuclear Fusion Tokamak Plasma",
+      "niche": "cyber_future_space",
+      "search_query": "nuclear fusion tokamak reactor glowing plasma chamber photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "fusion",
+        "plasma",
+        "tokamak",
+        "unlimited energy"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_fut_biolab_crispr",
+      "name": "CRISPR Gene Editing Lab",
+      "niche": "cyber_future_space",
+      "search_query": "biotech scientist pipetting glowing DNA gene editing lab photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "crispr",
+        "gene",
+        "longevity",
+        "anti aging",
+        "biotech"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_fut_hologram_hud",
+      "name": "Holographic Command Display",
+      "niche": "cyber_future_space",
+      "search_query": "futuristic dark mission control room giant telemetry screens photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "mission control",
+        "telemetry",
+        "command",
+        "simulation"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ev_breaking_desk",
+      "name": "Live Breaking News Studio",
+      "niche": "viral_evidence_cards",
+      "search_query": "breaking news broadcast control room multiple live screens photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "breaking",
+        "just in",
+        "alert",
+        "exclusive"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ev_classified_stamp",
+      "name": "Declassified Government Dossier",
+      "niche": "viral_evidence_cards",
+      "search_query": "manila confidential dossier files dark desk lamp editorial photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "classified",
+        "leak",
+        "exposed",
+        "files",
+        "secret"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ev_vault_safe",
+      "name": "High-Security Bank Vault",
+      "niche": "viral_evidence_cards",
+      "search_query": "massive steel bank vault door dark lighting finance photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "vault",
+        "billion",
+        "hidden money",
+        "offshore",
+        "swiss"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ev_microscope_clue",
+      "name": "Forensic Evidence Lab",
+      "niche": "viral_evidence_cards",
+      "search_query": "forensic crime lab magnifying lens evidence analysis photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "clue",
+        "forensic",
+        "mystery",
+        "solved",
+        "proof"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ev_protest_crowd",
+      "name": "Public Outrage & Crowd",
+      "niche": "viral_evidence_cards",
+      "search_query": "large crowd journalists cameras press conference flashbulbs photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "controversy",
+        "outrage",
+        "viral",
+        "debate",
+        "backlash"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ev_handshake_deal",
+      "name": "Historic Treaty Signing",
+      "niche": "viral_evidence_cards",
+      "search_query": "official leaders signing historic agreement pens documents photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "agreement",
+        "signed",
+        "pact",
+        "contract",
+        "partnership"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ev_trophy_podium",
+      "name": "Victory Celebration Spotlight",
+      "niche": "viral_evidence_cards",
+      "search_query": "golden championship medal podium stadium confetti lights photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "victory",
+        "win",
+        "history",
+        "champion",
+        "number 1"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ev_warning_alarm",
+      "name": "Red Alert Control Room",
+      "niche": "viral_evidence_cards",
+      "search_query": "emergency warning red control panel industrial alarm photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "warning",
+        "danger",
+        "crisis",
+        "emergency",
+        "alert"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ev_radar_globe",
+      "name": "Global Geopolitical Map Room",
+      "niche": "viral_evidence_cards",
+      "search_query": "military situation room global illuminated world map screen photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "global",
+        "world",
+        "geopolitics",
+        "sanction",
+        "route"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ev_press_mics",
+      "name": "Press Conference Microphones",
+      "niche": "viral_evidence_cards",
+      "search_query": "row of news television microphones podium press conference photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "statement",
+        "announced",
+        "press",
+        "speech",
+        "interview"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ev_stock_crash",
+      "name": "Red Market Crash Screen",
+      "niche": "viral_evidence_cards",
+      "search_query": "stock market red downward ticker board financial crisis photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "crash",
+        "loss",
+        "wiped out",
+        "plunge",
+        "bankrupt"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ev_rocket_ignite",
+      "name": "Breakthrough Launch Ignition",
+      "niche": "viral_evidence_cards",
+      "search_query": "rocket booster ignition bright smoke launchpad dramatic photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "launch",
+        "breakthrough",
+        "boom",
+        "skyrocket",
+        "exploded"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    },
+    {
+      "id": "vl_ev_archive_film",
+      "name": "Historical 35mm Film Reel",
+      "niche": "viral_evidence_cards",
+      "search_query": "vintage 35mm cinema film reel archival documentary photo",
+      "negative_terms": [
+        "cartoon",
+        "clipart",
+        "vector",
+        "vedantu",
+        "byjus",
+        "unacademy",
+        "meme",
+        "drawing",
+        "coloring",
+        "stock watermark",
+        "shutterstock"
+      ],
+      "triggers": [
+        "flashback",
+        "years ago",
+        "origin",
+        "story",
+        "legend"
+      ],
+      "media_preference": "latest_news_or_hd_photo"
+    }
+  ]
+}

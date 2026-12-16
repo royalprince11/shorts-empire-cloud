@@ -1,0 +1,369 @@
+{
+  "video_id": "task_ad7231c0e211447f9614fb22c4d73cad",
+  "title": "AI cyberattacks and human vigilance",
+  "topic": "AI cyberattacks and human vigilance",
+  "niche": "Dark Psychology & Human Behaviour",
+  "format_blueprint": "GLOBAL_SHOCK_INDIA_IMPACT",
+  "visual_theme": "editorial_doc",
+  "transition_style": "crossfade",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "total_frames": 1395,
+  "total_duration_seconds": 46.5,
+  "shots": [
+    {
+      "shot_id": 1,
+      "beat_type": "hook",
+      "archetype": "full_bleed_broll",
+      "headline": "AI Attacks Are Accelerating",
+      "sub_headline": "Cybercrime now needs fewer human skills",
+      "transition_type": "crossfade",
+      "start_frame": 0,
+      "duration_in_frames": 77,
+      "props": {
+        "headline": "AI Attacks Are Accelerating",
+        "subHeadline": "Cybercrime now needs fewer human skills",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_ad7231c0e211447f9614fb22c4d73cad/shot_01_6e052950ba2a.jpg",
+        "showOverlay": true,
+        "badgeText": "AI Attacks Are Accelerating",
+        "sourceCitation": "en.wikipedia.org",
+        "creditText": "Credit: en.wikipedia.org",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "zoom_in"
+      },
+      "media_credit": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Flag_of_Europe.svg/1280px-Flag_of_Europe.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "title": "Artificial Intelligence Act Flag_of_Europe.svg",
+        "source_url": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act",
+        "source_name": "Wikipedia"
+      }
+    },
+    {
+      "shot_id": 2,
+      "beat_type": "setup",
+      "archetype": "full_bleed_broll",
+      "headline": "A U.S. Watchdog Spoke",
+      "sub_headline": "Its findings point to faster automated attacks",
+      "transition_type": "slide_wipe",
+      "start_frame": 77,
+      "duration_in_frames": 93,
+      "props": {
+        "headline": "A U.S. Watchdog Spoke",
+        "subHeadline": "Its findings point to faster automated attacks",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_ad7231c0e211447f9614fb22c4d73cad/shot_02_efe4ac3e1833.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "en.wikipedia.org",
+        "creditText": "Credit: en.wikipedia.org",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "right"
+      },
+      "media_credit": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Great_Seal_of_the_United_States_%28obverse%29.svg/1280px-Great_Seal_of_the_United_States_%28obverse%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "title": "Health Insurance Portability and Accountability Act Great_Seal_of_the_United_States_(obverse).svg",
+        "source_url": "https://en.wikipedia.org/wiki/Health_Insurance_Portability_and_Accountability_Act",
+        "source_name": "Wikipedia"
+      }
+    },
+    {
+      "shot_id": 3,
+      "beat_type": "setup",
+      "archetype": "full_bleed_broll",
+      "headline": "Smaller Teams, Bigger Attacks",
+      "sub_headline": "AI reduces the human effort required",
+      "transition_type": "zoom_punch",
+      "start_frame": 170,
+      "duration_in_frames": 87,
+      "props": {
+        "headline": "Smaller Teams, Bigger Attacks",
+        "subHeadline": "AI reduces the human effort required",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_ad7231c0e211447f9614fb22c4d73cad/shot_03_9df8ff0ba3c9.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "aikitreviews.blogspot.com",
+        "creditText": "Credit: aikitreviews.blogspot.com",
+        "calloutStyle": "highlighter_bar",
+        "accentLabel": "SMALLER TEAMS",
+        "panDirection": "zoom_out"
+      },
+      "media_credit": {
+        "url": "https://striking-kindness-e0d93214bb.media.strapiapp.com/Create_a_captivating_and_creative_cover_image_for_an_article_titled_Top_Free_AI_Tools_The_artwork_should_feature_a_female_face_with_the_brain_visib_d56eabd6f9.png",
+        "title": "AI Kit Reviews - Best AI Technology Tools for Businesses",
+        "source_url": "https://aikitreviews.blogspot.com/",
+        "source_name": "Bing"
+      }
+    },
+    {
+      "shot_id": 4,
+      "beat_type": "setup",
+      "archetype": "full_bleed_broll",
+      "headline": "Attacks Keep Iterating",
+      "sub_headline": "Malicious code changes as the attack runs",
+      "transition_type": "flash_cut",
+      "start_frame": 257,
+      "duration_in_frames": 102,
+      "props": {
+        "headline": "Attacks Keep Iterating",
+        "subHeadline": "Malicious code changes as the attack runs",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_ad7231c0e211447f9614fb22c4d73cad/shot_04_e0afd11ece04.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "sg.news.yahoo.com",
+        "creditText": "Credit: sg.news.yahoo.com",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "left"
+      },
+      "media_credit": {
+        "url": "https://s.yimg.com/lo/mysterio/api/3248a84224393df80f9a97e2633a60a0534976ec0e4d8af01eb466a5f93146c5/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fforbes_contributor_845%2F2faac5222d18b9f11f639338aae7f937.jpg_up.jpg",
+        "title": "How Artificial Intelligence Is Making It Harder To Stop Cyberattacks",
+        "source_url": "https://sg.news.yahoo.com/artificial-intelligence-making-harder-stop-015526534.html",
+        "source_name": "sg.news.yahoo.com"
+      }
+    },
+    {
+      "shot_id": 5,
+      "beat_type": "setup",
+      "archetype": "full_bleed_broll",
+      "headline": "Credentials Can Be Faked",
+      "sub_headline": "Impersonation becomes part of the attack",
+      "transition_type": "crossfade",
+      "start_frame": 359,
+      "duration_in_frames": 91,
+      "props": {
+        "headline": "Credentials Can Be Faked",
+        "subHeadline": "Impersonation becomes part of the attack",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_ad7231c0e211447f9614fb22c4d73cad/shot_05_9b9cf3e19d37.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "inoday.com",
+        "creditText": "Credit: inoday.com",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "zoom_in"
+      },
+      "media_credit": {
+        "url": "https://inoday.com/wp-content/uploads/2024/09/Ai-marketing.jpg",
+        "title": "Generative AI Services Empower Business Growth - inoday",
+        "source_url": "https://inoday.com/generative-ai-services/",
+        "source_name": "Bing"
+      }
+    },
+    {
+      "shot_id": 6,
+      "beat_type": "twist",
+      "archetype": "full_bleed_broll",
+      "headline": "The Attack Runs Autonomously",
+      "sub_headline": "Multiple stages continue with minimal human input",
+      "transition_type": "slide_wipe",
+      "start_frame": 450,
+      "duration_in_frames": 97,
+      "props": {
+        "headline": "The Attack Runs Autonomously",
+        "subHeadline": "Multiple stages continue with minimal human input",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_ad7231c0e211447f9614fb22c4d73cad/shot_06_eb6830c5aa56.jpg",
+        "showOverlay": true,
+        "badgeText": "The Attack Runs Autonomously",
+        "sourceCitation": "pollinations flux",
+        "creditText": "Credit: pollinations flux",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "right"
+      },
+      "media_credit": {
+        "source_name": "AI illustration",
+        "attribution": "Pollinations FLUX"
+      }
+    },
+    {
+      "shot_id": 7,
+      "beat_type": "twist",
+      "archetype": "full_bleed_broll",
+      "headline": "Alerts May Arrive Too",
+      "sub_headline": "Persistent agents remain harder to identify",
+      "transition_type": "zoom_punch",
+      "start_frame": 547,
+      "duration_in_frames": 114,
+      "props": {
+        "headline": "Alerts May Arrive Too",
+        "subHeadline": "Persistent agents remain harder to identify",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_ad7231c0e211447f9614fb22c4d73cad/shot_07_17560a9b7d1f.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "ryterai.com",
+        "creditText": "Credit: ryterai.com",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "zoom_out"
+      },
+      "media_credit": {
+        "url": "https://www.techrepublic.com/wp-content/uploads/2023/07/tr71123-ai-art.jpeg",
+        "title": "RyterAI: AI-powered solutions for small businesses and freelancers",
+        "source_url": "https://www.ryterai.com/?via=raman",
+        "source_name": "Bing"
+      }
+    },
+    {
+      "shot_id": 8,
+      "beat_type": "proof",
+      "archetype": "media_cutaway",
+      "headline": "Agents Can Persist",
+      "sub_headline": "Their attacks can continue for hours",
+      "transition_type": "flash_cut",
+      "start_frame": 661,
+      "duration_in_frames": 104,
+      "props": {
+        "headline": "Agents Can Persist",
+        "subHeadline": "Their attacks can continue for hours",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_ad7231c0e211447f9614fb22c4d73cad/shot_08_a1022f05b18b.jpg",
+        "sourceCitation": "Bing",
+        "aspectRatio": "portrait",
+        "badgeText": "Bing",
+        "captionLabel": "Agents Can Persist"
+      },
+      "media_credit": {
+        "url": "https://quotefancy.com/media/wallpaper/3840x2160/7638644-Lailah-Gifty-Akita-Quote-With-persistent-perseverance-you-can.jpg",
+        "title": "Lailah Gifty Akita Quote: “With persistent perseverance, you can break",
+        "source_url": "https://quotefancy.com/quote/3616235/Lailah-Gifty-Akita-With-persistent-perseverance-you-can-break-through-any-barrier",
+        "source_name": "Bing"
+      }
+    },
+    {
+      "shot_id": 9,
+      "beat_type": "proof",
+      "archetype": "full_bleed_broll",
+      "headline": "Each Stage Gets Stronger",
+      "sub_headline": "AI improves the success rate of attack",
+      "transition_type": "crossfade",
+      "start_frame": 765,
+      "duration_in_frames": 74,
+      "props": {
+        "headline": "Each Stage Gets Stronger",
+        "subHeadline": "AI improves the success rate of attack",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_ad7231c0e211447f9614fb22c4d73cad/shot_09_d8f45e8c670d.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "pollinations flux",
+        "creditText": "Credit: pollinations flux",
+        "calloutStyle": "highlighter_bar",
+        "accentLabel": "EACH STAGE GETS",
+        "panDirection": "zoom_in"
+      },
+      "media_credit": {
+        "source_name": "AI illustration",
+        "attribution": "Pollinations FLUX"
+      }
+    },
+    {
+      "shot_id": 10,
+      "beat_type": "proof",
+      "archetype": "full_bleed_broll",
+      "headline": "India Faces The Fallout",
+      "sub_headline": "Employees need stronger verification habits",
+      "transition_type": "slide_wipe",
+      "start_frame": 839,
+      "duration_in_frames": 316,
+      "props": {
+        "headline": "India Faces The Fallout",
+        "subHeadline": "Employees need stronger verification habits",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_ad7231c0e211447f9614fb22c4d73cad/shot_10_8be81803fd00.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "en.wikipedia.org",
+        "creditText": "Credit: en.wikipedia.org",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "right"
+      },
+      "media_credit": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Habitat_For_Humanity_Build_2011_037.jpg/1280px-Habitat_For_Humanity_Build_2011_037.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "title": "Corporate social responsibility Habitat_For_Humanity_Build_2011_037.jpg",
+        "source_url": "https://en.wikipedia.org/wiki/Corporate_social_responsibility",
+        "source_name": "Wikipedia"
+      }
+    },
+    {
+      "shot_id": 11,
+      "beat_type": "proof",
+      "archetype": "full_bleed_broll",
+      "headline": "One Click Can Escalate",
+      "sub_headline": "A small mistake may unlock a larger",
+      "transition_type": "zoom_punch",
+      "start_frame": 1155,
+      "duration_in_frames": 177,
+      "props": {
+        "headline": "One Click Can Escalate",
+        "subHeadline": "A small mistake may unlock a larger",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_ad7231c0e211447f9614fb22c4d73cad/shot_13_7ed52f927859.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "shippingtelegraph.com",
+        "creditText": "Credit: shippingtelegraph.com",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "zoom_out"
+      },
+      "media_credit": {
+        "url": "https://shippingtelegraph.com/wp-content/uploads/2023/10/ONE-1.11.1.jpg",
+        "title": "ONE, Seaspan jointly form shipmanagement provider in Singapore",
+        "source_url": "https://shippingtelegraph.com/container-news/one-seaspan-jointly-form-shipmanagement-provider-in-singapore/",
+        "source_name": "Bing"
+      }
+    },
+    {
+      "shot_id": 12,
+      "beat_type": "cta",
+      "archetype": "full_bleed_broll",
+      "headline": "Follow For The Checklist",
+      "sub_headline": "Next, we will build a practical safety",
+      "transition_type": "flash_cut",
+      "start_frame": 1332,
+      "duration_in_frames": 63,
+      "props": {
+        "headline": "Follow For The Checklist",
+        "subHeadline": "Next, we will build a practical safety",
+        "primaryColor": "#f59e0b",
+        "secondaryColor": "#e2e8f0",
+        "mediaUrl": "assets/task_ad7231c0e211447f9614fb22c4d73cad/shot_15_33042cfc756d.jpg",
+        "showOverlay": false,
+        "badgeText": "",
+        "sourceCitation": "labkafe.com",
+        "creditText": "Credit: labkafe.com",
+        "calloutStyle": "none",
+        "accentLabel": "",
+        "panDirection": "left"
+      },
+      "media_credit": {
+        "url": "https://www.labkafe.com/blog/wp-content/uploads/2024/11/How-to-Prepare-for-a-Practical-Examination.jpg",
+        "title": "A Step-by-Step Guide to Acing Your Practical Examination",
+        "source_url": "https://www.labkafe.com/blog/practical-examination/",
+        "source_name": "Bing"
+      }
+    }
+  ]
+}

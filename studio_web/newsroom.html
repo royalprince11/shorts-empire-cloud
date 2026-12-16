@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shorts Empire V14.2 — Autonomous Newsroom War Room</title>
+<style>
+  :root {
+    --bg: #07090f; --panel: rgba(255,255,255,0.045); --border: rgba(255,255,255,0.10);
+    --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --green: #22c55e;
+    --amber: #f59e0b; --red: #ef4444; --purple: #a855f7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+    background: radial-gradient(circle at 15% 10%, rgba(56,189,248,0.12), transparent 40%),
+                radial-gradient(circle at 85% 20%, rgba(168,85,247,0.10), transparent 45%), var(--bg);
+    color: var(--text); min-height: 100vh; padding: 20px;
+  }
+  .wrap { max-width: 1260px; margin: 0 auto; }
+  .top {
+    display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center;
+    padding: 18px 22px; border-radius: 20px; background: var(--panel); border: 1px solid var(--border);
+    backdrop-filter: blur(18px); margin-bottom: 18px;
+  }
+  .brand h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+  .brand p { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .top-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .pill { font-size: 12px; padding: 6px 12px; border-radius: 999px; background: rgba(56,189,248,0.14); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.28); }
+  .btn {
+    cursor: pointer; border: 1px solid var(--border); background: rgba(255,255,255,0.07); color: var(--text);
+    padding: 8px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; text-decoration: none; transition: 0.15s;
+  }
+  .btn:hover { background: rgba(255,255,255,0.14); }
+  .btn-primary { background: linear-gradient(135deg, #0284c7, #6366f1); border-color: transparent; }
+  .btn-danger { background: rgba(239,68,68,0.16); border-color: rgba(239,68,68,0.35); color: #fca5a5; }
+  .tabs {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px;
+    background: var(--panel); padding: 6px; border-radius: 16px; border: 1px solid var(--border);
+  }
+  .tab {
+    flex: 1; min-width: 175px; text-align: center; padding: 11px 14px; border-radius: 12px;
+    cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--muted); border: none; background: transparent; transition: 0.18s;
+  }
+  .tab.active { background: rgba(255,255,255,0.12); color: #fff; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
+    padding: 18px; backdrop-filter: blur(16px); display: flex; flex-direction: column; gap: 10px;
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .niche-tag { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px; background: rgba(168,85,247,0.18); color: #d8b4fe; }
+  .badge { font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
+  .ok { background: rgba(34,197,94,0.16); color: #86efac; }
+  .warn { background: rgba(245,158,11,0.18); color: #fcd34d; }
+  .err { background: rgba(239,68,68,0.18); color: #fca5a5; }
+  .stats-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .stat { flex: 1; min-width: 75px; background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 9px 10px; }
+  .stat .v { font-size: 17px; font-weight: 700; }
+  .stat .k { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .list { font-size: 12.5px; color: #cbd5e1; display: flex; flex-direction: column; gap: 5px; line-height: 1.4; }
+  .muted { color: var(--muted); font-size: 12.5px; }
+  .panel-view { display: none; }
+  .panel-view.active { display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  th { color: var(--muted); font-weight: 600; font-size: 11.5px; text-transform: uppercase; }
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; background: #0f172a; border: 1px solid var(--accent);
+    color: #fff; padding: 12px 18px; border-radius: 14px; font-size: 13px; display: none; z-index: 99;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <h1>🏛️ Shorts Empire V14.2 — Autonomous Newsroom War Room</h1>
+      <p id="subLine">Loading 7 Isolated Niche Brains, Story Packs, Telegram Unlimited Vault & Agent 12 Analytics...</p>
+    </div>
+    <div class="top-actions">
+      <span id="vaultPill" class="pill">Vault: Checking...</span>
+      <span id="queuePill" class="pill">Batch Queue: 0</span>
+      <button class="btn" onclick="loadAll()">↻ Refresh Live</button>
+      <a class="btn btn-primary" href="/">← Classic Studio</a>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-t="warroom" onclick="openTab('warroom', this)">🧠 1. 7-Niche War Room</button>
+    <button class="tab" data-t="packs" onclick="openTab('packs', this)">📦 2. Story-Pack Board</button>
+    <button class="tab" data-t="growth" onclick="openTab('growth', this)">📈 3. Retention & Growth</button>
+    <button class="tab" data-t="health" onclick="openTab('health', this)">🔌 4. Connectors & Health</button>
+  </div>
+
+  <div id="tab-warroom" class="panel-view active"><div id="nicheGrid" class="grid"></div></div>
+  <div id="tab-packs" class="panel-view"><div id="packGrid" class="grid"></div></div>
+  <div id="tab-growth" class="panel-view"><div id="growthWrap" class="card"></div></div>
+  <div id="tab-health" class="panel-view"><div id="healthGrid" class="grid"></div></div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+let DATA = null;
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.style.display = "block";
+  clearTimeout(window._t); window._t = setTimeout(() => el.style.display = "none", 3600);
+}
+
+function openTab(id, btn) {
+  document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".panel-view").forEach(v => v.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("tab-" + id).classList.add("active");
+}
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+}
+
+function handlePackBtn(btn, act) {
+  const p = (DATA?.story_packs || []).find(x => x.pack_id === btn.dataset.pid);
+  if (!p) return toast('Pack not found ? Refresh');
+  if (act === 'render') renderPack(p.niche, p.pack_id, p.topic);
+  else dropPack(p.niche, p.pack_id);
+}
+async function renderPack(niche, packId, topic) {
+  toast("🎬 Dispatching Story Pack " + packId + " to GitHub Cloud Runner...");
+  const r = await fetch("/api/newsroom", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "render_pack", niche, pack_id: packId, topic }),
+  }).then(x => x.json()).catch(e => ({ ok: false, error: e.message }));
+  toast(r.ok ? "✅ Render started! Preview ~4-5 min mein Telegram par aayega." : "❌ " + (r.error || "Dispatch failed"));
+}
+
+async function dropPack(niche, packId) {
+  const r = await fetch("/api/newsroom", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "drop_pack", niche, pack_id: packId }),
+  }).then(x => x.json()).catch(() => ({ ok: false }));
+  if (r.ok) { toast("🗑️ Story Pack dropped."); loadAll(); }
+}
+
+function renderWarRoom() {
+  const wrap = document.getElementById("nicheGrid");
+  wrap.innerHTML = (DATA.niches || []).map(n => `
+    <div class="card">
+      <div class="card-head">
+        <span class="niche-tag">${esc(n.niche)}</span>
+        <span class="badge ok">${n.agents_count} Agents Active</span>
+      </div>
+      <div class="stats-row">
+        <div class="stat"><div class="v">${n.ready_packs_count}</div><div class="k">Ready Packs</div></div>
+        <div class="stat"><div class="v">${n.vault_clips}</div><div class="k">Vault Clips</div></div>
+        <div class="stat"><div class="v">${n.vault_photos}</div><div class="k">Vault Photos</div></div>
+        <div class="stat"><div class="v">${n.avg_qa_score || "--"}</div><div class="k">Avg QA</div></div>
+      </div>
+      <div class="muted">Self-Learned Brain Rules (${n.learned_rules.length}):</div>
+      <div class="list">${n.learned_rules.slice(-3).map(r => `<div>• ${esc(r)}</div>`).join("") || "<div class='muted'>Learning on next render...</div>"}</div>
+      ${n.winning_dna.length ? `<div class="muted" style="color:#86efac;">🏆 Winning DNA: ${esc(n.winning_dna[n.winning_dna.length - 1])}</div>` : ""}
+    </div>
+  `).join("");
+}
+
+function renderStoryPacks() {
+  const wrap = document.getElementById("packGrid");
+  const packs = DATA.story_packs || [];
+  if (!packs.length) {
+    wrap.innerHTML = `<div class="card"><div class="muted">Abhi koi Story Pack queue mein nahi hai. Agle hourly Newsroom Harvester run par saare 7 niches ke Story Packs yahan dikhenge.</div></div>`;
+    return;
+  }
+  wrap.innerHTML = packs.map(p => {
+    const urgCls = p.urgency === "breaking" ? "err" : (p.urgency === "prime" ? "warn" : "ok");
+    const clips = (p.vault_clips || []).length;
+    const shots = (p.vault_screenshots || []).length;
+    const photos = (p.vault_photos || []).length;
+    return `
+      <div class="card">
+        <div class="card-head">
+          <span class="niche-tag">${esc(p.niche)}</span>
+          <span class="badge ${urgCls}">${esc(p.urgency || "prime")} • ${p.trend_score || 0}/100</span>
+        </div>
+        <div style="font-weight:700;font-size:15px;line-height:1.35;">${esc(p.topic)}</div>
+        <div class="stats-row">
+          <div class="stat"><div class="v">🎞️ ${clips}</div><div class="k">YT/B-Roll</div></div>
+          <div class="stat"><div class="v">📸 ${shots}</div><div class="k">720p Shots</div></div>
+          <div class="stat"><div class="v">🖼️ ${photos}</div><div class="k">Web Photos</div></div>
+        </div>
+        <div class="muted">🕒 Auto-Slot: <b>${esc(p.scheduled_slot_ist || "Auto")}</b> | Status: <b>${esc(p.status)}</b></div>
+        <div class="list">${(p.verified_facts || []).slice(0, 2).map(f => `<div>✓ ${esc(f)}</div>`).join("")}</div>
+        <div style="display:flex;gap:8px;margin-top:auto;padding-top:6px;">
+          <button class="btn btn-primary" style="flex:1;" data-pid="${esc(p.pack_id)}" onclick="handlePackBtn(this, 'render')">▶ Render Now</button>
+          <button class="btn btn-danger" data-pid="${esc(p.pack_id)}" onclick="handlePackBtn(this, 'drop')">🗑 Drop</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderGrowth() {
+  const g = DATA.growth || {};
+  const lb = g.leaderboard || [];
+  const ins = g.agent12_insights || [];
+  const p2 = g.part2_auto_queued || [];
+  document.getElementById("growthWrap").innerHTML = `
+    <div class="card-head">
+      <h2>📈 Agent 12 — Retention & Growth Leaderboard</h2>
+      <span class="pill">Last Sync: ${esc(g.updated_at || "Waiting first hourly sync")}</span>
+    </div>
+    <div class="stats-row" style="margin:10px 0 14px;">
+      <div class="stat"><div class="v">${g.total_synced || 0}</div><div class="k">Synced Videos/Reels</div></div>
+      <div class="stat"><div class="v">${(g.total_views || 0).toLocaleString()}</div><div class="k">Tracked Views</div></div>
+      <div class="stat"><div class="v">${g.avg_engagement_rate || 0}%</div><div class="k">Avg Engagement</div></div>
+      <div class="stat"><div class="v">${p2.length}</div><div class="k">Auto Part-2 Queued</div></div>
+    </div>
+    ${ins.length ? `<div class="list" style="margin-bottom:14px;">${ins.map(x => `<div>${esc(x)}</div>`).join("")}</div>` : `<div class="muted" style="margin-bottom:14px;">YouTube ya Instagram channel connect hote hi Agent 12 yahan live AVD, Views, Saves, Shares aur Auto Part-2 winners dikhayega.</div>`}
+    ${lb.length ? `
+      <table>
+        <thead><tr><th>Platform</th><th>Niche</th><th>Title</th><th>Views</th><th>Likes</th><th>Saves/Shares</th><th>Eng %</th></tr></thead>
+        <tbody>${lb.map(r => `<tr><td>${esc(r.platform)}</td><td>${esc(r.niche)}</td><td>${esc(r.title)}</td><td><b>${Number(r.views||0).toLocaleString()}</b></td><td>${r.likes||0}</td><td>${r.saves||0}/${r.shares||0}</td><td>${r.engagement_rate||0}%</td></tr>`).join("")}</tbody>
+      </table>
+    ` : ""}
+  `;
+}
+
+function renderHealth() {
+  const wrap = document.getElementById("healthGrid");
+  const conns = (DATA.health && DATA.health.connectors) || [];
+  const items = conns.length ? conns : [
+    { connector: "Telegram Unlimited Vault", status: DATA.vault_channel?.vault_channel_id ? "healthy" : "disconnected", detail: DATA.vault_channel?.vault_channel_id ? `Bound (${DATA.vault_channel.vault_channel_id})` : "Not bound" },
+  ];
+  wrap.innerHTML = items.map(c => {
+    const cls = c.status === "healthy" ? "ok" : (c.status === "error" ? "err" : "warn");
+    return `
+      <div class="card">
+        <div class="card-head">
+          <div style="font-weight:700;">${esc(c.connector)}</div>
+          <span class="badge ${cls}">${esc(c.status)}</span>
+        </div>
+        <div class="muted">${esc(c.detail)}</div>
+      </div>
+    `;
+  }).join("") + `
+    <div class="card">
+      <div class="card-head"><div style="font-weight:700;">Connect YouTube / Instagram OAuth</div><span class="badge ok">Zero-Cost Setup</span></div>
+      <div class="muted">Classic Studio ke Channels tab se apna YouTube OAuth ya Instagram Graph token 1-click connect karo — Agent 12 turant live analytics & auto-posting enable kar dega.</div>
+      <a class="btn btn-primary" style="text-align:center;" href="/">Open Channels Connector →</a>
+    </div>
+  `;
+}
+
+async function loadAll() {
+  try {
+    const r = await fetch("/api/newsroom?t=" + Date.now()).then(x => x.json());
+    if (!r.ok) throw new Error(r.error || "API error");
+    DATA = r;
+    document.getElementById("subLine").textContent = `Live IST: ${r.time_ist} • 7 Isolated Niche Brains × 12 Autonomous Agents`;
+    document.getElementById("vaultPill").textContent = r.vault_channel?.vault_channel_id ? `Vault: ${r.vault_channel.title || "Connected"}` : "Vault: Disconnected";
+    document.getElementById("queuePill").textContent = `Batch Queue: ${r.batch_queue_count || 0}`;
+    renderWarRoom(); renderStoryPacks(); renderGrowth(); renderHealth();
+  } catch (e) {
+    toast("⚠️ Newsroom load error: " + e.message);
+  }
+}
+loadAll();
+</script>
+</body>
+</html>

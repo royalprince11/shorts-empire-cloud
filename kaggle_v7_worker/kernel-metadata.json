@@ -1,0 +1,17 @@
+{
+  "id": "xiprince/v7-cloud-cpu-worker",
+  "title": "V7 Cloud Cpu Worker",
+  "code_file": "worker.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "xiprince/shorts-empire-secrets"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

@@ -1,0 +1,161 @@
+name: V7 Cloud Shorts Factory (Unlimited Public)
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Custom topic (leave blank for live trending)"
+        required: false
+        default: ""
+      category:
+        description: "Trending category (tech, science, business, geopolitics, any)"
+        required: false
+        default: "tech"
+      pick:
+        description: "Trend rank (1..6)"
+        required: false
+        default: "1"
+  schedule:
+    - cron: "30 3,9,15 * * *"
+
+jobs:
+  produce_v7_short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install system deps (FFmpeg, Manim Cairo/Pango, Chromium libs, Fonts)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg pkg-config libcairo2-dev libpango1.0-dev build-essential fonts-dejavu-core fonts-liberation libnss3 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1
+          sudo apt-get install -y -qq libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libasound2t64 || sudo apt-get install -y -qq libatk1.0-0 libatk-bridge2.0-0 libcups2 libasound2
+
+      - name: Install Python, HyperFrames CLI & Remotion Studio dependencies
+        run: |
+          python -m pip install --upgrade pip -q
+          if [ -f requirements.txt ]; then python -m pip install -q -r requirements.txt || true; fi
+          python -m pip install -q httpx pillow numpy edge-tts gradio_client onnxruntime manim requests
+          npm install -g hyperframes@0.8.34
+          npx playwright install chromium || true
+          cd engines/remotion_studio
+          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+
+      - name: 10-Second Pre-Flight Gate (Verify Kit, HyperFrames, Manim, FFmpeg)
+        run: |
+          ffmpeg -version | head -n 1
+          manim --version
+          which google-chrome || which chromium-browser || true
+          python - << 'PY'
+          import sys
+          from pathlib import Path
+          kit = Path("external_kits/claude-animation-skills/kit")
+          assert (kit / "anim.py").is_file(), "MISSING kit/anim.py!"
+          assert (kit / "vendor" / "gsap.min.js").is_file(), "MISSING kit/vendor/gsap.min.js!"
+          sys.path.insert(0, str(kit))
+          import anim
+          r = anim.hyperframes("--version")
+          out = (r.stdout or r.stderr or "").strip()
+          print("[PRE-FLIGHT OK] Kit + HyperFrames ready:", out[:120])
+          assert r.returncode == 0, f"HyperFrames CLI failed: {out}"
+          PY
+
+      - name: Hydrate .env from Encrypted GitHub Secrets (Runtime Only)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_TOKENS: ${{ secrets.HF_TOKENS }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          TTS_PROVIDER: ${{ secrets.TTS_PROVIDER }}
+          EDGE_TTS_VOICE: ${{ secrets.EDGE_TTS_VOICE }}
+          VOICE_PRESET: ${{ secrets.VOICE_PRESET }}
+          NVIDIA_TTS_VOICE: ${{ secrets.NVIDIA_TTS_VOICE }}
+        run: |
+          python - << 'PY'
+          import os
+          keys = [
+              "GEMINI_API_KEY", "GEMINI_API_KEYS", "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN",
+              "TAVILY_API_KEY", "UNSPLASH_ACCESS_KEY", "HF_TOKEN", "HF_TOKENS", "NVIDIA_API_KEY",
+              "SARVAM_API_KEY", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "SUPABASE_URL",
+              "SUPABASE_SERVICE_ROLE_KEY", "TTS_PROVIDER", "EDGE_TTS_VOICE", "VOICE_PRESET", "NVIDIA_TTS_VOICE"
+          ]
+          lines = [f"{k}={os.environ[k]}" for k in keys if os.environ.get(k, "").strip()]
+          with open(".env", "w", encoding="utf-8") as f:
+              f.write("\n".join(lines) + "\n")
+          print(f"[Secrets] Hydrated {len(lines)} runtime env keys cleanly.")
+          PY
+
+      - name: Generate Dark Documentary BGM & Produce V7.0 Short
+        env:
+          PYTHONUNBUFFERED: "1"
+          INPUT_TOPIC: ${{ github.event.inputs.topic }}
+          INPUT_CATEGORY: ${{ github.event.inputs.category }}
+          INPUT_PICK: ${{ github.event.inputs.pick }}
+        run: |
+          mkdir -p v3_output
+          python -c "from v3_studio.cinema_audio import install_dark_bgm_defaults; install_dark_bgm_defaults()"
+          if [ -n "$INPUT_TOPIC" ]; then
+            python -m v3_studio.produce --mode explainer3d --topic "$INPUT_TOPIC"
+          else
+            CAT="${INPUT_CATEGORY:-tech}"
+            PK="${INPUT_PICK:-1}"
+            python -m v3_studio.produce --mode explainer3d --trending --category "$CAT" --pick "$PK"
+          fi
+
+      - name: Send Rendered MP4 to Telegram (Optional Auto-Delivery)
+        if: success()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python - << 'PY'
+          import os, httpx
+          from pathlib import Path
+          tok = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+          cid = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+          mp4s = sorted(Path("v3_output").glob("v3_final_*.mp4"), key=lambda p: p.stat().st_mtime, reverse=True)
+          if tok and cid and mp4s:
+              mp4 = mp4s[0]
+              try:
+                  with mp4.open("rb") as f:
+                      r = httpx.post(
+                          f"https://api.telegram.org/bot{tok}/sendVideo",
+                          data={"chat_id": cid, "caption": f"V7.0 Cloud Short Ready: {mp4.name}"},
+                          files={"video": (mp4.name, f, "video/mp4")},
+                          timeout=120,
+                      )
+                  print(f"[Telegram] HTTP {r.status_code}")
+              except Exception as exc:
+                  print(f"[Telegram WARN] {exc}")
+          PY
+
+      - name: Upload Final 1080p Short & Storyboard Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v7-cloud-short
+          path: |
+            v3_output/v3_final_*.mp4
+            v3_output/*/storyboard.jpg
+          retention-days: 7

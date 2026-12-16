@@ -1,0 +1,151 @@
+{
+  "version": "v15.1",
+  "updated_at": "08 Dec 2026, 11:07 AM IST",
+  "last_hourly_cycle_ist": "",
+  "agents": {
+    "A01": {
+      "id": "A01",
+      "name": "Radar & Trend Scout",
+      "role": "Scans 25+ global/Indian RSS & HN feeds hourly",
+      "status": "ok",
+      "last_run_ist": "08 Dec 2026, 11:07 AM IST",
+      "last_niche": "all",
+      "last_summary": "V15.1 Live 12-Agent Ledger initialized & connected to Neumorphic Studio UI.",
+      "runs_count": 1,
+      "metrics": {}
+    },
+    "A02": {
+      "id": "A02",
+      "name": "Niche Strategist",
+      "role": "Picks viral no-repeat angles per niche",
+      "status": "idle",
+      "last_run_ist": "",
+      "last_niche": "all",
+      "last_summary": "Waiting for next hourly/render cycle...",
+      "runs_count": 0,
+      "metrics": {}
+    },
+    "A03": {
+      "id": "A03",
+      "name": "Media & Clip Harvester",
+      "role": "Harvests fresh HD clips & photos into Vault",
+      "status": "idle",
+      "last_run_ist": "",
+      "last_niche": "all",
+      "last_summary": "Waiting for next hourly/render cycle...",
+      "runs_count": 0,
+      "metrics": {}
+    },
+    "A04": {
+      "id": "A04",
+      "name": "Vision & Watermark Gate",
+      "role": "Rejects mismatched, talking-head & watermarked media",
+      "status": "idle",
+      "last_run_ist": "",
+      "last_niche": "all",
+      "last_summary": "Waiting for next hourly/render cycle...",
+      "runs_count": 0,
+      "metrics": {}
+    },
+    "A05": {
+      "id": "A05",
+      "name": "Hook & Script Director",
+      "role": "Writes retention-engineered Hinglish scripts",
+      "status": "idle",
+      "last_run_ist": "",
+      "last_niche": "all",
+      "last_summary": "Waiting for next hourly/render cycle...",
+      "runs_count": 0,
+      "metrics": {}
+    },
+    "A06": {
+      "id": "A06",
+      "name": "Stage-2 Fact Critic",
+      "role": "Audits dates, numbers, acronyms & complete endings",
+      "status": "idle",
+      "last_run_ist": "",
+      "last_niche": "all",
+      "last_summary": "Waiting for next hourly/render cycle...",
+      "runs_count": 0,
+      "metrics": {}
+    },
+    "A07": {
+      "id": "A07",
+      "name": "Google Neural Voice",
+      "role": "Synthesizes crisp Devanagari Indian male audio",
+      "status": "idle",
+      "last_run_ist": "",
+      "last_niche": "all",
+      "last_summary": "Waiting for next hourly/render cycle...",
+      "runs_count": 0,
+      "metrics": {}
+    },
+    "A08": {
+      "id": "A08",
+      "name": "Plot-God Cinema Editor",
+      "role": "Composes SVG charts, 3D motion & bouncy captions",
+      "status": "idle",
+      "last_run_ist": "",
+      "last_niche": "all",
+      "last_summary": "Waiting for next hourly/render cycle...",
+      "runs_count": 0,
+      "metrics": {}
+    },
+    "A09": {
+      "id": "A09",
+      "name": "SuperAgent Visual QA",
+      "role": "Checks every beat frame & auto-heals weak visuals",
+      "status": "idle",
+      "last_run_ist": "",
+      "last_niche": "all",
+      "last_summary": "Waiting for next hourly/render cycle...",
+      "runs_count": 0,
+      "metrics": {}
+    },
+    "A10": {
+      "id": "A10",
+      "name": "Autopilot Dispatcher",
+      "role": "Auto-triggers due Story Packs & drains render queue",
+      "status": "idle",
+      "last_run_ist": "",
+      "last_niche": "all",
+      "last_summary": "Waiting for next hourly/render cycle...",
+      "runs_count": 0,
+      "metrics": {}
+    },
+    "A11": {
+      "id": "A11",
+      "name": "Self-Learning Trainer",
+      "role": "Extracts winning rules & updates niche brains",
+      "status": "idle",
+      "last_run_ist": "",
+      "last_niche": "all",
+      "last_summary": "Waiting for next hourly/render cycle...",
+      "runs_count": 0,
+      "metrics": {}
+    },
+    "A12": {
+      "id": "A12",
+      "name": "Growth & Health Monitor",
+      "role": "Syncs YT/IG views, Part-2 triggers & API health",
+      "status": "idle",
+      "last_run_ist": "",
+      "last_niche": "all",
+      "last_summary": "Waiting for next hourly/render cycle...",
+      "runs_count": 0,
+      "metrics": {}
+    }
+  },
+  "events": [
+    {
+      "ts_ist": "08 Dec 2026, 11:07 AM IST",
+      "ts_unix": 1796708248,
+      "agent_id": "A01",
+      "agent_name": "Radar & Trend Scout",
+      "niche": "all",
+      "status": "ok",
+      "summary": "V15.1 Live 12-Agent Ledger initialized & connected to Neumorphic Studio UI.",
+      "metrics": {}
+    }
+  ]
+}
