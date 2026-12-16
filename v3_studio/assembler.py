@@ -302,6 +302,29 @@ def _v50_sanitize_staged_videos(props_dict: dict, remotion_public: Path) -> None
 
             checked[rel] = True
 
+    # V7.2 Zero-Blank-Stage Guard: NEVER allow any visual beat to render an empty dark grid!
+    good_vids = []
+    good_imgs = []
+    beats_all = list(_iter_media_dicts(props_dict))
+    for b in beats_all:
+        vu = str(b.get("video_url") or "").strip()
+        iu = str(b.get("image_url") or "").strip()
+        if vu:
+            good_vids.append(vu)
+        if iu:
+            good_imgs.append(iu)
+    for idx_b, b in enumerate(beats_all):
+        vneed_b = str(b.get("visual_need") or "").lower()
+        if vneed_b == "editorial_quote":
+            continue
+        if not str(b.get("video_url") or "").strip() and not str(b.get("image_url") or "").strip():
+            if good_vids:
+                b["video_url"] = good_vids[idx_b % len(good_vids)]
+                print(f"  [V7.2-ZeroBlankGuard] Filled empty beat {idx_b+1} with verified clip -> {b['video_url']}", flush=True)
+            elif good_imgs:
+                b["image_url"] = good_imgs[idx_b % len(good_imgs)]
+                print(f"  [V7.2-ZeroBlankGuard] Filled empty beat {idx_b+1} with verified photo -> {b['image_url']}", flush=True)
+
 def render_v3_storyboard_and_video(
     job_dir: Path,
     script_plan: Dict,

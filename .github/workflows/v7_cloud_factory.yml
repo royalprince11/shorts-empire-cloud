@@ -30,11 +30,14 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: "pip"
 
       - name: Setup Node 22
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: "npm"
+          cache-dependency-path: "engines/remotion_studio/package-lock.json"
 
       - name: Install system deps (FFmpeg, Manim Cairo/Pango, Chromium libs, Fonts)
         run: |

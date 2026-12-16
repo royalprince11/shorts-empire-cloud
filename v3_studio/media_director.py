@@ -24,6 +24,8 @@ from .immersive_3d import render_immersive_3d_pov
 from .depth3d_engine import render_photorealistic_3d_explainer, render_depth3d_from_image, generate_photorealistic_scene
 from .wan_zerogpu import render_wan22_3d_explainer
 from .dynamic_anim_explainer import render_custom_gsap_explainer
+from .editorial_photo_fetcher import fetch_real_editorial_photo, motionize_image_to_1080p
+from .depth3d_engine import generate_photorealistic_scene
 from .manim_engine import render_manim_beat
 from .blender_3d_engine import render_blender_3d_beat
 
@@ -308,6 +310,9 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
     resolved_map: Dict[int, Dict] = {}
     ambient_videos: List[str] = []
     ambient_photos: List[str] = []
+    _v72_og_cache: List[str] = []
+    _v72_anim_idx = 0
+    _v72_anim_layouts = ['schematic_cutaway', 'horizontal_bar_chart', 'split_vs_comparison', 'code_terminal_trace', 'timeline_chain']
 
     for idx, beat in enumerate(beats):
         bid = int(beat["beat_id"])
@@ -327,55 +332,74 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
 
         style_bible = str(script_plan.get("visual_style_bible") or "")
         mood = str(script_plan.get("accent_mood") or "cyan_tech")
+        anti_clipart_suffix = (
+            "Documentary editorial photography and photorealistic engineering visualization, "
+            "dark moody studio lighting, ultra-sharp real-world materials, 35mm lens depth of field, 9:16 vertical composition. "
+            "STRICTLY NO 3D emoji icons, NO plastic warning triangles, NO exclamation marks, NO floating abstract cubes, "
+            "NO empty architectural walls, NO text, NO letters, NO numbers, NO watermarks."
+        )
+
+        def _make_concrete_doc_visual(target_jpg: Path, target_mp4: Path, tag_prefix: str) -> bool:
+            subj = (
+                str(beat.get("scene_3d_prompt") or "").strip()
+                or str(beat.get("must_show") or "").strip()
+                or str(beat.get("visual_rationale") or "").strip()
+                or str(beat.get("caption_text") or "").strip()
+                or topic
+            )
+            prompt_img = f"{style_bible + ' ' if style_bible else ''}Concrete real-world visual for '{topic}': {subj}. {anti_clipart_suffix}"
+            ok_kf, src_kf = generate_photorealistic_scene(prompt_img, target_jpg)
+            if ok_kf and target_jpg.is_file():
+                asset["local_image"] = str(target_jpg)
+                ambient_photos.append(str(target_jpg))
+                ok_m2, src_m2 = motionize_image_to_1080p(target_jpg, target_mp4, duration_sec=8.0, move_idx=bid)
+                if ok_m2 and target_mp4.is_file():
+                    asset["local_video"] = str(target_mp4)
+                    asset["native_labels"] = False
+                    asset["provider"] = f"{tag_prefix}_{src_kf}+{src_m2}"
+                    ambient_videos.append(str(target_mp4))
+                    return True
+                asset["provider"] = f"{tag_prefix}_{src_kf}_still"
+                return True
+            return False
 
         if vneed == "real_media":
-            # V5.0: STRICT Vision-verified real news photo ONLY (ZERO blind Unsplash!).
-            # If no verified photo passes Vision within 3 tries -> automatically upgrade beat to Bespoke H200 Wan2.2 3D!
-            img_p, prov = _resolve_photo_only(beat, topic, media_dir, f"beat_{bid:02d}", used_urls, used_hashes)
-            if img_p and img_p.is_file():
-                asset["local_image"] = str(img_p)
+            # V7.2 REAL EDITORIAL PHOTO FIRST (News OG-Image -> Wikimedia Commons -> Existing Editorial/Unsplash -> Concrete Doc Still)
+            img_p = media_dir / f"beat_{bid:02d}_real.jpg"
+            got_p, prov = fetch_real_editorial_photo(beat, topic, factsheet, img_p, used_urls, used_hashes, _v72_og_cache)
+            if not got_p:
+                got_p, prov = _resolve_photo_only(beat, topic, media_dir, f"beat_{bid:02d}", used_urls, used_hashes)
+            if got_p and got_p.is_file():
+                asset["local_image"] = str(got_p)
                 asset["provider"] = prov
-                ambient_photos.append(str(img_p))
-                d3_mp4 = media_dir / f"beat_{bid:02d}_depth3d.mp4"
-                ok_d3, src_d3 = render_depth3d_from_image(
-                    img_path=img_p, out_mp4=d3_mp4, motion="clean_parallax",
-                    show_hud=False, mood=mood, duration_sec=6.0,
-                    dir_sign=1 if bid % 2 == 1 else -1, disp_scale=0.58,
-                )
-                if ok_d3 and d3_mp4.is_file():
-                    asset["local_video"] = str(d3_mp4)
-                    asset["native_labels"] = True
-                    asset["provider"] = f"{prov}+depth3d"
-                    ambient_videos.append(str(d3_mp4))
-                    print(f"  [V5.0-VerifiedRealPhoto->3D OK beat {bid}] {prov}")
-            else:
-                out_w = media_dir / f"beat_{bid:02d}_3d.mp4"
-                ok_w, src_w = render_wan22_3d_explainer("3d_cinematic_scene", beat, topic, out_w, style_bible=style_bible)
-                if ok_w and out_w.is_file():
-                    asset["local_video"] = str(out_w)
+                ambient_photos.append(str(got_p))
+                mot_mp4 = media_dir / f"beat_{bid:02d}_real_mot.mp4"
+                ok_m2, src_m2 = motionize_image_to_1080p(got_p, mot_mp4, duration_sec=8.0, move_idx=bid)
+                if ok_m2 and mot_mp4.is_file():
+                    asset["local_video"] = str(mot_mp4)
                     asset["native_labels"] = False
-                    asset["provider"] = f"v50_upgraded_{src_w}"
-                    beat["visual_need"] = "hero_3d"
-                    ambient_videos.append(str(out_w))
-                    print(f"  [V5.0-Upgraded->Wan2.2 3D OK beat {bid}] {src_w}")
-                else:
-                    ok_d, src_d = render_photorealistic_3d_explainer("3d_cinematic_scene", beat, topic, out_w, mood=mood, duration_sec=5.8)
-                    if ok_d and out_w.is_file():
-                        asset["local_video"] = str(out_w)
-                        asset["native_labels"] = True
-                        asset["provider"] = src_d
-                        beat["visual_need"] = "hero_3d"
-                        ambient_videos.append(str(out_w))
-                        print(f"  [V5.0-Upgraded->Depth3D OK beat {bid}] {src_d}")
+                    asset["provider"] = f"{prov}+{src_m2}"
+                    ambient_videos.append(str(mot_mp4))
+                print(f"  [V7.2-RealPhoto OK beat {bid}] {asset['provider']}", flush=True)
+            else:
+                out_jpg = media_dir / f"beat_{bid:02d}_doc.jpg"
+                out_mp4 = media_dir / f"beat_{bid:02d}_doc.mp4"
+                if _make_concrete_doc_visual(out_jpg, out_mp4, "v72_doc_photo"):
+                    print(f"  [V7.2-DocVisual OK beat {bid}] {asset['provider']}", flush=True)
 
         elif vneed == "hero_3d":
             out_mp4 = media_dir / f"beat_{bid:02d}_3d.mp4"
+            out_jpg = media_dir / f"beat_{bid:02d}_3d.jpg"
             tmpl = str(beat.get("hero_3d_template") or "3d_cinematic_scene").strip()
             ex = beat.get("explainer_3d") if isinstance(beat.get("explainer_3d"), dict) else {}
 
-            if tmpl in ("3d_nasa_globe", "3d_relief_globe"):
-                m_from = str(beat.get("map_from") or (factsheet.get("places_involved") or ["INDIA"])[0])
-                m_to = str(beat.get("map_to") or ((factsheet.get("places_involved") or ["INDIA", "USA"])[1] if len(factsheet.get("places_involved") or []) > 1 else "USA"))
+            geo_words = ("map", "strait", "corridor", "border", "route", "region", "territory", "coast", "gulf", "canal")
+            beat_blob = f"{beat.get('visual_rationale','')} {beat.get('caption_text','')}".lower()
+
+            if tmpl in ("3d_nasa_globe", "3d_relief_globe") or (any(gw in beat_blob for gw in geo_words) and factsheet.get("places_involved")):
+                places = factsheet.get("places_involved") or ["INDIA", "USA"]
+                m_from = str(beat.get("map_from") or places[0])
+                m_to = str(beat.get("map_to") or (places[1] if len(places) > 1 else "USA"))
                 ok_t, src_t = render_threejs_world_corridor(
                     from_name=m_from, to_name=m_to,
                     title=str(ex.get("title") or beat.get("map_label") or f"{m_from} <-> {m_to}"),
@@ -385,94 +409,54 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
                 if ok_t and out_mp4.is_file():
                     asset["local_video"] = str(out_mp4)
                     asset["native_labels"] = True
-                    asset["provider"] = f"v50_{src_t}"
+                    asset["provider"] = f"v72_geomap({m_from}->{m_to})"
                     ambient_videos.append(str(out_mp4))
-                    print(f"  [V5.0-3D GeoCorridor OK beat {bid}] {m_from}->{m_to}")
+                    print(f"  [V7.2-3D GeoMap OK beat {bid}] {m_from}->{m_to}", flush=True)
 
-            elif tmpl in ("3d_ecosystem_flow", "3d_mechanism", "3d_glass_monolith", "3d_pipeline"):
-                # V5.0: Copy-paste 3-slab cube REPLACED by Bespoke Topic-Specific Animated SVG+GSAP Proof!
-                ok_a, src_a = render_custom_gsap_explainer(beat, topic, out_mp4, mood=mood, duration_sec=5.4)
-                if ok_a and out_mp4.is_file():
-                    asset["local_video"] = str(out_mp4)
-                    asset["native_labels"] = True
-                    asset["provider"] = src_a
-                    ambient_videos.append(str(out_mp4))
-                    print(f"  [V5.0-CustomAnimProof OK beat {bid}] {src_a}")
-
-            else:
-                # V5.0 PRIMARY: Bespoke H200 Wan2.2 3D Cinema with shared visual_style_bible (+ cache reuse on resume!)
-                # V6.0 REPO-FIRST 3D ROUTER (0 API Tokens, Unlimited Scale):
-                # 1. Geographic beats -> Real Three.js 3D Relief World Map (ZERO fake AI maps!)
-                # 2. Cutaway/Action beats -> Local Blender 3D Engine -> Smooth Mipmapped Depth-3D fallback
-                geo_words = ("map", "strait", "corridor", "border", "route", "region", "territory", "coast", "gulf", "canal")
-                beat_blob = f"{beat.get('visual_rationale','')} {beat.get('caption_text','')}".lower()
-                if any(gw in beat_blob for gw in geo_words) and factsheet.get("places_involved"):
-                    places = factsheet.get("places_involved") or ["HORMUZ", "PERSIAN GULF"]
-                    m_from = str(beat.get("map_from") or places[0])
-                    m_to = str(beat.get("map_to") or (places[1] if len(places) > 1 else "OMAN"))
-                    ok_g3, src_g3 = render_threejs_world_corridor(
-                        from_name=m_from, to_name=m_to,
-                        title=str(ex.get("title") or beat.get("lower_third_tag") or f"{m_from} CORRIDOR"),
-                        badge=str(script_plan.get("hook_top") or "3D GEO INTEL"),
-                        out_mp4=out_mp4, mood=mood,
-                    )
-                    if ok_g3 and out_mp4.is_file():
-                        asset["local_video"] = str(out_mp4)
-                        asset["native_labels"] = True
-                        asset["provider"] = f"v60_threejs_geomap({m_from}->{m_to})"
-                        ambient_videos.append(str(out_mp4))
-                        print(f"  [V6.0-ThreeJS 3D GeoMap OK beat {bid}] {m_from}->{m_to}")
-
-                if False:  # V7.0: Primitive Blender shapes disabled (replaced by cohesive UE5 3D Cutaways + Remotion VFX)
-                    ok_b3, src_b3 = render_blender_3d_beat(beat, topic, out_mp4, mood=mood, duration_sec=8.0)
-                    if ok_b3 and out_mp4.is_file():
-                        asset["local_video"] = str(out_mp4)
-                        asset["native_labels"] = False
-                        asset["provider"] = src_b3
-                        ambient_videos.append(str(out_mp4))
-                        print(f"  [V6.0-Blender 3D Cutaway OK beat {bid}] {src_b3}")
-
-                if not asset["local_video"]:
-                    ok_d, src_d = render_photorealistic_3d_explainer(tmpl, beat, topic, out_mp4, mood=mood, duration_sec=6.0)
-                    if ok_d and out_mp4.is_file():
-                        asset["local_video"] = str(out_mp4)
-                        asset["native_labels"] = True
-                        asset["provider"] = f"v60_{src_d}"
-                        ambient_videos.append(str(out_mp4))
-                        print(f"  [V6.0-Mipmapped Depth3D OK beat {bid}] {src_d}")
+            if not asset["local_video"]:
+                # V7.2: Concrete Anti-Clipart Documentary Cutaway -> 2x FFmpeg Motion (ZERO WebGL blank frames, ZERO plastic `!` icons!)
+                if _make_concrete_doc_visual(out_jpg, out_mp4, "v72_cutaway"):
+                    print(f"  [V7.2-Cutaway3D OK beat {bid}] {asset['provider']}", flush=True)
+                else:
+                    got_p, prov = fetch_real_editorial_photo(beat, topic, factsheet, out_jpg, used_urls, used_hashes, _v72_og_cache)
+                    if got_p and got_p.is_file():
+                        asset["local_image"] = str(got_p)
+                        ok_m2, src_m2 = motionize_image_to_1080p(got_p, out_mp4, duration_sec=8.0, move_idx=bid)
+                        if ok_m2:
+                            asset["local_video"] = str(out_mp4)
+                        asset["provider"] = f"v72_fallback_{prov}"
+                        print(f"  [V7.2-FallbackRealPhoto OK beat {bid}] {asset['provider']}", flush=True)
 
         elif vneed == "data_graphic":
-            dg = beat.get("data_graphic") or {}
-            ctype = str(dg.get("chart_type") or "").lower()
-            pts = dg.get("points") or []
             out_g = media_dir / f"beat_{bid:02d}_anim_data.mp4"
-            if ctype == "trend_line" and len(pts) >= 2:
-                ok_g, src_g = render_gsap_dark_graph(str(dg.get("title") or "TREND"), pts, out_g, unit=str(dg.get("unit") or ""))
-                if ok_g and out_g.is_file():
-                    asset["local_video"] = str(out_g)
-                    asset["native_labels"] = True
-                    asset["provider"] = f"v50_{src_g}"
-                    print(f"  [V5.0-GSAP Dark Graph OK beat {bid}] {dg.get('title')}")
-            if not asset["local_video"]:
+            # V7.2: Bespoke non-repeating SVG+GSAP chart/comparison FIRST (NEVER repeat the same Manim circle!)
+            l_hint = _v72_anim_layouts[(_v72_anim_idx + 1) % len(_v72_anim_layouts)]
+            _v72_anim_idx += 1
+            ok_da, src_da = render_custom_gsap_explainer(beat, topic, out_g, mood=mood, duration_sec=8.0, layout_hint=l_hint)
+            if not ok_da:
                 ok_da, src_da = render_manim_beat(beat, topic, out_g, mood=mood, duration_sec=8.0)
-                if not ok_da:
-                    ok_da, src_da = render_custom_gsap_explainer(beat, topic, out_g, mood=mood, duration_sec=6.0)
-                if ok_da and out_g.is_file():
-                    asset["local_video"] = str(out_g)
-                    asset["native_labels"] = True
-                    asset["provider"] = src_da
-                    print(f"  [V5.0-CustomAnimData OK beat {bid}] {src_da}")
+            if ok_da and out_g.is_file():
+                asset["local_video"] = str(out_g)
+                asset["native_labels"] = True
+                asset["provider"] = src_da
+                print(f"  [V7.2-CustomData OK beat {bid}] {src_da}", flush=True)
+            else:
+                _make_concrete_doc_visual(media_dir / f"beat_{bid:02d}_dg.jpg", out_g, "v72_dg_fallback")
 
         elif vneed == "mechanism_diagram":
             out_m = media_dir / f"beat_{bid:02d}_anim_mech.mp4"
-            ok_m, src_m = render_manim_beat(beat, topic, out_m, mood=mood, duration_sec=8.0)
+            l_hint = _v72_anim_layouts[_v72_anim_idx % len(_v72_anim_layouts)]
+            _v72_anim_idx += 1
+            ok_m, src_m = render_custom_gsap_explainer(beat, topic, out_m, mood=mood, duration_sec=8.0, layout_hint=l_hint)
             if not ok_m:
-                ok_m, src_m = render_custom_gsap_explainer(beat, topic, out_m, mood=mood, duration_sec=6.0)
+                ok_m, src_m = render_manim_beat(beat, topic, out_m, mood=mood, duration_sec=8.0)
             if ok_m and out_m.is_file():
                 asset["local_video"] = str(out_m)
                 asset["native_labels"] = True
                 asset["provider"] = src_m
-                print(f"  [V5.0-CustomAnimMechanism OK beat {bid}] {src_m}")
+                print(f"  [V7.2-CustomMechanism OK beat {bid}] {src_m}", flush=True)
+            else:
+                _make_concrete_doc_visual(media_dir / f"beat_{bid:02d}_md.jpg", out_m, "v72_md_fallback")
 
         elif vneed == "geo_map":
             m_from = str(beat.get("map_from") or (factsheet.get("places_involved") or ["INDIA"])[0])

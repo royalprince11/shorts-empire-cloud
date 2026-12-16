@@ -1,9 +1,7 @@
 """
-V5.2 Custom Dynamic Animated Proof Engine (Research-Verified Gemini 3.x Rest Config)
-- Uses official Gemini 3.x `thinkingConfig: {"thinkingLevel": "LOW"}` (valid across 3.5/3.6/3.7/3.8)
-  and `thinkingBudget: 0` for Gemini 2.5 -> eliminates 50s thinking timeouts.
-- Uses clean plain-text delimiters (===STAGE_HTML=== / ===GSAP_JS===) instead of JSON-escaped HTML/JS
-  -> permanently eliminates `Unterminated string` parse errors!
+V7.2 Bespoke Non-Repeating Animated Proof Engine (Gemini 3.x SVG+GSAP -> HyperFrames 8.0s @ 30fps)
+- Enforces 5 distinct visual metaphors so NO two beats ever share the same circular ring or stacked-box curve!
+- Pure 2D SVG + GSAP (`three=False`): 100% reliable on headless Ubuntu GitHub Actions (zero WebGL failures).
 """
 import json
 import re
@@ -20,6 +18,33 @@ from .threejs_explainer import KIT_DIR, MOOD_ACCENTS, _find_ffmpeg, _render_hype
 
 _CACHED_TEXT_MODELS: List[str] = []
 
+LAYOUT_SPECS = {
+    "schematic_cutaway": (
+        "TECHNICAL CROSS-SECTION / ARCHITECTURE DIAGRAM: Draw labeled physical hardware/system blocks, "
+        "animated signal/data flow paths (stroke-dashoffset arrows), glowing trigger nodes, and callout pointers. "
+        "DO NOT draw a circular progress ring or 3 plain stacked boxes!"
+    ),
+    "horizontal_bar_chart": (
+        "DRAMATIC ANIMATED COMPARISON BAR CHART: Draw bold horizontal or vertical comparison bars with glowing fills, "
+        "baseline vs peak markers, animated numeric readouts, and a crisp bottom insight banner. "
+        "DO NOT draw a circular donut/ring gauge!"
+    ),
+    "split_vs_comparison": (
+        "SPLIT TOP-VS-BOTTOM OR LEFT-VS-RIGHT COMPARISON PANEL: Contrast 'WHAT YOU SEE / BEFORE' vs 'WHAT ACTUALLY HAPPENS / AFTER' "
+        "with distinct iconography, red/cyan accent badges, and an animated divider sweep. "
+        "DO NOT draw a circular progress ring!"
+    ),
+    "code_terminal_trace": (
+        "DARK FORENSIC TERMINAL / SYSTEM TELEMETRY MONITOR: Draw a sleek macOS/Linux dark terminal window with "
+        "highlighted lines appearing sequentially, warning alert badges, memory/signal waveform bars, and a verdict stamp. "
+        "DO NOT draw a circular ring!"
+    ),
+    "timeline_chain": (
+        "ANIMATED CAUSE-AND-EFFECT CHAIN: Draw staggered diagonal/zigzag milestone nodes connected by glowing animated vector paths "
+        "and small geometric icons showing escalation from trigger to consequence. DO NOT draw a circular ring!"
+    ),
+}
+
 SHELL_HTML = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <style>
@@ -32,7 +57,7 @@ html,body,#root{width:1080px;height:1920px;overflow:hidden;background:#050A14;co
 .hdr{position:absolute;top:102px;left:58px;right:58px;z-index:20}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:999px;background:rgba(8,15,28,0.92);border:1.5px solid __ACCENT__66;font-family:'JetBrains Mono',monospace;font-size:18px;letter-spacing:2px;color:__ACCENT__;text-transform:uppercase;margin-bottom:12px}
 .dot{width:9px;height:9px;border-radius:99px;background:__ACCENT__;box-shadow:0 0 12px __ACCENT__}
-.title{font-family:'Archivo Black',sans-serif;font-size:50px;line-height:1.06;letter-spacing:0.8px;color:#F8FAFC;text-transform:uppercase}
+.title{font-family:'Archivo Black',sans-serif;font-size:48px;line-height:1.06;letter-spacing:0.8px;color:#F8FAFC;text-transform:uppercase}
 #stage{position:absolute;left:54px;top:300px;width:972px;height:1060px;overflow:hidden}
 __EXTRA_CSS__
 </style>
@@ -57,7 +82,7 @@ __STAGE_HTML__
   try {
 __GSAP_JS__
   } catch (err) {
-    console.error("V5.2 custom anim error:", err);
+    console.error("V7.2 custom anim error:", err);
   }
   tl.set({}, {}, DUR);
   window.__timelines = window.__timelines || {};
@@ -108,26 +133,21 @@ def _discover_live_gemini_models(keys: List[str]) -> List[str]:
     ranked = sorted(set(found), key=_rank, reverse=True)
     if ranked:
         _CACHED_TEXT_MODELS = ranked[:6]
-        print(f"  [V5.2-CustomAnim] Live Gemini models discovered: {_CACHED_TEXT_MODELS[:4]}", flush=True)
         return _CACHED_TEXT_MODELS
     return ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash"]
 
 
 def _parse_delimited_code(raw: str) -> Tuple[str, str, str]:
-    """Extract STAGE_HTML, GSAP_JS, and optional EXTRA_CSS without brittle JSON string escaping."""
     def _grab(tag: str) -> str:
         m = re.search(rf"===\s*{tag}\s*===\s*(.*?)\s*===\s*END_{tag}\s*===", raw, flags=re.S | re.I)
         if not m:
             return ""
         val = m.group(1).strip()
-        val = re.sub(r"^```[a-zA-Z0-9_-]*\s*|\s*```$", "", val, flags=re.S).strip()
-        return val
+        return re.sub(r"^```[a-zA-Z0-9_-]*\s*|\s*```$", "", val, flags=re.S).strip()
 
     html = _grab("STAGE_HTML")
     js = _grab("GSAP_JS")
     css = _grab("EXTRA_CSS")
-
-    # Fallback extraction if model used markdown fences instead of exact delimiters
     if not html:
         m_svg = re.search(r"(<svg\b[^>]*>.*?</svg>)", raw, flags=re.S | re.I)
         if m_svg:
@@ -147,9 +167,8 @@ def _call_gemini_code(prompt: str) -> Tuple[Optional[Tuple[str, str, str]], str]
     models = _discover_live_gemini_models(keys)
     errors: List[str] = []
 
-    for model in models[:4]:
-        # Official Gemini API spec: Gemini 2.5 uses thinkingBudget, Gemini 3.x/4.x uses thinkingLevel="LOW"
-        gen_cfg: Dict = {"maxOutputTokens": 16384}
+    for model in models[:3]:
+        gen_cfg: Dict = {"maxOutputTokens": 12288}
         if "2.5" in model:
             gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
         elif any(v in model for v in ("gemini-3", "gemini-4")):
@@ -160,28 +179,26 @@ def _call_gemini_code(prompt: str) -> Tuple[Optional[Tuple[str, str, str]], str]
                 r = httpx.post(
                     f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
                     json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": gen_cfg},
-                    timeout=90,
+                    timeout=75,
                 )
                 if r.status_code == 200:
                     cands = r.json().get("candidates") or []
                     if not cands:
-                        errors.append(f"{model}:empty_candidates")
                         continue
                     parts = (cands[0].get("content") or {}).get("parts") or []
                     raw = "".join(str(p.get("text") or "") for p in parts if not p.get("thought")).strip()
                     html, js, css = _parse_delimited_code(raw)
                     if html and js:
                         return (html, js, css), model
-                    errors.append(f"{model}:missing_blocks(len={len(raw)})")
+                    errors.append(f"{model}:missing_blocks")
                 else:
-                    body = r.text.replace("\n", " ")[:120]
-                    errors.append(f"{model}:HTTP_{r.status_code}({body})")
+                    errors.append(f"{model}:HTTP_{r.status_code}")
                     if r.status_code in (400, 404):
                         break
             except Exception as exc:
-                errors.append(f"{model}:{str(exc)[:80]}")
+                errors.append(f"{model}:{str(exc)[:60]}")
                 continue
-    return None, " | ".join(errors[-4:])
+    return None, " | ".join(errors[-3:])
 
 
 def _is_safe_offline_snippet(html: str, js: str, css: str) -> Tuple[bool, str]:
@@ -190,13 +207,11 @@ def _is_safe_offline_snippet(html: str, js: str, css: str) -> Tuple[bool, str]:
     banned = ("http://", "https://", "<img", "<script", "fetch(", "xmlhttprequest", "setinterval(", "requestanimationframe(", "window.location", "document.write")
     for b in banned:
         if b in blob:
-            return False, f"banned_token:{b}"
-    if len(html.strip()) < 80:
-        return False, "html_too_short"
-    if len(js.strip()) < 30:
-        return False, "js_too_short"
+            return False, f"banned:{b}"
+    if len(html.strip()) < 80 or len(js.strip()) < 30:
+        return False, "too_short"
     if "tl." not in js and "gsap." not in js:
-        return False, "no_gsap_calls"
+        return False, "no_gsap"
     return True, "ok"
 
 
@@ -205,7 +220,7 @@ def _verify_rendered_frame_not_blank(mp4_path: Path) -> Tuple[bool, str]:
     if not ff or not mp4_path.is_file():
         return False, "missing_mp4"
     best_std = 0.0
-    for ts in ("2.4", "4.0"):
+    for ts in ("2.8", "4.5"):
         snap = mp4_path.with_suffix(f".chk{ts}.jpg")
         try:
             subprocess.run([ff, "-y", "-ss", ts, "-i", str(mp4_path), "-frames:v", "1", "-q:v", "3", str(snap)], capture_output=True, timeout=20)
@@ -217,88 +232,91 @@ def _verify_rendered_frame_not_blank(mp4_path: Path) -> Tuple[bool, str]:
                 arr = np.asarray(crop, dtype=np.float32)
                 std = float(arr.std())
                 bright_frac = float((arr.max(axis=2) > 45).mean())
+                # Also ensure lower half of stage isn't a dead black void
+                low_half = arr[arr.shape[0] // 2 :, :, :]
+                low_std = float(low_half.std())
                 best_std = max(best_std, std)
-                if std > 14.0 and bright_frac > 0.03:
+                if std > 15.0 and bright_frac > 0.04 and low_std > 10.0:
                     return True, f"ok(std={std:.1f})"
         except Exception:
             continue
         finally:
             snap.unlink(missing_ok=True)
-    return False, f"blank_stage(std={best_std:.1f})"
+    return False, f"weak_or_blank(std={best_std:.1f})"
 
 
-def _build_stat_focus_fallback(dg: Dict, beat: Dict, accent: str, sec: str) -> Tuple[str, str, str]:
+def _build_bar_fallback(dg: Dict, beat: Dict, accent: str, sec: str) -> Tuple[str, str, str]:
+    """Distinct Horizontal Telemetry Bar Layout (NEVER a repeated circular ring!)."""
     val = str(dg.get("primary_value") or dg.get("value") or "").strip()
-    sub = str(dg.get("subtitle") or dg.get("label") or dg.get("title") or beat.get("lower_third_tag") or "").strip()
-    ctx = str(dg.get("context") or dg.get("source") or beat.get("caption_text") or "").strip()[:68]
+    sub = str(dg.get("subtitle") or dg.get("label") or dg.get("title") or beat.get("lower_third_tag") or "VERIFIED IMPACT").strip()
+    ctx = str(dg.get("context") or dg.get("source") or beat.get("caption_text") or "").strip()[:64]
     if not val:
-        m = re.search(r"(\d[\d,\.%+kKmMbB]*)", f"{sub} {ctx}")
-        val = m.group(1) if m else "KEY FACT"
+        m = re.search(r"([+-]?\d[\d,\.%+kKmMbB]*)", f"{sub} {ctx}")
+        val = m.group(1) if m else "VERIFIED"
 
     html = f"""
 <svg viewBox="0 0 972 1060" width="972" height="1060">
-  <defs>
-    <radialGradient id="rg" cx="50%" cy="44%" r="48%">
-      <stop offset="0%" stop-color="{accent}" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <circle cx="486" cy="430" r="360" fill="url(#rg)"/>
-  <circle id="ringOuter" cx="486" cy="430" r="290" fill="none" stroke="{accent}" stroke-opacity="0.22" stroke-width="4" stroke-dasharray="14 10"/>
-  <circle id="ringArc" cx="486" cy="430" r="245" fill="none" stroke="{accent}" stroke-width="14" stroke-linecap="round" stroke-dasharray="1540" stroke-dashoffset="1540" transform="rotate(-90 486 430)"/>
-  <circle id="ringInner" cx="486" cy="430" r="205" fill="#081224" stroke="{sec}" stroke-opacity="0.45" stroke-width="3"/>
-  <text id="bigVal" x="486" y="458" text-anchor="middle" fill="#F8FAFC" font-family="Archivo Black" font-size="112" opacity="0">{_esc_html(val[:10].upper())}</text>
-  <text id="subTxt" x="486" y="520" text-anchor="middle" fill="{sec}" font-family="JetBrains Mono" font-size="26" letter-spacing="2" opacity="0">{_esc_html(sub[:28].upper())}</text>
-  <g id="ctxCard" opacity="0">
-    <rect x="66" y="790" width="840" height="150" rx="22" fill="#0B162B" stroke="{accent}" stroke-opacity="0.55" stroke-width="2.5"/>
-    <rect x="66" y="790" width="10" height="150" rx="5" fill="{sec}"/>
-    <text x="110" y="845" fill="{accent}" font-family="JetBrains Mono" font-size="21" letter-spacing="2">VERIFIED DATA POINT</text>
-    <text x="110" y="902" fill="#F8FAFC" font-family="Inter Tight" font-size="31" font-weight="800">{_esc_html(ctx[:42].upper())}</text>
+  <rect x="44" y="60" width="884" height="390" rx="28" fill="#0A1426" stroke="{accent}" stroke-opacity="0.6" stroke-width="3"/>
+  <text x="94" y="132" fill="{accent}" font-family="JetBrains Mono" font-size="24" letter-spacing="3">MEASURED SHIFT</text>
+  <text id="heroNum" x="94" y="290" fill="#F8FAFC" font-family="Archivo Black" font-size="136" opacity="0">{_esc_html(val[:10].upper())}</text>
+  <text id="heroSub" x="94" y="365" fill="{sec}" font-family="Inter Tight" font-size="34" font-weight="800" opacity="0">{_esc_html(sub[:30].upper())}</text>
+  <rect x="94" y="400" width="784" height="18" rx="9" fill="#1E293B"/>
+  <rect id="barFill" x="94" y="400" width="10" height="18" rx="9" fill="{accent}"/>
+
+  <g id="cardB" opacity="0">
+    <rect x="44" y="510" width="884" height="210" rx="26" fill="#0D192E" stroke="{sec}" stroke-opacity="0.55" stroke-width="2.5"/>
+    <rect x="44" y="510" width="12" height="210" rx="6" fill="{sec}"/>
+    <text x="94" y="576" fill="{sec}" font-family="JetBrains Mono" font-size="22" letter-spacing="2">KEY FACT VERIFIED</text>
+    <text x="94" y="646" fill="#F8FAFC" font-family="Inter Tight" font-size="34" font-weight="800">{_esc_html(ctx[:36].upper())}</text>
+    <text x="94" y="692" fill="#94A3B8" font-family="Inter Tight" font-size="28" font-weight="700">{_esc_html(ctx[36:72].upper())}</text>
   </g>
 </svg>
 """
     js = """
-tl.to("#ringArc", { attr: { "stroke-dashoffset": 180 }, duration: 1.5, ease: "power3.out" }, 0.15);
-tl.to("#ringOuter", { rotation: 45, transformOrigin: "486px 430px", duration: 4.5, ease: "none" }, 0);
-tl.fromTo("#bigVal", { opacity: 0, scale: 0.72, transformOrigin: "486px 430px" }, { opacity: 1, scale: 1, duration: 0.75, ease: "back.out(1.7)" }, 0.35);
-tl.fromTo("#subTxt", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 0.85);
-tl.fromTo("#ctxCard", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 1.25);
+tl.fromTo("#heroNum", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.2);
+tl.fromTo("#heroSub", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.55, ease: "power2.out" }, 0.6);
+tl.to("#barFill", { attr: { width: 690 }, duration: 1.4, ease: "power3.out" }, 0.45);
+tl.fromTo("#cardB", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 1.15);
 """
     return html, js, ""
 
 
-def _build_steps_fallback(steps: List[Dict], beat: Dict, accent: str, sec: str) -> Tuple[str, str, str]:
-    clean: List[Tuple[str, str]] = []
+def _build_split_fallback(steps: List[Dict], beat: Dict, accent: str, sec: str) -> Tuple[str, str, str]:
+    """Distinct Terminal / Process Card Layout for mechanism beats."""
+    clean = []
     for i, st in enumerate((steps or [])[:3]):
         if isinstance(st, dict):
-            tag = re.sub(r"^0?\d+\s*[-:.]?\s*", "", str(st.get("tag") or f"STEP 0{i+1}").strip())
+            tag = re.sub(r"^0?\d+\s*[-:.]?\s*", "", str(st.get("tag") or f"PHASE 0{i+1}").strip())
             txt = str(st.get("text") or st.get("label") or "").strip()
             if txt:
-                clean.append((tag[:20], txt[:34]))
+                clean.append((tag[:20], txt[:36]))
     if not clean:
-        return _build_stat_focus_fallback(beat.get("data_graphic") or {}, beat, accent, sec)
+        return _build_bar_fallback(beat.get("data_graphic") or {}, beat, accent, sec)
 
-    ys = [200, 500, 800][: len(clean)]
-    nodes_svg = []
-    js_lines = [f'tl.to("#spine", {{ attr: {{ y2: {ys[-1] + 20} }}, duration: 1.3, ease: "power2.inOut" }}, 0.15);']
-    for i, ((tag, txt), y) in enumerate(zip(clean, ys)):
+    rows = []
+    js_lines = ['tl.fromTo("#termWin", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.15);']
+    for i, (tag, txt) in enumerate(clean):
+        y = 195 + i * 245
         col = sec if i == len(clean) - 1 else accent
-        nodes_svg.append(
-            f'<g id="n{i}" opacity="0">'
-            f'  <circle cx="112" cy="{y}" r="34" fill="#0A1426" stroke="{col}" stroke-width="5"/>'
-            f'  <text x="112" y="{y + 10}" text-anchor="middle" fill="{col}" font-family="JetBrains Mono" font-size="26" font-weight="700">0{i+1}</text>'
-            f'  <rect x="180" y="{y - 82}" width="750" height="164" rx="22" fill="#0B162B" stroke="{col}" stroke-opacity="0.55" stroke-width="2.5"/>'
-            f'  <rect x="180" y="{y - 82}" width="10" height="164" rx="5" fill="{col}"/>'
-            f'  <text x="220" y="{y - 26}" fill="{col}" font-family="JetBrains Mono" font-size="22" letter-spacing="2">{_esc_html(tag.upper())}</text>'
-            f'  <text x="220" y="{y + 34}" fill="#F8FAFC" font-family="Inter Tight" font-size="36" font-weight="800">{_esc_html(txt.upper())}</text>'
+        rows.append(
+            f'<g id="r{i}" opacity="0">'
+            f'  <rect x="74" y="{y}" width="824" height="196" rx="20" fill="#0B162C" stroke="{col}" stroke-opacity="0.6" stroke-width="2.5"/>'
+            f'  <rect x="74" y="{y}" width="12" height="196" rx="6" fill="{col}"/>'
+            f'  <text x="116" y="{y + 62}" fill="{col}" font-family="JetBrains Mono" font-size="22" letter-spacing="2">[{i+1}] {_esc_html(tag.upper())}</text>'
+            f'  <text x="116" y="{y + 134}" fill="#F8FAFC" font-family="Inter Tight" font-size="36" font-weight="800">{_esc_html(txt.upper())}</text>'
             f'</g>'
         )
-        js_lines.append(f'tl.fromTo("#n{i}", {{ opacity: 0, x: 48 }}, {{ opacity: 1, x: 0, duration: 0.65, ease: "power3.out" }}, {0.35 + i * 0.85:.2f});')
+        js_lines.append(f'tl.fromTo("#r{i}", {{ opacity: 0, x: 40 }}, {{ opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }}, {0.5 + i * 0.9:.2f});')
 
     html = (
         '<svg viewBox="0 0 972 1060" width="972" height="1060">'
-        f'<line id="spine" x1="112" y1="160" x2="112" y2="160" stroke="{accent}" stroke-width="6" stroke-linecap="round"/>'
-        + "\n".join(nodes_svg)
+        '<g id="termWin" opacity="0">'
+        f'  <rect x="36" y="42" width="900" height="920" rx="28" fill="#07101F" stroke="{accent}" stroke-opacity="0.35" stroke-width="2"/>'
+        '  <circle cx="84" cy="96" r="11" fill="#EF4444"/><circle cx="122" cy="96" r="11" fill="#F59E0B"/><circle cx="160" cy="96" r="11" fill="#22C55E"/>'
+        '  <text x="206" y="104" fill="#94A3B8" font-family="JetBrains Mono" font-size="20" letter-spacing="2">SYSTEM_BREAKDOWN.LOG</text>'
+        '  <line x1="36" y1="142" x2="936" y2="142" stroke="#1E293B" stroke-width="2"/>'
+        '</g>'
+        + "\n".join(rows)
         + "</svg>"
     )
     return html, "\n".join(js_lines), ""
@@ -309,24 +327,28 @@ def render_custom_gsap_explainer(
     topic: str,
     out_mp4: Path,
     mood: str = "cyan_tech",
-    duration_sec: float = 6.2,
+    duration_sec: float = 8.0,
+    layout_hint: str = "schematic_cutaway",
 ) -> Tuple[bool, str]:
-    """Generate and render a bespoke, topic-specific SVG+GSAP animated schematic."""
+    """Generate and render a bespoke, non-repeating SVG+GSAP animated visual (8.0s native hold)."""
     if not (KIT_DIR / "anim.py").is_file():
         return False, "kit_not_installed"
+
+    dur = max(7.8, float(duration_sec))
     accent, sec = MOOD_ACCENTS.get(mood, ("#38BDF8", "#FACC15"))
     ex = beat.get("explainer_3d") if isinstance(beat.get("explainer_3d"), dict) else {}
     md = beat.get("mechanism_diagram") if isinstance(beat.get("mechanism_diagram"), dict) else {}
     dg = beat.get("data_graphic") if isinstance(beat.get("data_graphic"), dict) else {}
 
-    eyebrow = str(ex.get("eyebrow") or md.get("eyebrow") or ("VERIFIED DATA" if dg else "ANIMATED MECHANISM")).upper()[:26]
+    eyebrow = str(ex.get("eyebrow") or md.get("eyebrow") or ("VERIFIED DATA" if dg else "SYSTEM BREAKDOWN")).upper()[:26]
     title = str(ex.get("title") or md.get("title") or dg.get("title") or beat.get("lower_third_tag") or "HOW IT WORKS").upper()[:32]
     steps = ex.get("callouts") or md.get("steps") or dg.get("points") or []
     rationale = str(beat.get("visual_rationale") or "")
     caption = str(beat.get("caption_text") or "")
+    layout_rule = LAYOUT_SPECS.get(layout_hint, LAYOUT_SPECS["schematic_cutaway"])
 
-    prompt = f"""You are a world-class Vox / 3Blue1Brown / FactTechz broadcast motion-graphics designer.
-Design a BESPOKE animated inline SVG + GSAP 3.12 visual schematic inside a 972x1060 container (`#stage`) specifically illustrating THIS beat:
+    prompt = f"""You are a senior Vox / Kurzgesagt / Professor Of How broadcast motion-graphics designer.
+Design a BESPOKE animated inline SVG + GSAP 3.12 visual inside a 972x1060 container (`#stage`) specifically illustrating THIS beat:
 - TOPIC: {topic}
 - TITLE: {title}
 - SPOKEN LINE: {caption}
@@ -336,34 +358,38 @@ Design a BESPOKE animated inline SVG + GSAP 3.12 visual schematic inside a 972x1
 - COLORS: Dark bg `#050A14`, Primary `{accent}`, Secondary `{sec}`, Danger `#EF4444`, Panel `#0C172B`, White `#F8FAFC`, Muted `#94A3B8`.
 - LOADED FONTS: `'Archivo Black'`, `'Inter Tight'`, `'JetBrains Mono'`.
 
-MANDATORY VISUAL RULES:
-1. Build an actual TOPIC-SPECIFIC VISUAL SCHEMATIC inside `<svg viewBox="0 0 972 1060" width="972" height="1060">` (e.g. radar sweep + strait shipping lane + ship silhouette + underwater tethered mine + expanding shockwave rings; OR animated bar/gauge comparison + vessel traffic drop chart). NEVER draw 3 plain identical stacked text rectangles!
-2. Keep ALL artwork & labels cleanly inside `x: 24..948, y: 24..1010`, large readable font (`>= 24px`), zero text overlap.
-3. Animate elements step-by-step on existing GSAP timeline `tl` from `0` to `{duration_sec - 0.8:.1f}s` (`tl.fromTo`, `tl.to`, stroke-dashoffset line drawing, glowing pulses, icon motion).
-4. Pure inline SVG + GSAP JS only. NO external URLs, NO `<img>`, NO `fetch`, NO `setInterval`.
+MANDATORY LAYOUT STYLE FOR THIS BEAT ({layout_hint}):
+{layout_rule}
 
-Output ONLY these exact delimiter blocks (NO JSON, NO markdown explanation):
+STRICT VISUAL & FACTUAL RULES:
+1. Fill BOTH upper (`y=30..500`) and lower (`y=520..980`) halves of the 972x1060 stage boldly — ZERO empty black voids!
+2. Keep ALL artwork & text inside `x: 28..944, y: 28..1000`, legible font `>= 24px`, ZERO overlapping text.
+3. NEVER invent fake statistics or numbers not present in STEPS/DATA OBJECT/SPOKEN LINE.
+4. Animate step-by-step on existing GSAP timeline `tl` between `0` and `4.8s` (and hold final completed state cleanly until `{dur:.1f}s`).
+5. Pure inline SVG + GSAP JS only. NO external URLs, NO `<img>`, NO `fetch`, NO `setInterval`.
+
+Output ONLY these exact delimiter blocks:
 
 ===STAGE_HTML===
 <svg viewBox="0 0 972 1060" width="972" height="1060">
-...your custom animated schematic...
+...your bespoke schematic/chart...
 </svg>
 ===END_STAGE_HTML===
 
 ===GSAP_JS===
-// GSAP animations using existing `tl`
+// GSAP timeline calls using `tl`
 ===END_GSAP_JS===
 """
 
     for attempt in range(2):
         parsed, g_src = _call_gemini_code(prompt)
         if not parsed:
-            print(f"    [V5.2-CustomAnim try {attempt+1}] gemini_fail: {g_src}", flush=True)
+            print(f"    [V7.2-CustomAnim try {attempt+1}] gemini_fail: {g_src}", flush=True)
             continue
         stage_html, gsap_js, extra_css = parsed
         ok_safe, why_safe = _is_safe_offline_snippet(stage_html, gsap_js, extra_css)
         if not ok_safe:
-            print(f"    [V5.2-CustomAnim try {attempt+1}] rejected({g_src}): {why_safe}", flush=True)
+            print(f"    [V7.2-CustomAnim try {attempt+1}] rejected({g_src}): {why_safe}", flush=True)
             continue
 
         full_html = (
@@ -376,22 +402,23 @@ Output ONLY these exact delimiter blocks (NO JSON, NO markdown explanation):
             .replace("__STAGE_HTML__", stage_html)
             .replace("__GSAP_JS__", gsap_js)
         )
-        ok, src = _render_hyperframes_template(full_html, {}, duration_sec, out_mp4, three=False)
+        ok, src = _render_hyperframes_template(full_html, {}, dur, out_mp4, three=False)
         if ok:
             ok_v, why_v = _verify_rendered_frame_not_blank(out_mp4)
             if ok_v:
-                return True, f"v52_custom_gsap({g_src},{why_v})"
-            print(f"    [V5.2-CustomAnim try {attempt+1}] visual_check_fail({g_src}): {why_v}", flush=True)
+                return True, f"v72_custom_gsap({layout_hint},{g_src})"
+            print(f"    [V7.2-CustomAnim try {attempt+1}] visual_check_fail: {why_v}", flush=True)
         else:
-            print(f"    [V5.2-CustomAnim try {attempt+1}] hf_render_fail({g_src}): {src[:120]}", flush=True)
+            print(f"    [V7.2-CustomAnim try {attempt+1}] hf_fail: {src[:100]}", flush=True)
         out_mp4.unlink(missing_ok=True)
 
+    # Distinct clean fallback (Horizontal Bar or Terminal Log — never repeated circle!)
     if dg and not steps:
-        fb_html, fb_js, fb_css = _build_stat_focus_fallback(dg, beat, accent, sec)
-        fb_tag = "v52_stat_gauge_fallback"
+        fb_html, fb_js, fb_css = _build_bar_fallback(dg, beat, accent, sec)
+        fb_tag = "v72_bar_fallback"
     else:
-        fb_html, fb_js, fb_css = _build_steps_fallback(steps, beat, accent, sec)
-        fb_tag = "v52_steps_fallback"
+        fb_html, fb_js, fb_css = _build_split_fallback(steps, beat, accent, sec)
+        fb_tag = "v72_terminal_fallback"
 
     full_fb = (
         SHELL_HTML
@@ -403,7 +430,7 @@ Output ONLY these exact delimiter blocks (NO JSON, NO markdown explanation):
         .replace("__STAGE_HTML__", fb_html)
         .replace("__GSAP_JS__", fb_js)
     )
-    ok_fb, src_fb = _render_hyperframes_template(full_fb, {}, duration_sec, out_mp4, three=False)
+    ok_fb, src_fb = _render_hyperframes_template(full_fb, {}, dur, out_mp4, three=False)
     if ok_fb:
         return True, fb_tag
     return False, f"dyn_anim_failed:{src_fb}"

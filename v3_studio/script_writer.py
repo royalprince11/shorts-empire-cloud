@@ -290,30 +290,33 @@ def write_v3_script(factsheet: Dict, mode: str = 'balanced') -> Dict:
     )
 
     story_craft = (
-        "\n\nSTORYTELLING & RETENTION MANDATE (V7.0 — TRUE FACTTECHZ MYSTERY + PROFESSOR OF HOW PHYSICS):\n"
-        "- HARD BAN ON BORING NEWS-BULLETIN PHRASES: NEVER write 'X ki report ke mutabiq', 'ka claim hai', 'kharij kar diya', 'khatra mandra raha hai', or 'aaiye jaante hain'! Write like a gripping YouTube documentary storyteller, NOT a TV news anchor.\n"
-        "- STRUCTURE AN ADDICTIVE 10-BEAT FAST-CUT MINI-DOCUMENTARY (145 to 175 Hinglish words, ~44-50s, rapid 3.5-4.5s visual rhythm):\n"
-        "    * Beat 1 (FACTTECHZ SHOCK HOOK + PERSONAL STAKES): Open with a shocking physical paradox or direct impact on the viewer's wallet/life (e.g., 'Sirf 33 km chaudi ek samundari gali — aur paani ke neeche phata ek metal bomb aapke petrol ka daam raato-raat double kar sakta hai!').\n"
-        "    * Beat 2 (STAKES & REAL-WORLD SCALE): Instantly establish WHY this matters globally using 1 verified headline/number.\n"
-        "    * Beat 3 (GEOGRAPHY / SETTING): If locations are involved, zoom straight onto the real 3D world map (`geo_map`).\n"
-        "    * Beat 4-6 (PROFESSOR OF HOW PHYSICAL 'HOW' BREAKDOWN): Explain the actual physical science, engineering, or hidden chain reaction step-by-step — what literally happens inside the machine, under the water, or inside the system! NEVER fill these beats with diplomatic statements!\n"
-        "    * Beat 7 (UNDENIABLE VERIFIED NUMBER): Drop the 1 biggest verified metric (`data_graphic`, strictly from verified factsheet).\n"
-        "    * Beat 8-9 (THE COUNTER-INTUITIVE TWIST & REAL CONSEQUENCE): Reveal the shocking hidden catch that 99% people miss.\n"
-        "    * Beat 10 (MIC-DROP PAYOFF): 1 sharp, unforgettable closing line.\n"
+        "\n\nSTORYTELLING, FACT-LOCK & VISUAL VARIETY MANDATE (V7.2 — FACTTECHZ + PROFESSOR OF HOW):\n"
+        "- HARD BAN ON BORING NEWS-BULLETIN PHRASES: NEVER write 'X ki report ke mutabiq', 'ka claim hai', 'kharij kar diya', 'khatra mandra raha hai', or 'aaiye jaante hain'!\n"
+        "- STRICT SINGLE-FACT CONSISTENCY & ZERO REPETITION:\n"
+        "    * NEVER contradict numbers across beats (e.g., NEVER say 283 in Beat 2 and 286 in Beat 5 — lock ONE verified figure per metric!).\n"
+        "    * NEVER repeat the same sentence, warning, or call-to-action twice! Every beat MUST advance the story with brand-new information.\n"
+        "- BUILD A TIGHT 8-TO-10 BEAT FAST-CUT MINI-DOCUMENTARY (145 to 172 Hinglish words, ~42-48s):\n"
+        "    * Beat 1 (SHOCK HOOK + REAL-WORLD STAKES): Open with a dramatic paradox or personal impact on the viewer's life/money/safety.\n"
+        "    * Beat 2 (VERIFIED SCALE): Prove why it's huge using 1 concrete real-world fact.\n"
+        "    * Beat 3-5 (PROFESSOR OF HOW PHYSICAL 'HOW' BREAKDOWN): Explain the actual underlying engineering, biology, physics, or system mechanism step-by-step.\n"
+        "    * Beat 6 (UNDENIABLE VERIFIED DATA): Drop ONLY ONE `data_graphic` beat in the entire Short (never two!).\n"
+        "    * Beat 7-8 (TWIST + REAL-WORLD IMPACT): Reveal the surprising catch or consequence.\n"
+        "    * Beat 9-10 (SHARP MIC-DROP PAYOFF): 1 unforgettable closing thought (NO repetitive 'update karo' filler!).\n"
         "- STRICT PHONETIC TTS & ROMAN CAPTION LOCK:\n"
         "    * `caption_text`: 100% Roman Hinglish ASCII (ZERO Devanagari characters).\n"
-        "    * `tts_devanagari`: 100% pure Devanagari with accurate Indian English phonetics (write 'नेवल' NOT 'नवल', 'आई आर जी सी' NOT 'IRGC', 'सेंटकॉम' NOT 'CENTCOM', 'स्ट्रेट' NOT 'Strait', 'ए आई एस' NOT 'AIS').\n"
-        "- INCLUDE top-level `visual_style_bible`: 1 sentence locking a unified high-budget Unreal Engine 5 / Professor Of How 3D cutaway aesthetic across every 3D beat."
+        "    * `tts_devanagari`: 100% pure Devanagari — phonetically transliterate ALL English words & brands (e.g. 'एप्पल', 'सैमसंग', 'नेवल', 'लैब', 'कोड').\n"
+        "- INCLUDE top-level `visual_style_bible`: 1 sentence locking a unified high-contrast documentary photography + photorealistic engineering cutaway look across the Short."
     )
     mode_directive = story_craft
     if mode == "explainer3d":
         mode_directive += (
-            "\n\nV7.0 VISUAL PACING LOCK (ZERO 22-SECOND POWERPOINT SLIDES!):\n"
-            "- NEVER put two text/diagram/quote slides back-to-back! Always alternate with cinematic 3D cutaway/action visuals:\n"
-            "    * 7 beats as `hero_3d` (`3d_cinematic_scene`) with concrete physical 3D cutaways (ship hull cross-section, underwater shockwave, radar room, turbine/engine internals — NEVER abstract hooded figures or fake AI maps!).\n"
-            "    * 1 beat as `geo_map` when IS_GEOGRAPHIC=True (strictly real Three.js 3D Map — NEVER ask image AI to draw maps!).\n"
-            "    * 1 beat as `data_graphic` (strictly 1 verified stat from factsheet) + 1 beat as `mechanism_diagram` (3 ultra-short physical steps, max 28 chars each).\n"
-            "    * NEVER use `editorial_quote` for more than 1 short punchy beat — keep visual momentum relentless!"
+            "\n\nV7.2 ANTI-CLONE & REAL-PHOTO VISUAL MIX (ZERO REPEATED TEMPLATES, ZERO RUBBISH 3D CLIPART!):\n"
+            "- NEVER use more than 1 `data_graphic` beat and NEVER more than 1 `mechanism_diagram` beat in the entire Short! (Zero repeated rings/charts!)\n"
+            "- USE THIS EXACT HIGH-VARIETY MIX:\n"
+            "    * 4 beats as `real_media`: real-world documentary photographs (always write a concrete, specific `must_show` phrase like 'rocket launch pad night flame' or 'surgeon operating room monitor' — NEVER vague abstract words!).\n"
+            "    * 3 to 4 beats as `hero_3d` (`hero_3d_template='3d_cinematic_scene'`): CONCRETE photorealistic technical cutaways or physical documentary scenes. STRICTLY BAN 3D warning triangles, exclamation icons, floating cubes, glass monoliths, empty rooms, or random buildings!\n"
+            "    * 1 beat as `mechanism_diagram` (3 ultra-short physical mechanism steps) + 1 beat as `data_graphic` (1 verified number from factsheet) — NEVER back-to-back!\n"
+            "    * If IS_GEOGRAPHIC=True, include 1 `geo_map` beat (real Three.js 3D Map) and NEVER ask image AI to draw maps."
         )
     user_writer = (
         f"TOPIC: {topic}\nDOMAIN: {domain}\nIS_GEOGRAPHIC: {is_geo}{mode_directive}\n\n"
