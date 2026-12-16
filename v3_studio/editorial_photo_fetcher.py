@@ -1,13 +1,13 @@
 """
-V7.2 Real Editorial Photo Fetcher & Smooth 2.5D Motionizer (0 Paid APIs, Cloud-CPU Safe)
-- Source 1: Real high-res `og:image` / `twitter:image` from Phase 1 verified news article URLs.
-- Source 2: Wikimedia Commons live real-world photography API (unlimited, free, no API key).
-- Motionizer: 2x-supersampled FFmpeg 1080x1920 @ 30fps Ken-Burns motion (zero jitter, zero WebGL crashes).
+V7.2.1 Real Editorial Photo Fetcher & Smooth 2.5D Motionizer (0 Paid APIs, Cloud-CPU Safe)
+- Source 1: Verified news article `og:image` / `twitter:image`.
+- Source 2: Wikipedia Lead Photo API (curated high-res editorial photography for any real-world topic).
+- Source 3: NASA Open Image Library API (real space/science photography, no API key).
+- Source 4: Wikimedia Commons progressive search (shortens query automatically if 4 words miss).
 """
 import hashlib
 import html
 import re
-import shutil
 import subprocess
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
@@ -23,6 +23,7 @@ UA = "ShortsEmpireEditorialBot/1.0 (https://github.com/royalprince11/shorts-empi
 BAD_URL_WORDS = (
     "logo", "favicon", "avatar", "icon", "sprite", "badge", "banner-ad", "placeholder",
     "default-image", "pixel", "tracking", "gravatar", "doubleclick", "1x1", ".svg", ".gif",
+    "flag_of_", "coat_of_arms", "commons-logo", "wikimedia-button",
 )
 
 
@@ -49,7 +50,7 @@ def extract_urls_from_factsheet(factsheet: Dict) -> List[str]:
 
 
 def _validate_and_save_photo(raw_bytes: bytes, out_jpg: Path, used_hashes: Set[str]) -> bool:
-    if not raw_bytes or len(raw_bytes) < 18_000:
+    if not raw_bytes or len(raw_bytes) < 16_000:
         return False
     tmp = out_jpg.with_suffix(".raw_dl")
     try:
@@ -57,16 +58,15 @@ def _validate_and_save_photo(raw_bytes: bytes, out_jpg: Path, used_hashes: Set[s
         with Image.open(tmp) as im:
             im = im.convert("RGB")
             w, h = im.size
-            if w < 560 or h < 360:
+            if w < 520 or h < 340:
                 return False
             aspect = w / float(h)
             if aspect > 3.2 or aspect < 0.35:
                 return False
             arr = np.asarray(im.resize((64, 64)), dtype=np.float32)
-            # Reject flat solid backgrounds, mostly white logos, or blank black frames
-            if float(arr.std()) < 18.0:
+            if float(arr.std()) < 16.0:
                 return False
-            if float((arr.mean(axis=2) > 242).mean()) > 0.65:
+            if float((arr.mean(axis=2) > 242).mean()) > 0.68:
                 return False
             dhash = hashlib.md5(arr.astype(np.uint8).tobytes()).hexdigest()
             if dhash in used_hashes:
@@ -103,7 +103,6 @@ def _download_image(url: str, out_jpg: Path, used_urls: Set[str], used_hashes: S
 
 
 def fetch_og_images_from_articles(article_urls: List[str], cache_pool: List[str]) -> List[str]:
-    """Harvest real high-res editorial og:image URLs once per video from verified research articles."""
     if cache_pool:
         return cache_pool
     meta_pat = re.compile(
@@ -134,58 +133,131 @@ def fetch_og_images_from_articles(article_urls: List[str], cache_pool: List[str]
     return cache_pool
 
 
-def fetch_wikimedia_real_photo(query: str, out_jpg: Path, used_urls: Set[str], used_hashes: Set[str]) -> Tuple[Optional[Path], str]:
-    """Search Wikimedia Commons for high-res real photography (0 API key, unlimited)."""
+def fetch_wikipedia_real_photo(query: str, out_jpg: Path, used_urls: Set[str], used_hashes: Set[str]) -> Tuple[Optional[Path], str]:
+    """Fetch curated high-res lead editorial photos from English Wikipedia articles (0 API key)."""
     clean_q = re.sub(r"[^a-zA-Z0-9\s-]", " ", query or "").strip()
-    words = [w for w in clean_q.split() if len(w) > 2][:5]
+    words = [w for w in clean_q.split() if len(w) > 1][:6]
     if not words:
         return None, "empty_query"
     q_str = " ".join(words)
     try:
         r = httpx.get(
-            "https://commons.wikimedia.org/w/api.php",
+            "https://en.wikipedia.org/w/api.php",
             params={
                 "action": "query",
                 "generator": "search",
-                "gsrnamespace": "6",
-                "gsrlimit": "10",
-                "gsrsearch": f"{q_str} filetype:bitmap",
-                "prop": "imageinfo",
-                "iiprop": "url|size|mime",
-                "iiurlwidth": "1400",
+                "gsrsearch": q_str,
+                "gsrlimit": "6",
+                "prop": "pageimages",
+                "piprop": "original|thumbnail",
+                "pithumbsize": "1400",
+                "redirects": "1",
                 "format": "json",
             },
             headers={"User-Agent": UA},
             timeout=14,
         )
         if r.status_code != 200:
-            return None, f"wikimedia_http_{r.status_code}"
+            return None, f"wiki_http_{r.status_code}"
         pages = ((r.json().get("query") or {}).get("pages") or {}).values()
         cands = []
         for pg in pages:
-            title = str(pg.get("title") or "").lower()
-            if any(b in title for b in ("diagram", "logo", "flag", "map", "chart", "icon", "signature", "seal", "coat of arms")):
-                continue
-            infos = pg.get("imageinfo") or []
-            if not infos:
-                continue
-            ii = infos[0]
-            mime = str(ii.get("mime") or "").lower()
-            if mime not in ("image/jpeg", "image/png", "image/webp"):
-                continue
-            w = int(ii.get("width") or 0)
-            h = int(ii.get("height") or 0)
-            if w < 640 or h < 420:
-                continue
-            url = str(ii.get("thumburl") or ii.get("url") or "")
-            if url:
-                cands.append((w * h, url))
-        cands.sort(reverse=True)
+            idx = int(pg.get("index") or 99)
+            thumb = (pg.get("thumbnail") or {}).get("source") or ""
+            orig = (pg.get("original") or {}).get("source") or ""
+            u = thumb or orig
+            if u and not any(b in u.lower() for b in BAD_URL_WORDS):
+                cands.append((idx, u))
+        cands.sort(key=lambda x: x[0])
         for _, u in cands[:5]:
             if _download_image(u, out_jpg, used_urls, used_hashes):
-                return out_jpg, f"wikimedia_real({q_str[:24]})"
+                return out_jpg, f"wikipedia_photo({q_str[:24]})"
     except Exception as exc:
-        return None, f"wikimedia_err:{str(exc)[:60]}"
+        return None, f"wiki_err:{str(exc)[:60]}"
+    return None, "wiki_no_match"
+
+
+def fetch_nasa_real_photo(query: str, out_jpg: Path, used_urls: Set[str], used_hashes: Set[str]) -> Tuple[Optional[Path], str]:
+    """Fetch real NASA photography for space/science queries (100% free, 0 API key)."""
+    clean_q = " ".join(re.findall(r"[A-Za-z0-9]+", query or "")[:4])
+    if not clean_q:
+        return None, "empty_nasa_q"
+    try:
+        r = httpx.get(
+            "https://images-api.nasa.gov/search",
+            params={"q": clean_q, "media_type": "image"},
+            headers={"User-Agent": UA},
+            timeout=14,
+        )
+        if r.status_code != 200:
+            return None, f"nasa_http_{r.status_code}"
+        items = ((r.json().get("collection") or {}).get("items") or [])[:8]
+        for it in items:
+            for lk in (it.get("links") or []):
+                href = str(lk.get("href") or "")
+                if href.startswith("http") and _download_image(href, out_jpg, used_urls, used_hashes):
+                    return out_jpg, f"nasa_real({clean_q[:22]})"
+    except Exception as exc:
+        return None, f"nasa_err:{str(exc)[:60]}"
+    return None, "nasa_no_match"
+
+
+def fetch_wikimedia_real_photo(query: str, out_jpg: Path, used_urls: Set[str], used_hashes: Set[str]) -> Tuple[Optional[Path], str]:
+    """Progressive Wikimedia Commons bitmap search (tries full query, then top 2 keywords)."""
+    clean_q = re.sub(r"[^a-zA-Z0-9\s-]", " ", query or "").strip()
+    words = [w for w in clean_q.split() if len(w) > 2]
+    if not words:
+        return None, "empty_query"
+    attempts = [" ".join(words[:4])]
+    if len(words) > 2:
+        attempts.append(" ".join(words[:2]))
+
+    for q_str in attempts:
+        try:
+            r = httpx.get(
+                "https://commons.wikimedia.org/w/api.php",
+                params={
+                    "action": "query",
+                    "generator": "search",
+                    "gsrnamespace": "6",
+                    "gsrlimit": "10",
+                    "gsrsearch": q_str,
+                    "prop": "imageinfo",
+                    "iiprop": "url|size|mime",
+                    "iiurlwidth": "1400",
+                    "format": "json",
+                },
+                headers={"User-Agent": UA},
+                timeout=14,
+            )
+            if r.status_code != 200:
+                continue
+            pages = ((r.json().get("query") or {}).get("pages") or {}).values()
+            cands = []
+            for pg in pages:
+                title = str(pg.get("title") or "").lower()
+                if any(b in title for b in ("diagram", "logo", "flag", "map", "chart", "icon", "signature", "seal", "coat of arms")):
+                    continue
+                infos = pg.get("imageinfo") or []
+                if not infos:
+                    continue
+                ii = infos[0]
+                mime = str(ii.get("mime") or "").lower()
+                if mime not in ("image/jpeg", "image/png", "image/webp"):
+                    continue
+                w = int(ii.get("width") or 0)
+                h = int(ii.get("height") or 0)
+                if w < 600 or h < 380:
+                    continue
+                url = str(ii.get("thumburl") or ii.get("url") or "")
+                if url:
+                    cands.append((w * h, url))
+            cands.sort(reverse=True)
+            for _, u in cands[:5]:
+                if _download_image(u, out_jpg, used_urls, used_hashes):
+                    return out_jpg, f"wikimedia_real({q_str[:24]})"
+        except Exception:
+            continue
     return None, "wikimedia_no_match"
 
 
@@ -198,8 +270,7 @@ def fetch_real_editorial_photo(
     used_hashes: Set[str],
     og_cache: List[str],
 ) -> Tuple[Optional[Path], str]:
-    """Fetch a verified real-world editorial photo from live news OG-images or Wikimedia Commons."""
-    # 1. Try verified news article og:images first (real journalism photography directly about this story!)
+    """Fetch a verified real-world editorial photo: News OG -> NASA (if space) -> Wikipedia -> Wikimedia."""
     art_urls = extract_urls_from_factsheet(factsheet)
     if art_urls:
         og_list = fetch_og_images_from_articles(art_urls, og_cache)
@@ -209,15 +280,24 @@ def fetch_real_editorial_photo(
             if _download_image(u, out_jpg, used_urls, used_hashes):
                 return out_jpg, "news_og_real_photo"
 
-    # 2. Try Wikimedia Commons real photography using concrete beat subject + topic keywords
     queries = [
         str(beat.get("must_show") or "").strip(),
         str(beat.get("search_query") or "").strip(),
         " ".join(re.findall(r"[A-Za-z0-9]+", topic)[:5]),
     ]
+    blob = f"{topic} {' '.join(queries)}".lower()
+    is_space = any(w in blob for w in ("jwst", "webb", "nasa", "galaxy", "black hole", "space", "rocket", "saturn", "mars", "moon", "telescope", "planet", "cosmos", "star", "nebula", "orbit"))
+
     for q in queries:
         if not q:
             continue
+        if is_space:
+            p, prov = fetch_nasa_real_photo(q, out_jpg, used_urls, used_hashes)
+            if p and p.is_file():
+                return p, prov
+        p, prov = fetch_wikipedia_real_photo(q, out_jpg, used_urls, used_hashes)
+        if p and p.is_file():
+            return p, prov
         p, prov = fetch_wikimedia_real_photo(q, out_jpg, used_urls, used_hashes)
         if p and p.is_file():
             return p, prov
@@ -230,10 +310,7 @@ def motionize_image_to_1080p(
     duration_sec: float = 8.0,
     move_idx: int = 0,
 ) -> Tuple[bool, str]:
-    """
-    2x-supersampled FFmpeg Ken-Burns documentary camera motion (1080x1920 @ 30fps, 8.0s).
-    - Zero jitter, zero WebGL crashes on headless Ubuntu CPU, renders in ~3-5s!
-    """
+    """2x-supersampled FFmpeg Ken-Burns documentary camera motion (1080x1920 @ 30fps, 8.0s)."""
     ff = _find_ffmpeg()
     if not ff or not img_path.is_file():
         return False, "missing_ffmpeg_or_img"
