@@ -315,7 +315,13 @@ def _v50_sanitize_staged_videos(props_dict: dict, remotion_public: Path) -> None
             good_imgs.append(iu)
     for idx_b, b in enumerate(beats_all):
         vneed_b = str(b.get("visual_need") or "").lower()
-        if vneed_b == "editorial_quote":
+        if vneed_b == "hero_3d" and not str(b.get("video_url") or "").strip():
+            _bid_v9 = int(b.get("beat_id") or (idx_b + 1))
+            _glb_f = ROOT_DIR / "engines" / "remotion_studio" / "public" / "v9_models" / f"beat_{_bid_v9:02d}_model.glb"
+            if _glb_f.is_file():
+                b["glb_url"] = f"v9_models/beat_{_bid_v9:02d}_model.glb"
+            continue
+        if vneed_b in ("editorial_quote", "hero_3d"):
             continue
         if not str(b.get("video_url") or "").strip() and not str(b.get("image_url") or "").strip():
             if good_vids:
@@ -387,7 +393,7 @@ def render_v3_storyboard_and_video(
             t0 = time.time()
             print(f"[V3-Render] Rendering {spec['total_frames']} frames (1080x1920 @ 30fps) via V3ShortStudio...")
             r_cmd = [
-                "npx", "remotion", "render",
+                "npx", "remotion", "render", "--gl=swangle",
                 "src/index.ts", "V3ShortStudio", str(silent_mp4),
                 f"--props={props_path}",
                 "--codec=h264",

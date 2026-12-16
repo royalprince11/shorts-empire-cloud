@@ -25,6 +25,8 @@ from .depth3d_engine import render_photorealistic_3d_explainer, render_depth3d_f
 from .wan_zerogpu import render_wan22_3d_explainer
 from .dynamic_anim_explainer import render_custom_gsap_explainer
 from .editorial_photo_fetcher import fetch_real_editorial_photo, motionize_image_to_1080p
+from .glb_asset_fetcher import fetch_real_glb_model, reset_staged_models_dir
+from .real_footage_fetcher import fetch_nasa_real_video
 from .depth3d_engine import generate_photorealistic_scene
 from .manim_engine import render_manim_beat
 from .blender_3d_engine import render_blender_3d_beat
@@ -311,6 +313,8 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
     ambient_videos: List[str] = []
     ambient_photos: List[str] = []
     _v72_og_cache: List[str] = []
+    _v90_used_glbs = set()
+    reset_staged_models_dir()
     _v72_anim_idx = 0
     _v72_anim_layouts = ['schematic_cutaway', 'horizontal_bar_chart', 'split_vs_comparison', 'code_terminal_trace', 'timeline_chain']
 
@@ -414,18 +418,14 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
                     print(f"  [V7.2-3D GeoMap OK beat {bid}] {m_from}->{m_to}", flush=True)
 
             if not asset["local_video"]:
-                # V7.2: Concrete Anti-Clipart Documentary Cutaway -> 2x FFmpeg Motion (ZERO WebGL blank frames, ZERO plastic `!` icons!)
-                if _make_concrete_doc_visual(out_jpg, out_mp4, "v72_cutaway"):
-                    print(f"  [V7.2-Cutaway3D OK beat {bid}] {asset['provider']}", flush=True)
-                else:
-                    got_p, prov = fetch_real_editorial_photo(beat, topic, factsheet, out_jpg, used_urls, used_hashes, _v72_og_cache)
-                    if got_p and got_p.is_file():
-                        asset["local_image"] = str(got_p)
-                        ok_m2, src_m2 = motionize_image_to_1080p(got_p, out_mp4, duration_sec=8.0, move_idx=bid)
-                        if ok_m2:
-                            asset["local_video"] = str(out_mp4)
-                        asset["provider"] = f"v72_fallback_{prov}"
-                        print(f"  [V7.2-FallbackRealPhoto OK beat {bid}] {asset['provider']}", flush=True)
+                _glb_q = f"{beat.get('model_query','')} {beat.get('must_show','')} {beat.get('visual_rationale','')} {beat.get('caption_text','')} {topic}"
+                _glb_rel, _glb_src = fetch_real_glb_model(_glb_q, bid, media_dir, _v90_used_glbs)
+                asset["local_video"] = ""
+                asset["local_image"] = ""
+                asset["glb_url"] = _glb_rel or ""
+                asset["native_labels"] = False
+                asset["provider"] = _glb_src
+                print(f"  [V9.1-Real3D-GLB beat {bid}] {_glb_src} -> {_glb_rel or 'procedural_pbr'}", flush=True)
 
         elif vneed == "data_graphic":
             out_g = media_dir / f"beat_{bid:02d}_anim_data.mp4"

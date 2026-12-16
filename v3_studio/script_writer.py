@@ -329,8 +329,8 @@ def write_v3_script(factsheet: Dict, mode: str = 'balanced') -> Dict:
 
     print(f"[V3-Script] Pass 1: Drafting top-0.01% Hinglish story-driven script ({domain})...")
     draft, m1 = call_gemini_json(sys_writer, user_writer, temperature=0.35, max_tokens=4200)
-    if isinstance(draft, list):
-        draft = {"beats": draft}
+    from .brain_v9 import validate_and_normalize_plan
+    draft = validate_and_normalize_plan(draft, factsheet)
     issues, draft = _audit_script_deterministic(draft, factsheet, mode=mode)
 
     sys_critic = (
@@ -374,9 +374,8 @@ def write_v3_script(factsheet: Dict, mode: str = 'balanced') -> Dict:
         "remaining_flags": issues2,
         "visual_mix": _count_mix(final_plan.get("beats") or []),
     }
-    return final_plan
-
-
+    from .brain_v9 import validate_and_normalize_plan as _v91_fin
+    return _v91_fin(final_plan if 'final_plan' in locals() else draft, factsheet)
 def _count_mix(beats: List[Dict]) -> Dict[str, int]:
     mix: Dict[str, int] = {}
     for b in beats:

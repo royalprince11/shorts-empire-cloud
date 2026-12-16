@@ -239,6 +239,7 @@ def _call_cloudflare_ai_json(
 
 
 _V721_LIVE_GEMINI_MODELS = []
+_V724_LIVE_NVIDIA_MODELS = []
 
 
 def _v721_discover_gemini_text_models(keys):
@@ -271,13 +272,42 @@ def _v721_discover_gemini_text_models(keys):
         low = nm.lower()
         nums = [float(x) for x in _re.findall(r"\d+(?:\.\d+)?", low)]
         ver = nums[0] if nums else 0.0
-        is_flash = 2 if ("flash" in low and "lite" not in low) else (1 if "flash" in low else 0)
+        tier = 3 if ("flash" in low and "lite" not in low) else (2 if "lite" in low else (1 if "pro" in low else 0))
         is_stable = 1 if ("preview" not in low and "exp" not in low) else 0
-        return (is_flash, ver, is_stable, nm)
+        return (tier, ver, is_stable, nm)
 
     ranked = sorted(set(found), key=_rank, reverse=True)
-    _V721_LIVE_GEMINI_MODELS = ranked[:6] if ranked else ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash"]
+    _V721_LIVE_GEMINI_MODELS = ranked[:10] if ranked else ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-2.5-flash-lite"]
     return _V721_LIVE_GEMINI_MODELS
+
+
+def _v724_discover_nvidia_models(nv_key: str):
+    global _V724_LIVE_NVIDIA_MODELS
+    if _V724_LIVE_NVIDIA_MODELS:
+        return _V724_LIVE_NVIDIA_MODELS
+    import httpx as _hx
+    skip = ("embed", "rerank", "guard", "shield", "reward", "parse", "ocr", "vision", "-vl", "vl-", "cosmos", "flux", "whisper", "tts", "riva", "canary", "bge", "e5", "clip", "retriever", "deplot", "paligemma", "vila", "kosmos", "fuyu", "safety", "steerlm", "nemoguard", "audio")
+    found = []
+    try:
+        r = _hx.get("https://integrate.api.nvidia.com/v1/models", headers={"Authorization": f"Bearer {nv_key}"}, timeout=15)
+        if r.status_code == 200:
+            for item in (r.json().get("data") or []):
+                mid = str(item.get("id") or "").strip()
+                low = mid.lower()
+                if mid and not any(w in low for w in skip) and any(f in low for f in ("llama", "qwen", "deepseek", "mistral", "nemotron", "gemma", "gpt-oss")):
+                    found.append(mid)
+    except Exception:
+        pass
+
+    def _nv_rank(mid):
+        low = mid.lower()
+        inst = 2 if ("instruct" in low or "chat" in low) else 0
+        fam = 4 if "llama-4" in low else (3 if ("qwen3" in low or "deepseek-v3" in low or "nemotron" in low) else (2 if "llama-3" in low else 1))
+        not_huge = 1 if ("405b" not in low and "671b" not in low) else 0
+        return (inst, fam, not_huge, mid)
+
+    _V724_LIVE_NVIDIA_MODELS = sorted(set(found), key=_nv_rank, reverse=True)[:8]
+    return _V724_LIVE_NVIDIA_MODELS
 
 
 def _v721_extract_json_obj(raw_text: str):
@@ -302,122 +332,81 @@ def call_gemini_json(
     max_tokens: int = 3600,
     timeout: int = 45,
 ) -> Tuple[Any, str]:
-    """V7.2.1 Resilient 3-Tier JSON LLM Caller (Live Gemini 3.x thinkingLevel=LOW -> Live NVIDIA NIM -> Cloudflare AI)."""
+    """V9.1 Resilient 3-Tier JSON LLM Caller (All Gemini Buckets -> Live NVIDIA NIM Discovery -> Cloudflare AI)."""
     import httpx as _hx
     import os as _os
-    import time as _tm
 
     load_env_file()
     _sys_txt = str(system_prompt or "")
     _usr_txt = str(user_prompt or "")
     _temp = float(locals().get("temperature", 0.25))
-    _max_tok = int(locals().get("max_tokens", locals().get("max_output_tokens", 4096)))
-    _max_tok = max(_max_tok, 4096)
-
+    _max_tok = max(int(locals().get("max_tokens", locals().get("max_output_tokens", 4096))), 4096)
+    _req_timeout = max(45, int(locals().get("timeout", 50) or 50))
     errs = []
 
-    # TIER 1: Live Auto-Discovered Gemini 3.x Flash Models with thinkingLevel="LOW" (3-5s latency, zero 404!)
     keys = get_gemini_keys()
     models = _v721_discover_gemini_text_models(keys)
-    for model in models[:4]:
-        gen_cfg = {
-            "temperature": _temp,
-            "maxOutputTokens": max(_max_tok, 8192),
-            "responseMimeType": "application/json",
-        }
+    for model in models[:8]:
+        gen_cfg = {"temperature": _temp, "maxOutputTokens": max(_max_tok, 8192), "responseMimeType": "application/json"}
         if "2.5" in model:
             gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
         elif any(v in model for v in ("gemini-3", "gemini-4")):
             gen_cfg["thinkingConfig"] = {"thinkingLevel": "LOW"}
-
-        payload = {
-            "contents": [{"parts": [{"text": _usr_txt}]}],
-            "generationConfig": gen_cfg,
-        }
+        payload = {"contents": [{"parts": [{"text": _usr_txt}]}], "generationConfig": gen_cfg}
         if _sys_txt.strip():
             payload["systemInstruction"] = {"parts": [{"text": _sys_txt}]}
-
         model_dead = False
         for k_idx, key in enumerate(keys[:3], 1):
-            for attempt in range(1):
-                try:
-                    r = _hx.post(
-                        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
-                        json=payload,
-                        timeout=28,
-                    )
-                    if r.status_code == 200:
-                        parts = ((r.json().get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
-                        txt = "".join(str(p.get("text") or "") for p in parts if not p.get("thought")).strip()
-                        obj = _v721_extract_json_obj(txt)
-                        if isinstance(obj, (dict, list)):
-                            return obj, f"{model}#k{k_idx}"
-                        errs.append(f"{model}#k{k_idx}:non_json")
-                        break
-                    elif r.status_code in (400, 404):
-                        errs.append(f"{model}#k{k_idx}:HTTP{r.status_code}")
-                        model_dead = True
-                        break
-                    elif r.status_code in (429, 503):
-                        errs.append(f"{model}#k{k_idx}:HTTP{r.status_code}")
-                        print(f"  [V3-LLM] {model}#k{k_idx} HTTP{r.status_code} -> fast failover...", flush=True)
-                        break
-                    else:
-                        errs.append(f"{model}#k{k_idx}:HTTP{r.status_code}")
-                        break
-                except Exception as exc:
-                    errs.append(f"{model}#k{k_idx}:{str(exc)[:55]}")
-                    pass
+            try:
+                r = _hx.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}", json=payload, timeout=_req_timeout)
+                if r.status_code == 200:
+                    parts = ((r.json().get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
+                    txt = "".join(str(p.get("text") or "") for p in parts if not p.get("thought")).strip()
+                    obj = _v721_extract_json_obj(txt)
+                    if isinstance(obj, (dict, list)):
+                        return obj, f"{model}#k{k_idx}"
+                    errs.append(f"{model}#k{k_idx}:non_json")
+                elif r.status_code in (400, 404):
+                    errs.append(f"{model}#k{k_idx}:HTTP{r.status_code}")
+                    model_dead = True
                     break
+                else:
+                    errs.append(f"{model}#k{k_idx}:HTTP{r.status_code}")
+                    print(f"  [V9.1-LLM] {model}#k{k_idx} HTTP{r.status_code} -> next...", flush=True)
+            except Exception as exc:
+                errs.append(f"{model}#k{k_idx}:{str(exc)[:50]}")
             if model_dead:
                 break
 
-    # TIER 2: Live NVIDIA NIM Fallback (Replaces retired 410 mistral-large-2-instruct!)
     nv_key = (_os.getenv("NVIDIA_API_KEY") or "").strip()
     if nv_key:
-        print(f"  [V3-LLM] Gemini busy ({errs[-1] if errs else 'none'}) -> failing over to Live NVIDIA NIM...", flush=True)
-        for nv_model in ("meta/llama-3.3-70b-instruct", "qwen/qwen2.5-72b-instruct", "meta/llama-3.1-70b-instruct"):
+        nv_models = _v724_discover_nvidia_models(nv_key)
+        print(f"  [V9.1-LLM] Gemini busy -> Live NVIDIA NIM ({len(nv_models)} live models)...", flush=True)
+        for nv_model in nv_models[:6]:
             try:
                 r = _hx.post(
                     "https://integrate.api.nvidia.com/v1/chat/completions",
                     headers={"Authorization": f"Bearer {nv_key}", "Content-Type": "application/json"},
-                    json={
-                        "model": nv_model,
-                        "messages": [
-                            {"role": "system", "content": _sys_txt + "\nReturn ONLY valid JSON."},
-                            {"role": "user", "content": _usr_txt},
-                        ],
-                        "temperature": _temp,
-                        "max_tokens": min(_max_tok, 4096),
-                    },
-                    timeout=30,
+                    json={"model": nv_model, "messages": [{"role": "system", "content": _sys_txt + "\nReturn ONLY valid JSON."}, {"role": "user", "content": _usr_txt}], "temperature": _temp, "max_tokens": min(_max_tok, 4096)},
+                    timeout=50,
                 )
                 if r.status_code == 200:
-                    txt = r.json()["choices"][0]["message"]["content"]
-                    obj = _v721_extract_json_obj(txt)
+                    obj = _v721_extract_json_obj(r.json()["choices"][0]["message"]["content"])
                     return obj, f"nvidia:{nv_model}"
                 errs.append(f"nvidia:{nv_model}:HTTP{r.status_code}")
             except Exception as exc:
-                errs.append(f"nvidia:{nv_model}:{str(exc)[:50]}")
+                errs.append(f"nvidia:{nv_model}:{str(exc)[:45]}")
 
-    # TIER 3: Cloudflare Workers AI Fallback
     cf_acc = (_os.getenv("CLOUDFLARE_ACCOUNT_ID") or "").strip()
     cf_tok = (_os.getenv("CLOUDFLARE_API_TOKEN") or "").strip()
     if cf_acc and cf_tok:
-        print("  [V3-LLM] Failing over to Cloudflare Workers AI (Llama-3.3-70B)...", flush=True)
         for cf_model in ("@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct-fast"):
             try:
                 r = _hx.post(
                     f"https://api.cloudflare.com/client/v4/accounts/{cf_acc}/ai/run/{cf_model}",
                     headers={"Authorization": f"Bearer {cf_tok}", "Content-Type": "application/json"},
-                    json={
-                        "messages": [
-                            {"role": "system", "content": _sys_txt + "\nReturn ONLY valid JSON."},
-                            {"role": "user", "content": _usr_txt},
-                        ],
-                        "max_tokens": min(_max_tok, 4096),
-                    },
-                    timeout=30,
+                    json={"messages": [{"role": "system", "content": _sys_txt + "\nReturn ONLY valid JSON."}, {"role": "user", "content": _usr_txt}], "max_tokens": min(_max_tok, 4096)},
+                    timeout=45,
                 )
                 if r.status_code == 200:
                     res = (r.json().get("result") or {}).get("response")
@@ -425,7 +414,8 @@ def call_gemini_json(
                     return obj, f"cf:{cf_model}"
                 errs.append(f"cf:{cf_model}:HTTP{r.status_code}")
             except Exception as exc:
-                errs.append(f"cf:{cf_model}:{str(exc)[:50]}")
+                errs.append(f"cf:{cf_model}:{str(exc)[:45]}")
 
     raise RuntimeError("All 3 LLM tiers failed: " + " | ".join(errs[-6:]))
+
 
