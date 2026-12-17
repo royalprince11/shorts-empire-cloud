@@ -452,8 +452,8 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
                     labels=_callouts,
                     theme_name=_v93_theme["name"],
                     procedural_kind=_proc_kind,
-                    duration_sec=4.0,
-                    samples=8,
+                    duration_sec=3.5,
+                    samples=6,
                     preview_only=False,
                     )
                 except Exception as _cy_exc:

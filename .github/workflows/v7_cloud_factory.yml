@@ -21,7 +21,7 @@ on:
 jobs:
   produce_v7_short:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 55
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
