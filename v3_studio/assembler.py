@@ -302,7 +302,7 @@ def _v50_sanitize_staged_videos(props_dict: dict, remotion_public: Path) -> None
 
             checked[rel] = True
 
-    # V7.2 Zero-Blank-Stage Guard: NEVER allow any visual beat to render an empty dark grid!
+    # V9.2 Unconditional GLB Passthrough + Zero-Blank Guard + Interlink Audit
     good_vids = []
     good_imgs = []
     beats_all = list(_iter_media_dicts(props_dict))
@@ -313,23 +313,26 @@ def _v50_sanitize_staged_videos(props_dict: dict, remotion_public: Path) -> None
             good_vids.append(vu)
         if iu:
             good_imgs.append(iu)
+
     for idx_b, b in enumerate(beats_all):
-        vneed_b = str(b.get("visual_need") or "").lower()
-        if vneed_b == "hero_3d" and not str(b.get("video_url") or "").strip():
-            _bid_v9 = int(b.get("beat_id") or (idx_b + 1))
-            _glb_f = ROOT_DIR / "engines" / "remotion_studio" / "public" / "v9_models" / f"beat_{_bid_v9:02d}_model.glb"
-            if _glb_f.is_file():
-                b["glb_url"] = f"v9_models/beat_{_bid_v9:02d}_model.glb"
-            continue
-        if vneed_b in ("editorial_quote", "hero_3d"):
-            continue
-        if not str(b.get("video_url") or "").strip() and not str(b.get("image_url") or "").strip():
+        _bid = int(b.get("beat_id") or b.get("id") or (idx_b + 1))
+        _vu = str(b.get("video_url") or "").strip()
+        _iu = str(b.get("image_url") or "").strip()
+        _glb_f = ROOT_DIR / "engines" / "remotion_studio" / "public" / "v9_models" / f"beat_{_bid:02d}_model.glb"
+        if not _vu and not _iu and _glb_f.is_file():
+            b["glb_url"] = f"v9_models/beat_{_bid:02d}_model.glb"
+        _gu = str(b.get("glb_url") or "").strip()
+        _vn = str(b.get("visual_need") or b.get("visual_type") or "").lower()
+        if not _vu and not _iu and not _gu and _vn != "editorial_quote":
             if good_vids:
                 b["video_url"] = good_vids[idx_b % len(good_vids)]
-                print(f"  [V7.2-ZeroBlankGuard] Filled empty beat {idx_b+1} with verified clip -> {b['video_url']}", flush=True)
             elif good_imgs:
                 b["image_url"] = good_imgs[idx_b % len(good_imgs)]
-                print(f"  [V7.2-ZeroBlankGuard] Filled empty beat {idx_b+1} with verified photo -> {b['image_url']}", flush=True)
+        print(
+            f"  [V9.2-INTERLINK-AUDIT] beat {_bid:02d} ({_vn or 'auto'}): "
+            f"vid={bool(b.get('video_url'))} img={bool(b.get('image_url'))} glb={b.get('glb_url') or 'none'}",
+            flush=True,
+        )
 
 def render_v3_storyboard_and_video(
     job_dir: Path,

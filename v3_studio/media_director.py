@@ -368,35 +368,40 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
             return False
 
         if vneed == "real_media":
-            # V7.2 REAL EDITORIAL PHOTO FIRST (News OG-Image -> Wikimedia Commons -> Existing Editorial/Unsplash -> Concrete Doc Still)
-            img_p = media_dir / f"beat_{bid:02d}_real.jpg"
-            got_p, prov = fetch_real_editorial_photo(beat, topic, factsheet, img_p, used_urls, used_hashes, _v72_og_cache)
-            if not got_p:
-                got_p, prov = _resolve_photo_only(beat, topic, media_dir, f"beat_{bid:02d}", used_urls, used_hashes)
-            if got_p and got_p.is_file():
-                asset["local_image"] = str(got_p)
-                asset["provider"] = prov
-                ambient_photos.append(str(got_p))
-                mot_mp4 = media_dir / f"beat_{bid:02d}_real_mot.mp4"
-                ok_m2, src_m2 = motionize_image_to_1080p(got_p, mot_mp4, duration_sec=8.0, move_idx=bid)
-                if ok_m2 and mot_mp4.is_file():
-                    asset["local_video"] = str(mot_mp4)
+            _rm_q = f"{beat.get('must_show','')} {beat.get('search_query','')} {topic}"
+            _space_kw = ("space", "nasa", "roman", "hubble", "jwst", "webb", "spacex", "supernova", "galaxy", "meteor", "mars", "moon", "rocket", "star", "orbit", "planet", "black hole", "telescope", "nebula")
+            if any(sw in _rm_q.lower() for sw in _space_kw):
+                _nv_mp4 = media_dir / f"beat_{bid:02d}_nasa_vid.mp4"
+                _got_nv, _nv_src = fetch_nasa_real_video(str(beat.get("must_show") or beat.get("search_query") or topic), _nv_mp4, used_urls, duration_sec=8.0)
+                if _got_nv and _got_nv.is_file():
+                    asset["local_video"] = str(_got_nv)
                     asset["native_labels"] = False
-                    asset["provider"] = f"{prov}+{src_m2}"
-                    ambient_videos.append(str(mot_mp4))
-                print(f"  [V7.2-RealPhoto OK beat {bid}] {asset['provider']}", flush=True)
-            else:
-                out_jpg = media_dir / f"beat_{bid:02d}_doc.jpg"
-                out_mp4 = media_dir / f"beat_{bid:02d}_doc.mp4"
-                if _make_concrete_doc_visual(out_jpg, out_mp4, "v72_doc_photo"):
-                    print(f"  [V7.2-DocVisual OK beat {bid}] {asset['provider']}", flush=True)
+                    asset["provider"] = _nv_src
+                    ambient_videos.append(str(_got_nv))
+                    print(f"  [V9.2-RealVideo OK beat {bid}] {_nv_src}", flush=True)
+
+            if not asset["local_video"]:
+                img_p = media_dir / f"beat_{bid:02d}_real.jpg"
+                got_p, prov = fetch_real_editorial_photo(beat, topic, factsheet, img_p, used_urls, used_hashes, _v72_og_cache)
+                if not got_p:
+                    got_p, prov = _resolve_photo_only(beat, topic, media_dir, f"beat_{bid:02d}", used_urls, used_hashes)
+                if got_p and got_p.is_file():
+                    asset["local_image"] = str(got_p)
+                    asset["provider"] = prov
+                    ambient_photos.append(str(got_p))
+                    mot_mp4 = media_dir / f"beat_{bid:02d}_real_mot.mp4"
+                    ok_m2, src_m2 = motionize_image_to_1080p(got_p, mot_mp4, duration_sec=8.0, move_idx=bid)
+                    if ok_m2 and mot_mp4.is_file():
+                        asset["local_video"] = str(mot_mp4)
+                        asset["native_labels"] = False
+                        asset["provider"] = f"{prov}+{src_m2}"
+                        ambient_videos.append(str(mot_mp4))
+                    print(f"  [V9.2-RealPhoto OK beat {bid}] {asset['provider']}", flush=True)
 
         elif vneed == "hero_3d":
             out_mp4 = media_dir / f"beat_{bid:02d}_3d.mp4"
-            out_jpg = media_dir / f"beat_{bid:02d}_3d.jpg"
             tmpl = str(beat.get("hero_3d_template") or "3d_cinematic_scene").strip()
             ex = beat.get("explainer_3d") if isinstance(beat.get("explainer_3d"), dict) else {}
-
             geo_words = ("map", "strait", "corridor", "border", "route", "region", "territory", "coast", "gulf", "canal")
             beat_blob = f"{beat.get('visual_rationale','')} {beat.get('caption_text','')}".lower()
 
@@ -413,23 +418,43 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
                 if ok_t and out_mp4.is_file():
                     asset["local_video"] = str(out_mp4)
                     asset["native_labels"] = True
-                    asset["provider"] = f"v72_geomap({m_from}->{m_to})"
+                    asset["provider"] = f"v92_geomap({m_from}->{m_to})"
                     ambient_videos.append(str(out_mp4))
-                    print(f"  [V7.2-3D GeoMap OK beat {bid}] {m_from}->{m_to}", flush=True)
+                    print(f"  [V9.2-3D GeoMap OK beat {bid}] {m_from}->{m_to}", flush=True)
 
             if not asset["local_video"]:
                 _glb_q = f"{beat.get('model_query','')} {beat.get('must_show','')} {beat.get('visual_rationale','')} {beat.get('caption_text','')} {topic}"
                 _glb_rel, _glb_src = fetch_real_glb_model(_glb_q, bid, media_dir, _v90_used_glbs)
-                asset["local_video"] = ""
-                asset["local_image"] = ""
-                asset["glb_url"] = _glb_rel or ""
-                asset["native_labels"] = False
-                asset["provider"] = _glb_src
-                print(f"  [V9.1-Real3D-GLB beat {bid}] {_glb_src} -> {_glb_rel or 'procedural_pbr'}", flush=True)
+                if _glb_rel:
+                    asset["local_video"] = ""
+                    asset["local_image"] = ""
+                    asset["glb_url"] = _glb_rel
+                    asset["native_labels"] = False
+                    asset["provider"] = _glb_src
+                    print(f"  [V9.2-Real3D-GLB OK beat {bid}] {_glb_src} -> {_glb_rel}", flush=True)
+                else:
+                    # ZERO flat blue sphere fallback: render bespoke GSAP cutaway OR real NASA/editorial media!
+                    l_hint = _v72_anim_layouts[_v72_anim_idx % len(_v72_anim_layouts)]
+                    _v72_anim_idx += 1
+                    ok_cg, src_cg = render_custom_gsap_explainer(beat, topic, out_mp4, mood=mood, duration_sec=8.0, layout_hint=l_hint)
+                    if ok_cg and out_mp4.is_file():
+                        asset["local_video"] = str(out_mp4)
+                        asset["native_labels"] = True
+                        asset["provider"] = f"v92_cutaway_{src_cg}"
+                        print(f"  [V9.2-CutawayGSAP OK beat {bid}] {src_cg}", flush=True)
+                    else:
+                        img_p = media_dir / f"beat_{bid:02d}_h3real.jpg"
+                        got_p, prov = fetch_real_editorial_photo(beat, topic, factsheet, img_p, used_urls, used_hashes, _v72_og_cache)
+                        if got_p and got_p.is_file():
+                            asset["local_image"] = str(got_p)
+                            ok_m2, src_m2 = motionize_image_to_1080p(got_p, out_mp4, duration_sec=8.0, move_idx=bid)
+                            if ok_m2 and out_mp4.is_file():
+                                asset["local_video"] = str(out_mp4)
+                            asset["provider"] = f"v92_h3real_{prov}"
+                            print(f"  [V9.2-H3RealMedia OK beat {bid}] {asset['provider']}", flush=True)
 
         elif vneed == "data_graphic":
             out_g = media_dir / f"beat_{bid:02d}_anim_data.mp4"
-            # V7.2: Bespoke non-repeating SVG+GSAP chart/comparison FIRST (NEVER repeat the same Manim circle!)
             l_hint = _v72_anim_layouts[(_v72_anim_idx + 1) % len(_v72_anim_layouts)]
             _v72_anim_idx += 1
             ok_da, src_da = render_custom_gsap_explainer(beat, topic, out_g, mood=mood, duration_sec=8.0, layout_hint=l_hint)
@@ -439,9 +464,16 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
                 asset["local_video"] = str(out_g)
                 asset["native_labels"] = True
                 asset["provider"] = src_da
-                print(f"  [V7.2-CustomData OK beat {bid}] {src_da}", flush=True)
+                print(f"  [V9.2-CustomData OK beat {bid}] {src_da}", flush=True)
             else:
-                _make_concrete_doc_visual(media_dir / f"beat_{bid:02d}_dg.jpg", out_g, "v72_dg_fallback")
+                img_p = media_dir / f"beat_{bid:02d}_dgreal.jpg"
+                got_p, prov = fetch_real_editorial_photo(beat, topic, factsheet, img_p, used_urls, used_hashes, _v72_og_cache)
+                if got_p and got_p.is_file():
+                    asset["local_image"] = str(got_p)
+                    ok_m2, _ = motionize_image_to_1080p(got_p, out_g, duration_sec=8.0, move_idx=bid)
+                    if ok_m2:
+                        asset["local_video"] = str(out_g)
+                    asset["provider"] = f"v92_dgreal_{prov}"
 
         elif vneed == "mechanism_diagram":
             out_m = media_dir / f"beat_{bid:02d}_anim_mech.mp4"
@@ -454,9 +486,16 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
                 asset["local_video"] = str(out_m)
                 asset["native_labels"] = True
                 asset["provider"] = src_m
-                print(f"  [V7.2-CustomMechanism OK beat {bid}] {src_m}", flush=True)
+                print(f"  [V9.2-CustomMechanism OK beat {bid}] {src_m}", flush=True)
             else:
-                _make_concrete_doc_visual(media_dir / f"beat_{bid:02d}_md.jpg", out_m, "v72_md_fallback")
+                img_p = media_dir / f"beat_{bid:02d}_mdreal.jpg"
+                got_p, prov = fetch_real_editorial_photo(beat, topic, factsheet, img_p, used_urls, used_hashes, _v72_og_cache)
+                if got_p and got_p.is_file():
+                    asset["local_image"] = str(got_p)
+                    ok_m2, _ = motionize_image_to_1080p(got_p, out_m, duration_sec=8.0, move_idx=bid)
+                    if ok_m2:
+                        asset["local_video"] = str(out_m)
+                    asset["provider"] = f"v92_mdreal_{prov}"
 
         elif vneed == "geo_map":
             m_from = str(beat.get("map_from") or (factsheet.get("places_involved") or ["INDIA"])[0])

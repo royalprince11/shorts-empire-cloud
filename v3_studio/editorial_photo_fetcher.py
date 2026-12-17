@@ -1,9 +1,5 @@
 """
-V7.2.1 Real Editorial Photo Fetcher & Smooth 2.5D Motionizer (0 Paid APIs, Cloud-CPU Safe)
-- Source 1: Verified news article `og:image` / `twitter:image`.
-- Source 2: Wikipedia Lead Photo API (curated high-res editorial photography for any real-world topic).
-- Source 3: NASA Open Image Library API (real space/science photography, no API key).
-- Source 4: Wikimedia Commons progressive search (shortens query automatically if 4 words miss).
+V9.2 Real Editorial Photo Fetcher & Vox-Style Motionizer (0 Paid APIs, Zero Publisher Logos)
 """
 import hashlib
 import html
@@ -19,11 +15,12 @@ from PIL import Image
 
 from .threejs_explainer import _find_ffmpeg
 
-UA = "ShortsEmpireEditorialBot/1.0 (https://github.com/royalprince11/shorts-empire-cloud)"
+UA = "ShortsEmpireV92-Editorial/1.0 (https://github.com/royalprince11/shorts-empire-cloud)"
 BAD_URL_WORDS = (
     "logo", "favicon", "avatar", "icon", "sprite", "badge", "banner-ad", "placeholder",
-    "default-image", "pixel", "tracking", "gravatar", "doubleclick", "1x1", ".svg", ".gif",
-    "flag_of_", "coat_of_arms", "commons-logo", "wikimedia-button",
+    "default-image", "default_image", "brand", "masthead", "og-default", "social-share",
+    "pixel", "tracking", "gravatar", "doubleclick", "1x1", ".svg", ".gif",
+    "flag_of_", "coat_of_arms", "commons-logo", "wikimedia-button", "bbc_news_logo",
 )
 
 
@@ -49,8 +46,24 @@ def extract_urls_from_factsheet(factsheet: Dict) -> List[str]:
     return urls[:16]
 
 
+def _is_flat_logo_or_graphic(im: Image.Image) -> bool:
+    """Reject solid-color publisher logos (BBC black/white, Red FO, etc.) via color-bucket dominance."""
+    small = im.convert("RGB").resize((64, 64))
+    arr = np.asarray(small, dtype=np.uint8)
+    if float(arr.astype(np.float32).std()) < 18.0:
+        return True
+    if float((arr.mean(axis=2) > 240).mean()) > 0.62:
+        return True
+    # Quantize RGB into 512 coarse bins (8x8x8); flat logos concentrate >72% pixels in <=3 bins
+    q = (arr // 32).astype(np.int32)
+    bins = q[:, :, 0] * 64 + q[:, :, 1] * 8 + q[:, :, 2]
+    counts = np.bincount(bins.ravel(), minlength=512)
+    top3_ratio = float(np.sort(counts)[-3:].sum()) / float(bins.size)
+    return top3_ratio > 0.72
+
+
 def _validate_and_save_photo(raw_bytes: bytes, out_jpg: Path, used_hashes: Set[str]) -> bool:
-    if not raw_bytes or len(raw_bytes) < 16_000:
+    if not raw_bytes or len(raw_bytes) < 18_000:
         return False
     tmp = out_jpg.with_suffix(".raw_dl")
     try:
@@ -58,17 +71,15 @@ def _validate_and_save_photo(raw_bytes: bytes, out_jpg: Path, used_hashes: Set[s
         with Image.open(tmp) as im:
             im = im.convert("RGB")
             w, h = im.size
-            if w < 520 or h < 340:
+            if w < 560 or h < 360:
                 return False
             aspect = w / float(h)
-            if aspect > 3.2 or aspect < 0.35:
+            if aspect > 2.8 or aspect < 0.35:
                 return False
-            arr = np.asarray(im.resize((64, 64)), dtype=np.float32)
-            if float(arr.std()) < 16.0:
+            if _is_flat_logo_or_graphic(im):
                 return False
-            if float((arr.mean(axis=2) > 242).mean()) > 0.68:
-                return False
-            dhash = hashlib.md5(arr.astype(np.uint8).tobytes()).hexdigest()
+            arr = np.asarray(im.resize((64, 64)), dtype=np.uint8)
+            dhash = hashlib.md5(arr.tobytes()).hexdigest()
             if dhash in used_hashes:
                 return False
             used_hashes.add(dhash)
@@ -102,39 +113,31 @@ def _download_image(url: str, out_jpg: Path, used_urls: Set[str], used_hashes: S
     return False
 
 
-def fetch_og_images_from_articles(article_urls: List[str], cache_pool: List[str]) -> List[str]:
-    if cache_pool:
-        return cache_pool
-    meta_pat = re.compile(
-        r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image(?::src)?)["\'][^>]+content=["\']([^"\']+)["\']|'
-        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\'](?:og:image|twitter:image(?::src)?)["\']',
-        flags=re.I,
-    )
-    found: List[str] = []
-    seen: Set[str] = set()
-    for aurl in article_urls[:10]:
-        try:
-            r = httpx.get(aurl, headers={"User-Agent": UA}, follow_redirects=True, timeout=9)
-            if r.status_code != 200:
-                continue
-            head = r.text[:45_000]
-            for m in meta_pat.finditer(head):
-                raw_u = html.unescape((m.group(1) or m.group(2) or "").strip())
-                if not raw_u:
-                    continue
-                img_u = urljoin(str(r.url), raw_u)
-                low = img_u.lower()
-                if img_u.startswith("http") and img_u not in seen and not any(b in low for b in BAD_URL_WORDS):
-                    seen.add(img_u)
-                    found.append(img_u)
-        except Exception:
-            continue
-    cache_pool.extend(found)
-    return cache_pool
+def fetch_nasa_real_photo(query: str, out_jpg: Path, used_urls: Set[str], used_hashes: Set[str]) -> Tuple[Optional[Path], str]:
+    clean_q = " ".join(re.findall(r"[A-Za-z0-9]+", query or "")[:4])
+    if not clean_q:
+        return None, "empty_nasa_q"
+    try:
+        r = httpx.get(
+            "https://images-api.nasa.gov/search",
+            params={"q": clean_q, "media_type": "image"},
+            headers={"User-Agent": UA},
+            timeout=14,
+        )
+        if r.status_code != 200:
+            return None, f"nasa_http_{r.status_code}"
+        items = ((r.json().get("collection") or {}).get("items") or [])[:10]
+        for it in items:
+            for lk in (it.get("links") or []):
+                href = str(lk.get("href") or "")
+                if href.startswith("http") and _download_image(href, out_jpg, used_urls, used_hashes):
+                    return out_jpg, f"nasa_real({clean_q[:22]})"
+    except Exception as exc:
+        return None, f"nasa_err:{str(exc)[:55]}"
+    return None, "nasa_no_match"
 
 
 def fetch_wikipedia_real_photo(query: str, out_jpg: Path, used_urls: Set[str], used_hashes: Set[str]) -> Tuple[Optional[Path], str]:
-    """Fetch curated high-res lead editorial photos from English Wikipedia articles (0 API key)."""
     clean_q = re.sub(r"[^a-zA-Z0-9\s-]", " ", query or "").strip()
     words = [w for w in clean_q.split() if len(w) > 1][:6]
     if not words:
@@ -163,47 +166,19 @@ def fetch_wikipedia_real_photo(query: str, out_jpg: Path, used_urls: Set[str], u
         cands = []
         for pg in pages:
             idx = int(pg.get("index") or 99)
-            thumb = (pg.get("thumbnail") or {}).get("source") or ""
-            orig = (pg.get("original") or {}).get("source") or ""
-            u = thumb or orig
+            u = (pg.get("thumbnail") or {}).get("source") or (pg.get("original") or {}).get("source") or ""
             if u and not any(b in u.lower() for b in BAD_URL_WORDS):
                 cands.append((idx, u))
         cands.sort(key=lambda x: x[0])
         for _, u in cands[:5]:
             if _download_image(u, out_jpg, used_urls, used_hashes):
-                return out_jpg, f"wikipedia_photo({q_str[:24]})"
+                return out_jpg, f"wikipedia_photo({q_str[:22]})"
     except Exception as exc:
-        return None, f"wiki_err:{str(exc)[:60]}"
+        return None, f"wiki_err:{str(exc)[:55]}"
     return None, "wiki_no_match"
 
 
-def fetch_nasa_real_photo(query: str, out_jpg: Path, used_urls: Set[str], used_hashes: Set[str]) -> Tuple[Optional[Path], str]:
-    """Fetch real NASA photography for space/science queries (100% free, 0 API key)."""
-    clean_q = " ".join(re.findall(r"[A-Za-z0-9]+", query or "")[:4])
-    if not clean_q:
-        return None, "empty_nasa_q"
-    try:
-        r = httpx.get(
-            "https://images-api.nasa.gov/search",
-            params={"q": clean_q, "media_type": "image"},
-            headers={"User-Agent": UA},
-            timeout=14,
-        )
-        if r.status_code != 200:
-            return None, f"nasa_http_{r.status_code}"
-        items = ((r.json().get("collection") or {}).get("items") or [])[:8]
-        for it in items:
-            for lk in (it.get("links") or []):
-                href = str(lk.get("href") or "")
-                if href.startswith("http") and _download_image(href, out_jpg, used_urls, used_hashes):
-                    return out_jpg, f"nasa_real({clean_q[:22]})"
-    except Exception as exc:
-        return None, f"nasa_err:{str(exc)[:60]}"
-    return None, "nasa_no_match"
-
-
 def fetch_wikimedia_real_photo(query: str, out_jpg: Path, used_urls: Set[str], used_hashes: Set[str]) -> Tuple[Optional[Path], str]:
-    """Progressive Wikimedia Commons bitmap search (tries full query, then top 2 keywords)."""
     clean_q = re.sub(r"[^a-zA-Z0-9\s-]", " ", query or "").strip()
     words = [w for w in clean_q.split() if len(w) > 2]
     if not words:
@@ -211,7 +186,6 @@ def fetch_wikimedia_real_photo(query: str, out_jpg: Path, used_urls: Set[str], u
     attempts = [" ".join(words[:4])]
     if len(words) > 2:
         attempts.append(" ".join(words[:2]))
-
     for q_str in attempts:
         try:
             r = httpx.get(
@@ -242,23 +216,50 @@ def fetch_wikimedia_real_photo(query: str, out_jpg: Path, used_urls: Set[str], u
                 if not infos:
                     continue
                 ii = infos[0]
-                mime = str(ii.get("mime") or "").lower()
-                if mime not in ("image/jpeg", "image/png", "image/webp"):
+                if str(ii.get("mime") or "").lower() not in ("image/jpeg", "image/png", "image/webp"):
                     continue
-                w = int(ii.get("width") or 0)
-                h = int(ii.get("height") or 0)
+                w, h = int(ii.get("width") or 0), int(ii.get("height") or 0)
                 if w < 600 or h < 380:
                     continue
-                url = str(ii.get("thumburl") or ii.get("url") or "")
-                if url:
-                    cands.append((w * h, url))
+                u = str(ii.get("thumburl") or ii.get("url") or "")
+                if u:
+                    cands.append((w * h, u))
             cands.sort(reverse=True)
             for _, u in cands[:5]:
                 if _download_image(u, out_jpg, used_urls, used_hashes):
-                    return out_jpg, f"wikimedia_real({q_str[:24]})"
+                    return out_jpg, f"wikimedia_real({q_str[:22]})"
         except Exception:
             continue
     return None, "wikimedia_no_match"
+
+
+def fetch_og_images_from_articles(article_urls: List[str], cache_pool: List[str]) -> List[str]:
+    if cache_pool:
+        return cache_pool
+    meta_pat = re.compile(
+        r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image(?::src)?)["\'][^>]+content=["\']([^"\']+)["\']|'
+        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\'](?:og:image|twitter:image(?::src)?)["\']',
+        flags=re.I,
+    )
+    found: List[str] = []
+    seen: Set[str] = set()
+    for aurl in article_urls[:8]:
+        try:
+            r = httpx.get(aurl, headers={"User-Agent": UA}, follow_redirects=True, timeout=8)
+            if r.status_code != 200:
+                continue
+            for m in meta_pat.finditer(r.text[:45_000]):
+                raw_u = html.unescape((m.group(1) or m.group(2) or "").strip())
+                if not raw_u:
+                    continue
+                img_u = urljoin(str(r.url), raw_u)
+                if img_u.startswith("http") and img_u not in seen and not any(b in img_u.lower() for b in BAD_URL_WORDS):
+                    seen.add(img_u)
+                    found.append(img_u)
+        except Exception:
+            continue
+    cache_pool.extend(found)
+    return cache_pool
 
 
 def fetch_real_editorial_photo(
@@ -270,23 +271,14 @@ def fetch_real_editorial_photo(
     used_hashes: Set[str],
     og_cache: List[str],
 ) -> Tuple[Optional[Path], str]:
-    """Fetch a verified real-world editorial photo: News OG -> NASA (if space) -> Wikipedia -> Wikimedia."""
-    art_urls = extract_urls_from_factsheet(factsheet)
-    if art_urls:
-        og_list = fetch_og_images_from_articles(art_urls, og_cache)
-        for u in list(og_list):
-            if u in used_urls:
-                continue
-            if _download_image(u, out_jpg, used_urls, used_hashes):
-                return out_jpg, "news_og_real_photo"
-
+    """Priority: NASA Images (space/science) -> Wikipedia Lead -> Wikimedia -> News OG LAST (logo-blocked)."""
     queries = [
         str(beat.get("must_show") or "").strip(),
         str(beat.get("search_query") or "").strip(),
         " ".join(re.findall(r"[A-Za-z0-9]+", topic)[:5]),
     ]
     blob = f"{topic} {' '.join(queries)}".lower()
-    is_space = any(w in blob for w in ("jwst", "webb", "nasa", "galaxy", "black hole", "space", "rocket", "saturn", "mars", "moon", "telescope", "planet", "cosmos", "star", "nebula", "orbit"))
+    is_space = any(w in blob for w in ("roman", "jwst", "webb", "hubble", "nasa", "spacex", "galaxy", "black hole", "space", "rocket", "saturn", "mars", "moon", "telescope", "planet", "cosmos", "star", "nebula", "orbit", "supernova", "meteor"))
 
     for q in queries:
         if not q:
@@ -301,6 +293,14 @@ def fetch_real_editorial_photo(
         p, prov = fetch_wikimedia_real_photo(q, out_jpg, used_urls, used_hashes)
         if p and p.is_file():
             return p, prov
+
+    # News OG LAST (filtered by strict logo-blocker so BBC / Red FO logos never slip through)
+    art_urls = extract_urls_from_factsheet(factsheet)
+    if art_urls:
+        for u in list(fetch_og_images_from_articles(art_urls, og_cache)):
+            if u not in used_urls and _download_image(u, out_jpg, used_urls, used_hashes):
+                return out_jpg, "news_og_verified_photo"
+
     return None, "no_editorial_photo"
 
 
@@ -310,39 +310,66 @@ def motionize_image_to_1080p(
     duration_sec: float = 8.0,
     move_idx: int = 0,
 ) -> Tuple[bool, str]:
-    """2x-supersampled FFmpeg Ken-Burns documentary camera motion (1080x1920 @ 30fps, 8.0s)."""
+    """
+    V9.2 Smart Framing Motionizer (1080x1920 @ 30fps):
+    - Landscape photos (w/h > 1.15): Vox/FactTechz dark blurred backdrop + sharp full-frame centered motion (ZERO blurry zoom crops!).
+    - Portrait/Square photos: 2x-supersampled smooth Ken-Burns motion.
+    """
     ff = _find_ffmpeg()
     if not ff or not img_path.is_file():
         return False, "missing_ffmpeg_or_img"
 
-    frames = max(180, int(round(max(7.8, duration_sec) * 30)))
-    moves = (
-        f"z='1.0+0.13*(on/{frames})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'",
-        f"z='1.13-0.13*(on/{frames})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'",
-        f"z='1.12':x='(iw-iw/zoom)*(on/{frames})':y='ih/2-(ih/zoom/2)'",
-        f"z='1.12':x='(iw-iw/zoom)*(1-on/{frames})':y='ih/2-(ih/zoom/2)'",
-    )
-    move_names = ("zoom_in", "zoom_out", "pan_right", "pan_left")
-    m_i = move_idx % len(moves)
-
-    vf = (
-        f"scale=2160:3840:force_original_aspect_ratio=increase:flags=lanczos,"
-        f"crop=2160:3840,"
-        f"zoompan={moves[m_i]}:d={frames}:s=1080x1920:fps=30,"
-        f"eq=contrast=1.06:saturation=1.08:brightness=-0.02,"
-        f"vignette=PI/4.8,"
-        f"format=yuv420p"
-    )
+    with Image.open(img_path) as im:
+        w, h = im.size
+    dur = max(7.8, float(duration_sec))
+    frames = max(180, int(round(dur * 30)))
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
-    cmd = [
-        ff, "-y", "-i", str(img_path),
-        "-vf", vf, "-t", f"{frames / 30.0:.2f}", "-r", "30", "-an",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
-        "-g", "15", "-keyint_min", "15", "-bf", "0",
-        "-video_track_timescale", "30000", "-movflags", "+faststart",
-        str(out_mp4),
-    ]
+
+    if (w / float(max(1, h))) > 1.15:
+        fg_w = 1020
+        fg_h = max(540, min(1160, int(round(fg_w * h / float(w))) & ~1))
+        z_expr = f"1.0+0.10*(on/{frames})" if (move_idx % 2 == 0) else f"1.10-0.10*(on/{frames})"
+        fc = (
+            f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,"
+            f"crop=1080:1920,boxblur=24:4,eq=brightness=-0.24:saturation=0.82[bg];"
+            f"[1:v]scale={fg_w*2}:{fg_h*2}:flags=lanczos,"
+            f"zoompan=z='{z_expr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={fg_w}x{fg_h}:fps=30,"
+            f"eq=contrast=1.06:saturation=1.08,pad={fg_w+6}:{fg_h+6}:3:3:color=0x38BDF8[fg];"
+            f"[bg][fg]overlay=(W-w)/2:(H-h)/2-40:shortest=1,vignette=PI/5,format=yuv420p[out]"
+        )
+        cmd = [
+            ff, "-y",
+            "-loop", "1", "-framerate", "30", "-t", f"{dur:.2f}", "-i", str(img_path),
+            "-i", str(img_path),
+            "-filter_complex", fc, "-map", "[out]",
+            "-t", f"{dur:.2f}", "-r", "30", "-an",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+            "-g", "15", "-keyint_min", "15", "-bf", "0",
+            "-video_track_timescale", "30000", "-movflags", "+faststart",
+            str(out_mp4),
+        ]
+        tag = "v92_vox_landscape"
+    else:
+        moves = (
+            f"z='1.0+0.12*(on/{frames})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'",
+            f"z='1.12-0.12*(on/{frames})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'",
+        )
+        vf = (
+            f"scale=2160:3840:force_original_aspect_ratio=increase:flags=lanczos,"
+            f"crop=2160:3840,zoompan={moves[move_idx % 2]}:d={frames}:s=1080x1920:fps=30,"
+            f"eq=contrast=1.06:saturation=1.08:brightness=-0.02,vignette=PI/4.8,format=yuv420p"
+        )
+        cmd = [
+            ff, "-y", "-i", str(img_path),
+            "-vf", vf, "-t", f"{dur:.2f}", "-r", "30", "-an",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+            "-g", "15", "-keyint_min", "15", "-bf", "0",
+            "-video_track_timescale", "30000", "-movflags", "+faststart",
+            str(out_mp4),
+        ]
+        tag = "v92_portrait_motion"
+
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
     if r.returncode == 0 and out_mp4.is_file() and out_mp4.stat().st_size > 40_000:
-        return True, f"v72_motion2d({move_names[m_i]})"
-    return False, f"motionize_fail:{(r.stderr or '')[-160:]}"
+        return True, tag
+    return False, f"motionize_fail:{(r.stderr or '')[-180:]}"
