@@ -30,8 +30,8 @@ from .theme_engine_v93 import pick_topic_theme, pick_r3f_scene_sequence
 from .real_footage_fetcher import fetch_nasa_real_video
 from .depth3d_engine import generate_photorealistic_scene
 from .manim_engine import render_manim_beat
-from .blender_3d_engine import render_blender_3d_beat
 from .blender_studio_v10 import pick_procedural_cycles_kind
+from .blender_studio_v10 import render_blender_3d_beat, pick_procedural_cycles_kind
 
 _BAD_IMG_DOMAINS = (
     "shutterstock.com", "gettyimages.com", "istockphoto.com", "alamy.com",
@@ -442,7 +442,8 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
                 _b_title = str(ex.get("title") or beat.get("lower_third_tag") or topic)[:30]
                 _b_eye = str(ex.get("eyebrow") or "3D ENGINEERING CUTAWAY")[:24]
 
-                ok_cy, src_cy = render_blender_3d_beat(
+                from .blender_studio_v10 import render_blender_3d_beat as _v103_render_blender_3d_beat
+                ok_cy, src_cy = _v103_render_blender_3d_beat(
                     glb_path=_glb_local,
                     out_mp4=out_mp4,
                     title=_b_title,
