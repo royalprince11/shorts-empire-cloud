@@ -715,16 +715,17 @@ const Hero3DStage: React.FC<{ beat: V3Beat; palette: V3Palette; isHook?: boolean
     const _b: any = beat;
     const kind = pickR3FSceneKind(
       `${_b.lower_third_tag || ""} ${_b.caption_text || ""} ${_b.title || ""} ${_b.visual_rationale || ""}`,
-      String(_b.r3f_scene || _b.hero_3d_template || "")
+      String(_b.r3f_scene || _b.hero_3d_template || ""),
+      Number(_b.beat_id || _b.id || 0)
     );
     return (
       <R3F3DStage
         glbUrl={String(_b.glb_url || "")}
         sceneKind={kind}
-        accent={palette.accent}
-        secondary={(palette as any).secondary || "#FACC15"}
-        bgDeep={palette.bgDeep}
-        eyebrow={String(_b.eyebrow || (_b.glb_url ? "3D CUTAWAY" : "3D ENGINE")).slice(0, 26)}
+        accent={String(_b.theme_accent || palette.accent)}
+        secondary={String(_b.theme_secondary || (palette as any).secondary || "#A855F7")}
+        bgDeep={String(_b.theme_bg || palette.bgDeep)}
+        eyebrow={String(_b.eyebrow || (_b.glb_url ? "3D MODEL CUTAWAY" : "3D SIMULATION")).slice(0, 26)}
         title={String(_b.title || _b.lower_third_tag || "").slice(0, 34)}
         isHook={isHook}
         durationFrames={beat.duration_frames}

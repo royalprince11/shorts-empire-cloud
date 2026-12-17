@@ -26,6 +26,7 @@ from .wan_zerogpu import render_wan22_3d_explainer
 from .dynamic_anim_explainer import render_custom_gsap_explainer
 from .editorial_photo_fetcher import fetch_real_editorial_photo, motionize_image_to_1080p
 from .glb_asset_fetcher import fetch_real_glb_model, reset_staged_models_dir
+from .theme_engine_v93 import pick_topic_theme, pick_r3f_scene_sequence
 from .real_footage_fetcher import fetch_nasa_real_video
 from .depth3d_engine import generate_photorealistic_scene
 from .manim_engine import render_manim_beat
@@ -314,6 +315,10 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
     ambient_photos: List[str] = []
     _v72_og_cache: List[str] = []
     _v90_used_glbs = set()
+    _v93_theme = pick_topic_theme(topic, str(script_plan.get('accent_mood') or ''))
+    _v93_3d_seq = pick_r3f_scene_sequence(topic)
+    _v93_3d_idx = 0
+    print(f"  [V9.3-Theme] Active topic palette: {_v93_theme['name']} (accent={_v93_theme['accent']}, sec={_v93_theme['secondary']})", flush=True)
     reset_staged_models_dir()
     _v72_anim_idx = 0
     _v72_anim_layouts = ['schematic_cutaway', 'horizontal_bar_chart', 'split_vs_comparison', 'code_terminal_trace', 'timeline_chain']
@@ -378,7 +383,7 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
                     asset["native_labels"] = False
                     asset["provider"] = _nv_src
                     ambient_videos.append(str(_got_nv))
-                    print(f"  [V9.2-RealVideo OK beat {bid}] {_nv_src}", flush=True)
+                    print(f"  [V9.3-RealVideo OK beat {bid}] {_nv_src}", flush=True)
 
             if not asset["local_video"]:
                 img_p = media_dir / f"beat_{bid:02d}_real.jpg"
@@ -390,13 +395,13 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
                     asset["provider"] = prov
                     ambient_photos.append(str(got_p))
                     mot_mp4 = media_dir / f"beat_{bid:02d}_real_mot.mp4"
-                    ok_m2, src_m2 = motionize_image_to_1080p(got_p, mot_mp4, duration_sec=8.0, move_idx=bid)
+                    ok_m2, src_m2 = motionize_image_to_1080p(got_p, mot_mp4, duration_sec=8.0, move_idx=bid, border_hex=_v93_theme["border_hex"])
                     if ok_m2 and mot_mp4.is_file():
                         asset["local_video"] = str(mot_mp4)
                         asset["native_labels"] = False
                         asset["provider"] = f"{prov}+{src_m2}"
                         ambient_videos.append(str(mot_mp4))
-                    print(f"  [V9.2-RealPhoto OK beat {bid}] {asset['provider']}", flush=True)
+                    print(f"  [V9.3-RealPhoto OK beat {bid}] {asset['provider']}", flush=True)
 
         elif vneed == "hero_3d":
             out_mp4 = media_dir / f"beat_{bid:02d}_3d.mp4"
@@ -418,44 +423,28 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
                 if ok_t and out_mp4.is_file():
                     asset["local_video"] = str(out_mp4)
                     asset["native_labels"] = True
-                    asset["provider"] = f"v92_geomap({m_from}->{m_to})"
+                    asset["provider"] = f"v93_geomap({m_from}->{m_to})"
                     ambient_videos.append(str(out_mp4))
-                    print(f"  [V9.2-3D GeoMap OK beat {bid}] {m_from}->{m_to}", flush=True)
+                    print(f"  [V9.3-3D GeoMap OK beat {bid}] {m_from}->{m_to}", flush=True)
 
             if not asset["local_video"]:
+                # V9.3 DUAL 3D ENGINE: On-Topic Real .GLB OR Distinct Multi-Part Parametric Three.js/R3F World (NEVER collapses to 2D!)
                 _glb_q = f"{beat.get('model_query','')} {beat.get('must_show','')} {beat.get('visual_rationale','')} {beat.get('caption_text','')} {topic}"
                 _glb_rel, _glb_src = fetch_real_glb_model(_glb_q, bid, media_dir, _v90_used_glbs)
-                if _glb_rel:
-                    asset["local_video"] = ""
-                    asset["local_image"] = ""
-                    asset["glb_url"] = _glb_rel
-                    asset["native_labels"] = False
-                    asset["provider"] = _glb_src
-                    print(f"  [V9.2-Real3D-GLB OK beat {bid}] {_glb_src} -> {_glb_rel}", flush=True)
-                else:
-                    # ZERO flat blue sphere fallback: render bespoke GSAP cutaway OR real NASA/editorial media!
-                    l_hint = _v72_anim_layouts[_v72_anim_idx % len(_v72_anim_layouts)]
-                    _v72_anim_idx += 1
-                    ok_cg, src_cg = render_custom_gsap_explainer(beat, topic, out_mp4, mood=mood, duration_sec=8.0, layout_hint=l_hint)
-                    if ok_cg and out_mp4.is_file():
-                        asset["local_video"] = str(out_mp4)
-                        asset["native_labels"] = True
-                        asset["provider"] = f"v92_cutaway_{src_cg}"
-                        print(f"  [V9.2-CutawayGSAP OK beat {bid}] {src_cg}", flush=True)
-                    else:
-                        img_p = media_dir / f"beat_{bid:02d}_h3real.jpg"
-                        got_p, prov = fetch_real_editorial_photo(beat, topic, factsheet, img_p, used_urls, used_hashes, _v72_og_cache)
-                        if got_p and got_p.is_file():
-                            asset["local_image"] = str(got_p)
-                            ok_m2, src_m2 = motionize_image_to_1080p(got_p, out_mp4, duration_sec=8.0, move_idx=bid)
-                            if ok_m2 and out_mp4.is_file():
-                                asset["local_video"] = str(out_mp4)
-                            asset["provider"] = f"v92_h3real_{prov}"
-                            print(f"  [V9.2-H3RealMedia OK beat {bid}] {asset['provider']}", flush=True)
+                _r3f_kind = _v93_3d_seq[_v93_3d_idx % len(_v93_3d_seq)]
+                _v93_3d_idx += 1
+                beat["r3f_scene"] = _r3f_kind
+                asset["local_video"] = ""
+                asset["local_image"] = ""
+                asset["glb_url"] = _glb_rel or ""
+                asset["r3f_scene"] = _r3f_kind
+                asset["native_labels"] = False
+                asset["provider"] = _glb_src if _glb_rel else f"v93_multipart_r3f({_r3f_kind})"
+                print(f"  [V9.3-Real3D beat {bid}] {asset['provider']} (theme={_v93_theme['name']})", flush=True)
 
         elif vneed == "data_graphic":
             out_g = media_dir / f"beat_{bid:02d}_anim_data.mp4"
-            l_hint = _v72_anim_layouts[(_v72_anim_idx + 1) % len(_v72_anim_layouts)]
+            l_hint = "horizontal_bar_chart" if (_v72_anim_idx % 2 == 0) else "split_vs_comparison"
             _v72_anim_idx += 1
             ok_da, src_da = render_custom_gsap_explainer(beat, topic, out_g, mood=mood, duration_sec=8.0, layout_hint=l_hint)
             if not ok_da:
@@ -464,20 +453,20 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
                 asset["local_video"] = str(out_g)
                 asset["native_labels"] = True
                 asset["provider"] = src_da
-                print(f"  [V9.2-CustomData OK beat {bid}] {src_da}", flush=True)
+                print(f"  [V9.3-CustomData OK beat {bid}] {src_da}", flush=True)
             else:
                 img_p = media_dir / f"beat_{bid:02d}_dgreal.jpg"
                 got_p, prov = fetch_real_editorial_photo(beat, topic, factsheet, img_p, used_urls, used_hashes, _v72_og_cache)
                 if got_p and got_p.is_file():
                     asset["local_image"] = str(got_p)
-                    ok_m2, _ = motionize_image_to_1080p(got_p, out_g, duration_sec=8.0, move_idx=bid)
+                    ok_m2, _ = motionize_image_to_1080p(got_p, out_g, duration_sec=8.0, move_idx=bid, border_hex=_v93_theme["border_hex"])
                     if ok_m2:
                         asset["local_video"] = str(out_g)
-                    asset["provider"] = f"v92_dgreal_{prov}"
+                    asset["provider"] = f"v93_dgreal_{prov}"
 
         elif vneed == "mechanism_diagram":
             out_m = media_dir / f"beat_{bid:02d}_anim_mech.mp4"
-            l_hint = _v72_anim_layouts[_v72_anim_idx % len(_v72_anim_layouts)]
+            l_hint = "schematic_cutaway" if (_v72_anim_idx % 2 == 0) else "timeline_chain"
             _v72_anim_idx += 1
             ok_m, src_m = render_custom_gsap_explainer(beat, topic, out_m, mood=mood, duration_sec=8.0, layout_hint=l_hint)
             if not ok_m:
@@ -486,16 +475,16 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
                 asset["local_video"] = str(out_m)
                 asset["native_labels"] = True
                 asset["provider"] = src_m
-                print(f"  [V9.2-CustomMechanism OK beat {bid}] {src_m}", flush=True)
+                print(f"  [V9.3-CustomMechanism OK beat {bid}] {src_m}", flush=True)
             else:
                 img_p = media_dir / f"beat_{bid:02d}_mdreal.jpg"
                 got_p, prov = fetch_real_editorial_photo(beat, topic, factsheet, img_p, used_urls, used_hashes, _v72_og_cache)
                 if got_p and got_p.is_file():
                     asset["local_image"] = str(got_p)
-                    ok_m2, _ = motionize_image_to_1080p(got_p, out_m, duration_sec=8.0, move_idx=bid)
+                    ok_m2, _ = motionize_image_to_1080p(got_p, out_m, duration_sec=8.0, move_idx=bid, border_hex=_v93_theme["border_hex"])
                     if ok_m2:
                         asset["local_video"] = str(out_m)
-                    asset["provider"] = f"v92_mdreal_{prov}"
+                    asset["provider"] = f"v93_mdreal_{prov}"
 
         elif vneed == "geo_map":
             m_from = str(beat.get("map_from") or (factsheet.get("places_involved") or ["INDIA"])[0])

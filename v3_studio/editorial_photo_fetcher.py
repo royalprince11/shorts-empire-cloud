@@ -1,5 +1,5 @@
 """
-V9.2 Real Editorial Photo Fetcher & Vox-Style Motionizer (0 Paid APIs, Zero Publisher Logos)
+V9.3 Real Editorial Photo Fetcher & Topic-Themed Multi-Style Motionizer (Zero Publisher Logos)
 """
 import hashlib
 import html
@@ -15,7 +15,7 @@ from PIL import Image
 
 from .threejs_explainer import _find_ffmpeg
 
-UA = "ShortsEmpireV92-Editorial/1.0 (https://github.com/royalprince11/shorts-empire-cloud)"
+UA = "ShortsEmpireV93-Editorial/1.0 (https://github.com/royalprince11/shorts-empire-cloud)"
 BAD_URL_WORDS = (
     "logo", "favicon", "avatar", "icon", "sprite", "badge", "banner-ad", "placeholder",
     "default-image", "default_image", "brand", "masthead", "og-default", "social-share",
@@ -47,19 +47,16 @@ def extract_urls_from_factsheet(factsheet: Dict) -> List[str]:
 
 
 def _is_flat_logo_or_graphic(im: Image.Image) -> bool:
-    """Reject solid-color publisher logos (BBC black/white, Red FO, etc.) via color-bucket dominance."""
     small = im.convert("RGB").resize((64, 64))
     arr = np.asarray(small, dtype=np.uint8)
     if float(arr.astype(np.float32).std()) < 18.0:
         return True
     if float((arr.mean(axis=2) > 240).mean()) > 0.62:
         return True
-    # Quantize RGB into 512 coarse bins (8x8x8); flat logos concentrate >72% pixels in <=3 bins
     q = (arr // 32).astype(np.int32)
     bins = q[:, :, 0] * 64 + q[:, :, 1] * 8 + q[:, :, 2]
     counts = np.bincount(bins.ravel(), minlength=512)
-    top3_ratio = float(np.sort(counts)[-3:].sum()) / float(bins.size)
-    return top3_ratio > 0.72
+    return (float(np.sort(counts)[-3:].sum()) / float(bins.size)) > 0.72
 
 
 def _validate_and_save_photo(raw_bytes: bytes, out_jpg: Path, used_hashes: Set[str]) -> bool:
@@ -271,7 +268,6 @@ def fetch_real_editorial_photo(
     used_hashes: Set[str],
     og_cache: List[str],
 ) -> Tuple[Optional[Path], str]:
-    """Priority: NASA Images (space/science) -> Wikipedia Lead -> Wikimedia -> News OG LAST (logo-blocked)."""
     queries = [
         str(beat.get("must_show") or "").strip(),
         str(beat.get("search_query") or "").strip(),
@@ -294,7 +290,6 @@ def fetch_real_editorial_photo(
         if p and p.is_file():
             return p, prov
 
-    # News OG LAST (filtered by strict logo-blocker so BBC / Red FO logos never slip through)
     art_urls = extract_urls_from_factsheet(factsheet)
     if art_urls:
         for u in list(fetch_og_images_from_articles(art_urls, og_cache)):
@@ -309,11 +304,12 @@ def motionize_image_to_1080p(
     out_mp4: Path,
     duration_sec: float = 8.0,
     move_idx: int = 0,
+    border_hex: str = "0xF59E0B",
 ) -> Tuple[bool, str]:
     """
-    V9.2 Smart Framing Motionizer (1080x1920 @ 30fps):
-    - Landscape photos (w/h > 1.15): Vox/FactTechz dark blurred backdrop + sharp full-frame centered motion (ZERO blurry zoom crops!).
-    - Portrait/Square photos: 2x-supersampled smooth Ken-Burns motion.
+    V9.3 Topic-Themed Multi-Style Motionizer (1080x1920 @ 30fps):
+    - Alternates between Vox Dark-Glass Framed Landscape (with dynamic topic border!)
+      and Full-Bleed Documentary Camera Motion so photos never look repetitive.
     """
     ff = _find_ffmpeg()
     if not ff or not img_path.is_file():
@@ -324,18 +320,20 @@ def motionize_image_to_1080p(
     dur = max(7.8, float(duration_sec))
     frames = max(180, int(round(dur * 30)))
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    aspect = w / float(max(1, h))
+    bcol = border_hex if border_hex.startswith("0x") else ("0x" + border_hex.lstrip("#"))
 
-    if (w / float(max(1, h))) > 1.15:
-        fg_w = 1020
-        fg_h = max(540, min(1160, int(round(fg_w * h / float(w))) & ~1))
-        z_expr = f"1.0+0.10*(on/{frames})" if (move_idx % 2 == 0) else f"1.10-0.10*(on/{frames})"
+    if aspect > 1.25 and (move_idx % 2 == 0 or aspect > 1.55):
+        fg_w = 1004
+        fg_h = max(560, min(1120, int(round(fg_w * h / float(w))) & ~1))
+        z_expr = f"1.0+0.11*(on/{frames})" if (move_idx % 4 < 2) else f"1.11-0.11*(on/{frames})"
         fc = (
             f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,"
-            f"crop=1080:1920,boxblur=24:4,eq=brightness=-0.24:saturation=0.82[bg];"
+            f"crop=1080:1920,boxblur=24:4,eq=brightness=-0.26:saturation=0.80[bg];"
             f"[1:v]scale={fg_w*2}:{fg_h*2}:flags=lanczos,"
             f"zoompan=z='{z_expr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={fg_w}x{fg_h}:fps=30,"
-            f"eq=contrast=1.06:saturation=1.08,pad={fg_w+6}:{fg_h+6}:3:3:color=0x38BDF8[fg];"
-            f"[bg][fg]overlay=(W-w)/2:(H-h)/2-40:shortest=1,vignette=PI/5,format=yuv420p[out]"
+            f"eq=contrast=1.07:saturation=1.09,pad={fg_w+6}:{fg_h+6}:3:3:color={bcol}[fg];"
+            f"[bg][fg]overlay=(W-w)/2:(H-h)/2-45:shortest=1,vignette=PI/5,format=yuv420p[out]"
         )
         cmd = [
             ff, "-y",
@@ -348,16 +346,17 @@ def motionize_image_to_1080p(
             "-video_track_timescale", "30000", "-movflags", "+faststart",
             str(out_mp4),
         ]
-        tag = "v92_vox_landscape"
+        tag = f"v93_vox_framed({bcol})"
     else:
         moves = (
-            f"z='1.0+0.12*(on/{frames})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'",
-            f"z='1.12-0.12*(on/{frames})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'",
+            f"z='1.02+0.11*(on/{frames})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'",
+            f"z='1.13-0.11*(on/{frames})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'",
+            f"z='1.12':x='(iw-iw/zoom)*(on/{frames})':y='ih/2-(ih/zoom/2)'",
         )
         vf = (
             f"scale=2160:3840:force_original_aspect_ratio=increase:flags=lanczos,"
-            f"crop=2160:3840,zoompan={moves[move_idx % 2]}:d={frames}:s=1080x1920:fps=30,"
-            f"eq=contrast=1.06:saturation=1.08:brightness=-0.02,vignette=PI/4.8,format=yuv420p"
+            f"crop=2160:3840,zoompan={moves[move_idx % 3]}:d={frames}:s=1080x1920:fps=30,"
+            f"eq=contrast=1.07:saturation=1.10:brightness=-0.03,vignette=PI/4.6,format=yuv420p"
         )
         cmd = [
             ff, "-y", "-i", str(img_path),
@@ -367,7 +366,7 @@ def motionize_image_to_1080p(
             "-video_track_timescale", "30000", "-movflags", "+faststart",
             str(out_mp4),
         ]
-        tag = "v92_portrait_motion"
+        tag = "v93_fullbleed_motion"
 
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
     if r.returncode == 0 and out_mp4.is_file() and out_mp4.stat().st_size > 40_000:

@@ -302,9 +302,16 @@ def _v50_sanitize_staged_videos(props_dict: dict, remotion_public: Path) -> None
 
             checked[rel] = True
 
-    # V9.2 Unconditional GLB Passthrough + Zero-Blank Guard + Interlink Audit
-    good_vids = []
-    good_imgs = []
+    # V9.3 Dynamic Topic Theme + Guaranteed Distinct 3D R3F + GLB Passthrough + Audit
+    from .theme_engine_v93 import pick_topic_theme as _v93_pick_th, pick_r3f_scene_sequence as _v93_pick_3d
+    _topic_str = str(props_dict.get("title") or props_dict.get("topic") or props_dict.get("hook_top") or "")
+    _th = _v93_pick_th(_topic_str, str(props_dict.get("accent_mood") or ""))
+    _seq3d = _v93_pick_3d(_topic_str)
+    _idx3d = 0
+    if not props_dict.get("accent_mood") or props_dict.get("accent_mood") == "cyan_tech":
+        props_dict["accent_mood"] = _th["mood_alias"]
+
+    good_vids, good_imgs = [], []
     beats_all = list(_iter_media_dicts(props_dict))
     for b in beats_all:
         vu = str(b.get("video_url") or "").strip()
@@ -316,21 +323,28 @@ def _v50_sanitize_staged_videos(props_dict: dict, remotion_public: Path) -> None
 
     for idx_b, b in enumerate(beats_all):
         _bid = int(b.get("beat_id") or b.get("id") or (idx_b + 1))
+        b["theme_bg"] = _th["bg"]
+        b["theme_accent"] = _th["accent"]
+        b["theme_secondary"] = _th["secondary"]
         _vu = str(b.get("video_url") or "").strip()
         _iu = str(b.get("image_url") or "").strip()
+        _vn = str(b.get("visual_need") or b.get("visual_type") or "").lower()
         _glb_f = ROOT_DIR / "engines" / "remotion_studio" / "public" / "v9_models" / f"beat_{_bid:02d}_model.glb"
         if not _vu and not _iu and _glb_f.is_file():
             b["glb_url"] = f"v9_models/beat_{_bid:02d}_model.glb"
+        if _vn == "hero_3d" and not _vu:
+            if not b.get("r3f_scene"):
+                b["r3f_scene"] = _seq3d[_idx3d % len(_seq3d)]
+            _idx3d += 1
         _gu = str(b.get("glb_url") or "").strip()
-        _vn = str(b.get("visual_need") or b.get("visual_type") or "").lower()
-        if not _vu and not _iu and not _gu and _vn != "editorial_quote":
+        if not _vu and not _iu and not _gu and _vn not in ("editorial_quote", "hero_3d"):
             if good_vids:
                 b["video_url"] = good_vids[idx_b % len(good_vids)]
             elif good_imgs:
                 b["image_url"] = good_imgs[idx_b % len(good_imgs)]
         print(
-            f"  [V9.2-INTERLINK-AUDIT] beat {_bid:02d} ({_vn or 'auto'}): "
-            f"vid={bool(b.get('video_url'))} img={bool(b.get('image_url'))} glb={b.get('glb_url') or 'none'}",
+            f"  [V9.3-AUDIT] beat {_bid:02d} ({_vn or 'auto'} | theme={_th['name']}): "
+            f"vid={bool(b.get('video_url'))} glb={b.get('glb_url') or 'none'} r3f={b.get('r3f_scene') or 'none'}",
             flush=True,
         )
 

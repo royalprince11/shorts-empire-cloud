@@ -294,33 +294,29 @@ def write_v3_script(factsheet: Dict, mode: str = 'balanced') -> Dict:
     )
 
     story_craft = (
-        "\n\nSTORYTELLING, FACT-LOCK & VISUAL VARIETY MANDATE (V7.2 — FACTTECHZ + PROFESSOR OF HOW):\n"
-        "- HARD BAN ON BORING NEWS-BULLETIN PHRASES: NEVER write 'X ki report ke mutabiq', 'ka claim hai', 'kharij kar diya', 'khatra mandra raha hai', or 'aaiye jaante hain'!\n"
-        "- STRICT SINGLE-FACT CONSISTENCY & ZERO REPETITION:\n"
-        "    * NEVER contradict numbers across beats (e.g., NEVER say 283 in Beat 2 and 286 in Beat 5 — lock ONE verified figure per metric!).\n"
-        "    * NEVER repeat the same sentence, warning, or call-to-action twice! Every beat MUST advance the story with brand-new information.\n"
-        "- BUILD A TIGHT 8-TO-10 BEAT FAST-CUT MINI-DOCUMENTARY (145 to 172 Hinglish words, ~42-48s):\n"
-        "    * Beat 1 (SHOCK HOOK + REAL-WORLD STAKES): Open with a dramatic paradox or personal impact on the viewer's life/money/safety.\n"
-        "    * Beat 2 (VERIFIED SCALE): Prove why it's huge using 1 concrete real-world fact.\n"
-        "    * Beat 3-5 (PROFESSOR OF HOW PHYSICAL 'HOW' BREAKDOWN): Explain the actual underlying engineering, biology, physics, or system mechanism step-by-step.\n"
-        "    * Beat 6 (UNDENIABLE VERIFIED DATA): Drop ONLY ONE `data_graphic` beat in the entire Short (never two!).\n"
-        "    * Beat 7-8 (TWIST + REAL-WORLD IMPACT): Reveal the surprising catch or consequence.\n"
-        "    * Beat 9-10 (SHARP MIC-DROP PAYOFF): 1 unforgettable closing thought (NO repetitive 'update karo' filler!).\n"
+        "\n\nSTORYTELLING, NATURAL HINGLISH & RETENTION MANDATE (V9.3 — FACTTECHZ + PROFESSOR OF HOW):\n"
+        "- SOUND LIKE A REAL HUMAN STORYTELLER, NOT A ROBOTIC TRANSLATION: Use crisp, punchy spoken Hinglish ('5 lakh 4K TV ek saath lagane padenge', NOT stiff English like 'full planned images ko display karne ke liye').\n"
+        "- STRICT SINGLE-FACT LOCK & ZERO REPETITION: Never contradict numbers across beats and never repeat the same point twice.\n"
+        "- TIGHT 8-BEAT CINEMATIC ARC (140 to 165 Hinglish words, ~40-46s):\n"
+        "    * Beat 1 (REAL_MEDIA — 3-SEC SHOCK HOOK): Mind-blowing visual paradox or record that makes viewers stop scrolling.\n"
+        "    * Beat 2 (HERO_3D — 3D SCALE/SUBJECT REVEAL): Introduce the exact machine/phenomenon with a 3D visual breakdown.\n"
+        "    * Beat 3 (REAL_MEDIA — REAL WORLD PROOF): Real NASA/documentary proof or surprising twist.\n"
+        "    * Beat 4 (MECHANISM_DIAGRAM — PROFESSOR OF HOW 'HOW'): Explain the exact internal working in 3 ultra-short steps.\n"
+        "    * Beat 5 (HERO_3D — 3D DEEP DIVE): Second distinct 3D cutaway/fly-through showing the hidden scale.\n"
+        "    * Beat 6 (DATA_GRAPHIC — 1 UNDENIABLE STAT): ONE crisp comparison number (never two data_graphics!).\n"
+        "    * Beat 7 (REAL_MEDIA — REAL IMPACT): What scientists/people are discovering right now.\n"
+        "    * Beat 8 (HERO_3D or REAL_MEDIA — UNFORGETTABLE MIC-DROP PAYOFF): End with a sharp thought-provoking punchline or question — NEVER end abruptly mid-thought!\n"
         "- STRICT PHONETIC TTS & ROMAN CAPTION LOCK:\n"
-        "    * `caption_text`: 100% Roman Hinglish ASCII (ZERO Devanagari characters).\n"
-        "    * `tts_devanagari`: 100% pure Devanagari — phonetically transliterate ALL English words & brands (e.g. 'एप्पल', 'सैमसंग', 'नेवल', 'लैब', 'कोड').\n"
-        "- INCLUDE top-level `visual_style_bible`: 1 sentence locking a unified high-contrast documentary photography + photorealistic engineering cutaway look across the Short."
+        "    * `caption_text`: 100% Roman Hinglish ASCII (ZERO Devanagari).\n"
+        "    * `tts_devanagari`: 100% pure Devanagari — write natural Indian pronunciation for English words & add punctuation (`,` / `—` / `?`) for expressive voice pauses!"
     )
     mode_directive = story_craft
     if mode == "explainer3d":
         mode_directive += (
-            "\n\nV7.2 ANTI-CLONE & REAL-PHOTO VISUAL MIX (ZERO REPEATED TEMPLATES, ZERO RUBBISH 3D CLIPART!):\n"
-            "- NEVER use more than 1 `data_graphic` beat and NEVER more than 1 `mechanism_diagram` beat in the entire Short! (Zero repeated rings/charts!)\n"
-            "- USE THIS EXACT HIGH-VARIETY MIX:\n"
-            "    * 4 beats as `real_media`: real-world documentary photographs (always write a concrete, specific `must_show` phrase like 'rocket launch pad night flame' or 'surgeon operating room monitor' — NEVER vague abstract words!).\n"
-            "    * 3 to 4 beats as `hero_3d` (`hero_3d_template='3d_cinematic_scene'`): CONCRETE photorealistic technical cutaways or physical documentary scenes. STRICTLY BAN 3D warning triangles, exclamation icons, floating cubes, glass monoliths, empty rooms, or random buildings!\n"
-            "    * 1 beat as `mechanism_diagram` (3 ultra-short physical mechanism steps) + 1 beat as `data_graphic` (1 verified number from factsheet) — NEVER back-to-back!\n"
-            "    * If IS_GEOGRAPHIC=True, include 1 `geo_map` beat (real Three.js 3D Map) and NEVER ask image AI to draw maps."
+            "\n\nV9.3 VISUAL RHYTHM LOCK (ZERO BACK-TO-BACK 2D GRAPHS, GUARANTEED 3D!):\n"
+            "- NEVER place `data_graphic` and `mechanism_diagram` back-to-back!\n"
+            "- MAX 1 `mechanism_diagram` and MAX 1 `data_graphic` per Short.\n"
+            "- INCLUDE at least 2-3 `hero_3d` beats AND 3-4 `real_media` beats for dynamic FactTechz + PoH pacing."
         )
     user_writer = (
         f"TOPIC: {topic}\nDOMAIN: {domain}\nIS_GEOGRAPHIC: {is_geo}{mode_directive}\n\n"
