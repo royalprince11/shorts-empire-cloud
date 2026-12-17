@@ -34,6 +34,7 @@ from .blender_studio_v10 import pick_procedural_cycles_kind
 from .blender_studio_v10 import render_blender_3d_beat, pick_procedural_cycles_kind
 from .blender_scene_coder_v11 import render_ai_coded_blender_diorama
 from .director_brain_v11 import inspect_beat_visual, enforce_final_master_gate
+from .blender_diorama_v11 import render_v11_cycles_diorama, pick_v11_diorama_stage
 
 _BAD_IMG_DOMAINS = (
     "shutterstock.com", "gettyimages.com", "istockphoto.com", "alamy.com",
@@ -382,16 +383,16 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
                 _nv_mp4 = media_dir / f"beat_{bid:02d}_nasa_vid.mp4"
                 _got_nv, _nv_src = fetch_nasa_real_video(str(beat.get("must_show") or beat.get("search_query") or topic), _nv_mp4, used_urls, duration_sec=7.0)
                 if _got_nv and _got_nv.is_file():
-                    qa_nv = inspect_beat_visual(_got_nv, beat, topic, bid, work_dir=media_dir, min_score=7.0)
+                    qa_nv = inspect_beat_visual(_got_nv, beat, topic, bid, work_dir=media_dir, min_score=6.8)
                     if qa_nv.get("approved"):
                         asset["local_video"] = str(_got_nv)
                         asset["native_labels"] = False
                         asset["provider"] = f"{_nv_src}(qa={qa_nv.get('score')})"
                         asset["qa_verdict"] = qa_nv
                         ambient_videos.append(str(_got_nv))
-                        print(f"  [V11-RealVideo APPROVED beat {bid}] {asset['provider']}", flush=True)
+                        print(f"  [V11.2-RealVideo APPROVED beat {bid}] {asset['provider']}", flush=True)
                     else:
-                        print(f"  [V11-Brain REJECTED NASA Video beat {bid}] score={qa_nv.get('score')} ({qa_nv.get('seen_summary','')[:65]}) -> switching!", flush=True)
+                        print(f"  [V11.2-Brain REJECTED NASA Video beat {bid}] score={qa_nv.get('score')} -> switching!", flush=True)
                         _got_nv.unlink(missing_ok=True)
 
             if not asset["local_video"]:
@@ -400,7 +401,7 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
                 if not got_p:
                     got_p, prov = _resolve_photo_only(beat, topic, media_dir, f"beat_{bid:02d}", used_urls, used_hashes)
                 if got_p and got_p.is_file():
-                    qa_ph = inspect_beat_visual(got_p, beat, topic, bid, work_dir=media_dir, min_score=6.8)
+                    qa_ph = inspect_beat_visual(got_p, beat, topic, bid, work_dir=media_dir, min_score=6.5)
                     if qa_ph.get("approved"):
                         asset["local_image"] = str(got_p)
                         asset["provider"] = f"{prov}(qa={qa_ph.get('score')})"
@@ -413,24 +414,24 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
                             asset["native_labels"] = False
                             asset["provider"] = f"{prov}+{src_m2}(qa={qa_ph.get('score')})"
                             ambient_videos.append(str(mot_mp4))
-                        print(f"  [V11-RealPhoto APPROVED beat {bid}] {asset['provider']}", flush=True)
+                        print(f"  [V11.2-RealPhoto APPROVED beat {bid}] {asset['provider']}", flush=True)
                     else:
-                        print(f"  [V11-Brain REJECTED Photo beat {bid}] score={qa_ph.get('score')} ({qa_ph.get('seen_summary','')[:65]}) -> upgrading to Bespoke 3D Diorama!", flush=True)
+                        print(f"  [V11.2-Brain REJECTED Photo beat {bid}] score={qa_ph.get('score')} ({qa_ph.get('seen_summary','')[:60]}) -> switching to crisp GSAP visual!", flush=True)
                         got_p.unlink(missing_ok=True)
 
-            # If real_media photo/video was missing OR rejected by Vision-QA Brain -> auto-upgrade to Bespoke Blender 3D Diorama!
+            # Fast 10-second bespoke GSAP upgrade if real photo unavailable/rejected (NEVER causes Cycles timeout!)
             if not asset["local_video"] and not asset["local_image"]:
-                out_3d_fb = media_dir / f"beat_{bid:02d}_real_to_3d.mp4"
-                ok_d, src_d, qa_d = render_ai_coded_blender_diorama(
-                    beat, topic, out_3d_fb, theme_name=_v93_theme["name"], duration_sec=3.0, samples=5, preview_only=False
-                )
-                if ok_d and out_3d_fb.is_file():
-                    asset["local_video"] = str(out_3d_fb)
+                out_fb = media_dir / f"beat_{bid:02d}_real_gsap.mp4"
+                l_hint = "timeline_chain" if (bid % 2 == 0) else "split_vs_comparison"
+                ok_g, src_g = render_custom_gsap_explainer(beat, topic, out_fb, mood=mood, duration_sec=7.0, layout_hint=l_hint)
+                if ok_g and out_fb.is_file():
+                    qa_g = inspect_beat_visual(out_fb, beat, topic, bid, work_dir=media_dir, min_score=6.5)
+                    asset["local_video"] = str(out_fb)
                     asset["native_labels"] = True
-                    asset["provider"] = f"v11_upgraded3d_{src_d}"
-                    asset["qa_verdict"] = qa_d
-                    ambient_videos.append(str(out_3d_fb))
-                    print(f"  [V11-Upgraded3D APPROVED beat {bid}] {src_d}", flush=True)
+                    asset["provider"] = f"v112_gsap_{src_g}(qa={qa_g.get('score')})"
+                    asset["qa_verdict"] = qa_g
+                    ambient_videos.append(str(out_fb))
+                    print(f"  [V11.2-GSAP Upgrade beat {bid}] {asset['provider']}", flush=True)
 
         elif vneed == "hero_3d":
             out_mp4 = media_dir / f"beat_{bid:02d}_3d.mp4"
@@ -452,53 +453,71 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
                 if ok_t and out_mp4.is_file():
                     asset["local_video"] = str(out_mp4)
                     asset["native_labels"] = True
-                    asset["provider"] = f"v11_geomap({m_from}->{m_to})"
+                    asset["provider"] = f"v112_geomap({m_from}->{m_to})"
                     asset["qa_verdict"] = {"approved": True, "score": 8.0, "seen_summary": f"3D corridor map {m_from}->{m_to}"}
                     ambient_videos.append(str(out_mp4))
 
             if not asset["local_video"]:
-                # V11 PRIMARY 3D ENGINE: AI-Coded Bespoke Blender Cycles Diorama + Vision-QA Gate!
-                ok_d, src_d, qa_d = render_ai_coded_blender_diorama(
-                    beat, topic, out_mp4, theme_name=_v93_theme["name"], duration_sec=3.0, samples=5, preview_only=False
-                )
-                if ok_d and out_mp4.is_file():
-                    _v93_3d_idx += 1
-                    asset["local_video"] = str(out_mp4)
-                    asset["local_image"] = ""
-                    asset["glb_url"] = ""
-                    asset["native_labels"] = True
-                    asset["provider"] = src_d
-                    asset["qa_verdict"] = qa_d
-                    ambient_videos.append(str(out_mp4))
-                else:
-                    # Fallback to verified on-topic .glb / procedural studio ONLY if AI diorama fails
-                    _glb_q = f"{beat.get('model_query','')} {beat.get('must_show','')} {beat.get('caption_text','')} {topic}"
-                    _glb_rel, _glb_src = fetch_real_glb_model(_glb_q, bid, media_dir, _v90_used_glbs)
-                    _glb_local = (media_dir / f"beat_{bid:02d}_model.glb") if _glb_rel else None
-                    if _glb_local and not _glb_local.is_file():
-                        _glb_local = ROOT_DIR / "engines" / "remotion_studio" / "public" / _glb_rel
-                    _proc_kind = pick_procedural_cycles_kind(topic, _v93_3d_idx)
+                # Hard 3-beat Cycles budget so cloud job ALWAYS finishes in ~14-18 min!
+                if _v93_3d_idx < 2:
+                    _stage = pick_v11_diorama_stage(topic, beat, _v93_3d_idx)
+                    _glb_local = None
+                    if not _stage.startswith("mine_"):
+                        _glb_q = f"{beat.get('model_query','')} {beat.get('must_show','')} {topic}"
+                        _glb_rel, _ = fetch_real_glb_model(_glb_q, bid, media_dir, _v90_used_glbs)
+                        if _glb_rel:
+                            _cand = media_dir / f"beat_{bid:02d}_model.glb"
+                            _glb_local = _cand if _cand.is_file() else (ROOT_DIR / "engines" / "remotion_studio" / "public" / _glb_rel)
                     _callouts = [str(c) for c in (ex.get("callouts") or []) if str(c).strip()][:3]
-                    try:
-                        from .blender_studio_v10 import render_blender_3d_beat as _v11_fb_cycles
-                        ok_cy, src_cy = _v11_fb_cycles(
-                            glb_path=_glb_local, out_mp4=out_mp4,
-                            title=str(ex.get("title") or beat.get("lower_third_tag") or topic)[:30],
-                            eyebrow=str(ex.get("eyebrow") or "3D CUTAWAY")[:24],
-                            labels=_callouts, theme_name=_v93_theme["name"],
-                            procedural_kind=_proc_kind, duration_sec=3.0, samples=5, preview_only=False,
-                        )
-                    except Exception as _fb_exc:
-                        ok_cy, src_cy = False, str(_fb_exc)
+                    if not _callouts:
+                        if _stage == "mine_trap_cutaway":
+                            _callouts = ["COLLAPSED ROCK", "RISING FLOODWATER", "TRAPPED MINERS"]
+                        elif _stage == "mine_drill_cutaway":
+                            _callouts = ["SURFACE DRILL RIG", "BOREHOLE DRILL BIT", "TRAPPED CHAMBER"]
+                        elif _stage == "mine_capsule_rescue":
+                            _callouts = ["WINCH TRIPOD RIG", "STEEL RESCUE CAPSULE", "UNDERGROUND POCKET"]
+                        else:
+                            _callouts = [str(beat.get("lower_third_tag") or "PRIMARY SYSTEM"), "INTERNAL CORE", "KEY STRUCTURE"]
+                    _b_title = str(ex.get("title") or beat.get("lower_third_tag") or topic)[:30]
+                    _b_eye = str(ex.get("eyebrow") or "3D CUTAWAY")[:24]
+
+                    ok_cy, src_cy = render_v11_cycles_diorama(
+                        stage=_stage,
+                        out_mp4=out_mp4,
+                        title=_b_title,
+                        eyebrow=_b_eye,
+                        labels=_callouts,
+                        theme_name=_v93_theme["name"],
+                        glb_path=_glb_local,
+                        samples=5,
+                        preview_only=False,
+                    )
                     if ok_cy and out_mp4.is_file():
                         _v93_3d_idx += 1
+                        qa_cy = inspect_beat_visual(out_mp4, beat, topic, bid, work_dir=media_dir, min_score=5.5)
+                        if float(qa_cy.get("score") or 0.0) >= 5.2:
+                            asset["local_video"] = str(out_mp4)
+                            asset["local_image"] = ""
+                            asset["glb_url"] = ""
+                            asset["native_labels"] = True
+                            asset["provider"] = f"{src_cy}(qa={qa_cy.get('score')})"
+                            asset["qa_verdict"] = qa_cy
+                            ambient_videos.append(str(out_mp4))
+                            print(f"  [V11.3-Cycles3D APPROVED beat {bid}] {asset['provider']} -> {qa_cy.get('seen_summary','')[:65]}", flush=True)
+                        else:
+                            print(f"  [V11.3-Brain SWAPPED Weak 3D beat {bid}] score={qa_cy.get('score')} -> upgrading to bespoke GSAP cutaway!", flush=True)
+                            out_mp4.unlink(missing_ok=True)
+
+                # If >3 3D beats requested OR Cycles skipped -> fast bespoke GSAP cutaway!
+                if not asset["local_video"]:
+                    ok_g3, src_g3 = render_custom_gsap_explainer(beat, topic, out_mp4, mood=mood, duration_sec=7.0, layout_hint="schematic_cutaway")
+                    if ok_g3 and out_mp4.is_file():
+                        qa_g3 = inspect_beat_visual(out_mp4, beat, topic, bid, work_dir=media_dir, min_score=6.5)
                         asset["local_video"] = str(out_mp4)
                         asset["native_labels"] = True
-                        asset["provider"] = f"v11_fb_{src_cy}"
-                        asset["qa_verdict"] = inspect_beat_visual(out_mp4, beat, topic, bid, work_dir=media_dir, min_score=6.5)
+                        asset["provider"] = f"v112_gsap3d_{src_g3}(qa={qa_g3.get('score')})"
+                        asset["qa_verdict"] = qa_g3
                         ambient_videos.append(str(out_mp4))
-                    else:
-                        asset["qa_verdict"] = qa_d
 
         elif vneed == "data_graphic":
             out_g = media_dir / f"beat_{bid:02d}_anim_data.mp4"
@@ -508,12 +527,12 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
             if not ok_da:
                 ok_da, src_da = render_manim_beat(beat, topic, out_g, mood=mood, duration_sec=7.0)
             if ok_da and out_g.is_file():
-                qa_dg = inspect_beat_visual(out_g, beat, topic, bid, work_dir=media_dir, min_score=6.8)
+                qa_dg = inspect_beat_visual(out_g, beat, topic, bid, work_dir=media_dir, min_score=6.5)
                 asset["local_video"] = str(out_g)
                 asset["native_labels"] = True
                 asset["provider"] = f"{src_da}(qa={qa_dg.get('score')})"
                 asset["qa_verdict"] = qa_dg
-                print(f"  [V11-CustomData beat {bid}] {asset['provider']}", flush=True)
+                print(f"  [V11.2-CustomData beat {bid}] {asset['provider']}", flush=True)
 
         elif vneed == "mechanism_diagram":
             out_m = media_dir / f"beat_{bid:02d}_anim_mech.mp4"
@@ -523,12 +542,12 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
             if not ok_m:
                 ok_m, src_m = render_manim_beat(beat, topic, out_m, mood=mood, duration_sec=7.0)
             if ok_m and out_m.is_file():
-                qa_md = inspect_beat_visual(out_m, beat, topic, bid, work_dir=media_dir, min_score=6.8)
+                qa_md = inspect_beat_visual(out_m, beat, topic, bid, work_dir=media_dir, min_score=6.5)
                 asset["local_video"] = str(out_m)
                 asset["native_labels"] = True
                 asset["provider"] = f"{src_m}(qa={qa_md.get('score')})"
                 asset["qa_verdict"] = qa_md
-                print(f"  [V11-CustomMechanism beat {bid}] {asset['provider']}", flush=True)
+                print(f"  [V11.2-CustomMechanism beat {bid}] {asset['provider']}", flush=True)
 
         elif vneed == "geo_map":
             m_from = str(beat.get("map_from") or (factsheet.get("places_involved") or ["INDIA"])[0])

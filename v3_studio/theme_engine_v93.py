@@ -73,7 +73,7 @@ def pick_topic_theme(topic: str, explicit_mood: str = "") -> Dict[str, str]:
         return dict(THEMES_V93["emerald_wealth"])
     if any(w in blob for w in ("body", "brain", "heart", "health", "cancer", "virus", "dna", "cell", "medicine", "doctor", "human", "psychology", "sleep", "ocean", "marine", "nature", "animal", "biology", "evolution")):
         return dict(THEMES_V93["bio_coral"])
-    if any(w in blob for w in ("ancient", "history", "mystery", "pyramid", "secret", "hidden", "lost", "archaeology", "empire", "civilization", "century", "myth", "legend", "discovery")):
+    if any(w in blob for w in ("coal", "mine", "miner", "tunnel", "rescue", "underground", "borehole", "ancient", "history", "mystery", "pyramid", "secret", "hidden", "lost", "archaeology", "empire", "civilization", "century", "myth", "legend", "discovery")):
         return dict(THEMES_V93["solar_amber"])
     return dict(THEMES_V93["cyber_cyan"])
 

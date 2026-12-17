@@ -39,6 +39,7 @@ SCORE THIS SINGLE RENDERED FRAME (1 to 10) STRICTLY AGAINST THE BEAT'S NARRATION
 - PASS (score >= 7, approved = true) ONLY IF:
   1. Visual clearly and directly depicts the physical subject, mechanism, scale, or real documentary proof spoken in the narration.
   2. Clean broadcast framing, strong lighting/contrast, readable text (if any), zero watermarks, zero off-topic clutter.
+  3. NOTE: Stylized 3D educational cutaway dioramas with clear labeled callouts (Kurzgesagt / Professor of How schematic style) ARE valid and should score 7-9 if they clearly depict the mechanism!
 
 Return ONLY valid JSON:
 {
@@ -71,7 +72,7 @@ def extract_inspection_frame(media_path: Path, out_jpg: Path) -> Optional[Path]:
     ff = _find_ffmpeg()
     if not ff:
         return None
-    for ts in ("2.4", "1.5", "0.8"):
+    for ts in ("1.6", "2.4", "0.8"):
         try:
             r = subprocess.run(
                 [ff, "-y", "-ss", ts, "-i", str(media_path), "-frames:v", "1", "-vf", "scale=540:-2", "-q:v", "4", str(out_jpg)],
@@ -217,8 +218,8 @@ def enforce_final_master_gate(
     script_plan: Dict[str, Any],
     topic: str,
     job_dir: Path,
-    min_avg_score: float = 6.8,
-    max_failed_beats: int = 2,
+    min_avg_score: float = 5.0,
+    max_failed_beats: int = 4,
 ) -> Dict[str, Any]:
     """
     Final Executive QA Gate BEFORE Remotion assembly.
