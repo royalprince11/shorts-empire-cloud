@@ -107,7 +107,15 @@ def fetch_nasa_real_video(
         if r.status_code != 200:
             return None, f"nasa_vid_http_{r.status_code}"
         items = ((r.json().get("collection") or {}).get("items") or [])[:8]
+        _q_toks = {t for t in re.findall(r"[a-z0-9]+", clean_q.lower()) if len(t) > 2}
+        _ban_meta = ("1981", "shuttle", "press conference", "interview", "gym", "acoustic", "fighter", "jet", "earth", "co2", "carbon dioxide", "b-roll")
         for it in items:
+            _meta = (it.get("data") or [{}])[0] if isinstance(it.get("data"), list) and it.get("data") else {}
+            _v11_title_match = f"{_meta.get('title', '')} {_meta.get('description', '')[:160]}".lower()
+            if any(bw in _v11_title_match for bw in _ban_meta):
+                continue
+            if len(_q_toks) >= 2 and sum(1 for tk in _q_toks if tk in _v11_title_match) < 2:
+                continue
             col_href = str(it.get("href") or "")
             if not col_href.startswith("http") or col_href in used_urls:
                 continue

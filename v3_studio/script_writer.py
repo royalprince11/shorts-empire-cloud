@@ -294,31 +294,31 @@ def write_v3_script(factsheet: Dict, mode: str = 'balanced') -> Dict:
     )
 
     story_craft = (
-        "\n\nCOMPLETE-KNOWLEDGE STORYTELLING & VISUAL LOCK (V10.3 — PROFESSOR OF HOW + FACTTECHZ DEPTH):\n"
-        "- COMPLETE EXPLANATION, ZERO HALF-BAKED CLIFFHANGERS: Viewers must finish the video feeling they truly understood the entire topic — WHY it matters, HOW it works internally, the real catch/challenge, and the clear takeaway.\n"
-        "- NATURAL SPOKEN HINGLISH: Write like a sharp Indian science/tech creator talking to a smart friend — punchy, clear, zero robotic English translations.\n"
-        "- STRICT ANTI-METAPHOR VISUAL RULE: In `must_show` and `search_query`, ALWAYS describe the ACTUAL real-world subject (e.g. 'NASA Roman Space Telescope mirror', 'Milky Way deep field stars') — NEVER write comparison metaphors like 'city blocks', 'football fields', or '4K TVs' inside `must_show`/`search_query`!\n"
-        "- 3D CUTAWAY CALLOUTS MANDATE: On every `hero_3d` beat, provide `explainer_3d: {\"eyebrow\": \"...\", \"title\": \"...\", \"callouts\": [\"PART 1\", \"PART 2\", \"PART 3\"]}` with 3 crisp 2-3 word technical labels matching what the narrator explains.\n"
-        "- TIGHT 8-BEAT COMPLETE-KNOWLEDGE ARC (155 to 180 Hinglish words, ~46-54s):\n"
-        "    * Beat 1 (REAL_MEDIA — CONCRETE SHOCK HOOK): Mind-blowing verified fact/record.\n"
-        "    * Beat 2 (HERO_3D — 3D STUDIO CUTAWAY #1): Show the exact hardware/subject & 3 key internal components.\n"
-        "    * Beat 3 (MECHANISM_DIAGRAM — HOW IT WORKS): Step-by-step physics/engineering breakdown in plain Hinglish.\n"
-        "    * Beat 4 (REAL_MEDIA — REAL DOCUMENTARY PROOF): Concrete real-world imagery & scale explanation.\n"
-        "    * Beat 5 (HERO_3D — 3D STUDIO CUTAWAY #2): Explain the hidden engineering catch/challenge or deeper layer.\n"
-        "    * Beat 6 (DATA_GRAPHIC — 1 UNDENIABLE COMPARISON): One crisp side-by-side stat proving the breakthrough.\n"
-        "    * Beat 7 (REAL_MEDIA — REAL-WORLD IMPACT): What this unlocks right now for humanity/science.\n"
-        "    * Beat 8 (REAL_MEDIA — COMPLETE TAKEAWAY PAYOFF): Satisfying 1-sentence conclusion that ties the whole story together clearly!\n"
-        "- STRICT TTS & ROMAN CAPTION LOCK:\n"
+        "\n\nV11 PROFESSOR OF HOW + FACTTECHZ MASTER STORYTELLING & 3D BLUEPRINT:\n"
+        "- COMPLETE CONCEPTUAL KNOWLEDGE (ZERO CLIFFHANGERS): Viewer must walk away fully understanding WHAT happened, WHY the trap/problem occurred physically, HOW the engineering/rescue solution worked step-by-step, the biggest hidden challenge, and the clear conclusion.\n"
+        "- NATURAL CONVERSATIONAL HINGLISH: Sharp, energetic Indian storyteller voice — short sentences, crisp numbers, zero robotic translations.\n"
+        "- BESPOKE 3D SCENE DIRECTION MANDATE: On EVERY `hero_3d` beat, write a vivid, concrete `scene_3d_prompt` describing the EXACT 3D cross-section diorama to build in Blender (e.g., '3D geological cross-section of Earth rock strata and dark coal seam with flooded tunnel cavity, timber beams, trapped glowing miner helmets, and vertical steel borehole drill descending from surface rig') AND `explainer_3d: {\"eyebrow\": \"...\", \"title\": \"...\", \"callouts\": [\"PART 1\", \"PART 2\", \"PART 3\"]}` with 3 crisp 2-3 word labels.\n"
+        "- ANTI-METAPHOR REAL-MEDIA RULE: On `real_media` beats, `must_show` and `search_query` must ONLY name the literal real-world place, people, or event — NEVER metaphors!\n"
+        "- 8-BEAT COMPLETE 3D DOCUMENTARY ARC (155-185 Hinglish words, ~48-54s):\n"
+        "    * Beat 1 (HERO_3D — 3D SHOCK HOOK): Instant 3D cutaway showing the crisis/phenomenon in full dramatic scale.\n"
+        "    * Beat 2 (REAL_MEDIA — REAL-WORLD CONTEXT): Authentic documentary photo establishing the real location/event.\n"
+        "    * Beat 3 (HERO_3D — 3D TRAP/PROBLEM PHYSICS): Detailed 3D cross-section explaining WHY the crisis/mechanism happened.\n"
+        "    * Beat 4 (MECHANISM_DIAGRAM — STEP-BY-STEP ENGINEERING): Clean 3-stage broadcast schematic of the core solution.\n"
+        "    * Beat 5 (HERO_3D — 3D RESCUE/SOLUTION IN ACTION): Animated 3D cutaway showing the machine/drill/capsule/system executing the breakthrough.\n"
+        "    * Beat 6 (DATA_GRAPHIC — 1 UNDENIABLE STAT): One sharp verified scale/time/depth comparison.\n"
+        "    * Beat 7 (HERO_3D — 3D FINAL EXTRACTION / PAYOFF): 3D cutaway showing the triumphant final stage or deeper consequence.\n"
+        "    * Beat 8 (REAL_MEDIA — UNFORGETTABLE COMPLETE TAKEAWAY): Satisfying closing line tying the entire story & lesson together!\n"
+        "- STRICT PHONETIC TTS & ROMAN CAPTION LOCK:\n"
         "    * `caption_text`: 100% Roman Hinglish ASCII (ZERO Devanagari).\n"
         "    * `tts_devanagari`: 100% pure Devanagari with natural pauses (`,` / `—` / `?`)."
     )
     mode_directive = story_craft
     if mode == "explainer3d":
         mode_directive += (
-            "\n\nV10.3 VISUAL RHYTHM LOCK:\n"
-            "- EXACTLY 2 `hero_3d` beats (rendered in Photorealistic Blender Cycles Studio with distinct assemblies!).\n"
-            "- MAX 1 `mechanism_diagram` and MAX 1 `data_graphic`, NEVER back-to-back!\n"
-            "- REMAINING 4 beats = `real_media` (topic-locked NASA/editorial footage & photos)."
+            "\n\nV11 3D-FIRST VISUAL RHYTHM LOCK:\n"
+            "- EXACTLY 4 `hero_3d` beats (Beats 1, 3, 5, 7 — each rendered as a bespoke AI-coded Blender Cycles 3D diorama!).\n"
+            "- MAX 1 `mechanism_diagram` (Beat 4) and MAX 1 `data_graphic` (Beat 6), NEVER back-to-back!\n"
+            "- 2 `real_media` beats (Beats 2 & 8 — Vision-QA verified real editorial photos, auto-upgraded to 3D if rejected!)."
         )
     user_writer = (
         f"TOPIC: {topic}\nDOMAIN: {domain}\nIS_GEOGRAPHIC: {is_geo}{mode_directive}\n\n"
