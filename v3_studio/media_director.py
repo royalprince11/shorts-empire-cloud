@@ -16,7 +16,7 @@ from typing import Dict, List, Optional, Set, Tuple
 import httpx
 from PIL import Image, ImageStat
 
-from .config import get_gemini_keys, load_env_file
+from .config import get_gemini_keys, load_env_file, ROOT_DIR
 from .video_fetcher import fetch_and_encode_hd_clip
 from .threejs_explainer import render_threejs_world_corridor, render_threejs_mechanism_breakdown, render_gsap_dark_graph
 from .threejs_cutaway import render_threejs_cutaway_explainer
@@ -31,6 +31,7 @@ from .real_footage_fetcher import fetch_nasa_real_video
 from .depth3d_engine import generate_photorealistic_scene
 from .manim_engine import render_manim_beat
 from .blender_3d_engine import render_blender_3d_beat
+from .blender_studio_v10 import pick_procedural_cycles_kind
 
 _BAD_IMG_DOMAINS = (
     "shutterstock.com", "gettyimages.com", "istockphoto.com", "alamy.com",
@@ -423,24 +424,57 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
                 if ok_t and out_mp4.is_file():
                     asset["local_video"] = str(out_mp4)
                     asset["native_labels"] = True
-                    asset["provider"] = f"v93_geomap({m_from}->{m_to})"
+                    asset["provider"] = f"v103_geomap({m_from}->{m_to})"
                     ambient_videos.append(str(out_mp4))
-                    print(f"  [V9.3-3D GeoMap OK beat {bid}] {m_from}->{m_to}", flush=True)
+                    print(f"  [V10.3-3D GeoMap OK beat {bid}] {m_from}->{m_to}", flush=True)
 
             if not asset["local_video"]:
-                # V9.3 DUAL 3D ENGINE: On-Topic Real .GLB OR Distinct Multi-Part Parametric Three.js/R3F World (NEVER collapses to 2D!)
+                # V10.3 PHOTOREALISTIC HEADLESS BLENDER CYCLES STUDIO (Real .GLB OR Beveled Procedural PBR Assembly!)
                 _glb_q = f"{beat.get('model_query','')} {beat.get('must_show','')} {beat.get('visual_rationale','')} {beat.get('caption_text','')} {topic}"
                 _glb_rel, _glb_src = fetch_real_glb_model(_glb_q, bid, media_dir, _v90_used_glbs)
-                _r3f_kind = _v93_3d_seq[_v93_3d_idx % len(_v93_3d_seq)]
-                _v93_3d_idx += 1
-                beat["r3f_scene"] = _r3f_kind
-                asset["local_video"] = ""
-                asset["local_image"] = ""
-                asset["glb_url"] = _glb_rel or ""
-                asset["r3f_scene"] = _r3f_kind
-                asset["native_labels"] = False
-                asset["provider"] = _glb_src if _glb_rel else f"v93_multipart_r3f({_r3f_kind})"
-                print(f"  [V9.3-Real3D beat {bid}] {asset['provider']} (theme={_v93_theme['name']})", flush=True)
+                _glb_local = (media_dir / f"beat_{bid:02d}_model.glb") if _glb_rel else None
+                if _glb_local and not _glb_local.is_file():
+                    _glb_local = ROOT_DIR / "engines" / "remotion_studio" / "public" / _glb_rel
+                _proc_kind = pick_procedural_cycles_kind(topic, _v93_3d_idx)
+                _callouts = [str(c) for c in (ex.get("callouts") or []) if str(c).strip()][:3]
+                if not _callouts:
+                    _callouts = [str(beat.get("lower_third_tag") or "PRIMARY SYSTEM"), "INTERNAL CORE", "PRECISION BASE"]
+                _b_title = str(ex.get("title") or beat.get("lower_third_tag") or topic)[:30]
+                _b_eye = str(ex.get("eyebrow") or "3D ENGINEERING CUTAWAY")[:24]
+
+                ok_cy, src_cy = render_blender_3d_beat(
+                    glb_path=_glb_local,
+                    out_mp4=out_mp4,
+                    title=_b_title,
+                    eyebrow=_b_eye,
+                    labels=_callouts,
+                    theme_name=_v93_theme["name"],
+                    procedural_kind=_proc_kind,
+                    duration_sec=4.8,
+                    samples=8,
+                    preview_only=False,
+                )
+                if ok_cy and out_mp4.is_file():
+                    _v93_3d_idx += 1
+                    asset["local_video"] = str(out_mp4)
+                    asset["local_image"] = ""
+                    asset["glb_url"] = ""
+                    asset["native_labels"] = True
+                    asset["provider"] = src_cy
+                    ambient_videos.append(str(out_mp4))
+                    print(f"  [V10.3-BlenderCycles OK beat {bid}] {src_cy}", flush=True)
+                else:
+                    # Safe fallback to multi-part R3F if Blender binary unavailable
+                    _r3f_kind = _v93_3d_seq[_v93_3d_idx % len(_v93_3d_seq)]
+                    _v93_3d_idx += 1
+                    beat["r3f_scene"] = _r3f_kind
+                    asset["local_video"] = ""
+                    asset["local_image"] = ""
+                    asset["glb_url"] = _glb_rel or ""
+                    asset["r3f_scene"] = _r3f_kind
+                    asset["native_labels"] = False
+                    asset["provider"] = f"v103_r3f_fallback({_r3f_kind},{src_cy[:35]})"
+                    print(f"  [V10.3-R3F Fallback beat {bid}] {asset['provider']}", flush=True)
 
         elif vneed == "data_graphic":
             out_g = media_dir / f"beat_{bid:02d}_anim_data.mp4"

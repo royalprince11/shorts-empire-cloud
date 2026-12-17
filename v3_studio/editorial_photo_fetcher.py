@@ -20,7 +20,7 @@ BAD_URL_WORDS = (
     "logo", "favicon", "avatar", "icon", "sprite", "badge", "banner-ad", "placeholder",
     "default-image", "default_image", "brand", "masthead", "og-default", "social-share",
     "pixel", "tracking", "gravatar", "doubleclick", "1x1", ".svg", ".gif",
-    "flag_of_", "coat_of_arms", "commons-logo", "wikimedia-button", "bbc_news_logo",
+    "flag_of_", "coat_of_arms", "commons-logo", "wikimedia-button", "bbc_news_logo", "illustration", "artist_concept", "infographic",
 )
 
 
@@ -268,10 +268,22 @@ def fetch_real_editorial_photo(
     used_hashes: Set[str],
     og_cache: List[str],
 ) -> Tuple[Optional[Path], str]:
+    _topic_core = " ".join(re.findall(r"[A-Za-z0-9]+", topic)[:5])
+    _is_sci_space = any(w in (topic or "").lower() for w in ("space", "nasa", "roman", "hubble", "jwst", "webb", "star", "galaxy", "planet", "cosmos", "supernova", "telescope", "mars", "moon", "rocket", "black hole", "nebula", "orbit"))
+    _offtopic_metaphors = ("city", "block", "building", "skyscraper", "street", "stadium", "football", "house", "highway", "tv", "television", "screen", "car", "office", "crowd")
+    def _v103_sanitize_topic_queries(raw_q: str) -> str:
+        q = (raw_q or "").strip()
+        if not q:
+            return ""
+        ql = q.lower()
+        if _is_sci_space and any(m in ql for m in _offtopic_metaphors):
+            return _topic_core
+        return q
+
     queries = [
-        str(beat.get("must_show") or "").strip(),
-        str(beat.get("search_query") or "").strip(),
-        " ".join(re.findall(r"[A-Za-z0-9]+", topic)[:5]),
+        _v103_sanitize_topic_queries(str(beat.get("must_show") or "")),
+        _v103_sanitize_topic_queries(str(beat.get("search_query") or "")),
+        _topic_core,
     ]
     blob = f"{topic} {' '.join(queries)}".lower()
     is_space = any(w in blob for w in ("roman", "jwst", "webb", "hubble", "nasa", "spacex", "galaxy", "black hole", "space", "rocket", "saturn", "mars", "moon", "telescope", "planet", "cosmos", "star", "nebula", "orbit", "supernova", "meteor"))

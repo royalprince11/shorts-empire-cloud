@@ -294,29 +294,31 @@ def write_v3_script(factsheet: Dict, mode: str = 'balanced') -> Dict:
     )
 
     story_craft = (
-        "\n\nSTORYTELLING, NATURAL HINGLISH & RETENTION MANDATE (V9.3 — FACTTECHZ + PROFESSOR OF HOW):\n"
-        "- SOUND LIKE A REAL HUMAN STORYTELLER, NOT A ROBOTIC TRANSLATION: Use crisp, punchy spoken Hinglish ('5 lakh 4K TV ek saath lagane padenge', NOT stiff English like 'full planned images ko display karne ke liye').\n"
-        "- STRICT SINGLE-FACT LOCK & ZERO REPETITION: Never contradict numbers across beats and never repeat the same point twice.\n"
-        "- TIGHT 8-BEAT CINEMATIC ARC (140 to 165 Hinglish words, ~40-46s):\n"
-        "    * Beat 1 (REAL_MEDIA — 3-SEC SHOCK HOOK): Mind-blowing visual paradox or record that makes viewers stop scrolling.\n"
-        "    * Beat 2 (HERO_3D — 3D SCALE/SUBJECT REVEAL): Introduce the exact machine/phenomenon with a 3D visual breakdown.\n"
-        "    * Beat 3 (REAL_MEDIA — REAL WORLD PROOF): Real NASA/documentary proof or surprising twist.\n"
-        "    * Beat 4 (MECHANISM_DIAGRAM — PROFESSOR OF HOW 'HOW'): Explain the exact internal working in 3 ultra-short steps.\n"
-        "    * Beat 5 (HERO_3D — 3D DEEP DIVE): Second distinct 3D cutaway/fly-through showing the hidden scale.\n"
-        "    * Beat 6 (DATA_GRAPHIC — 1 UNDENIABLE STAT): ONE crisp comparison number (never two data_graphics!).\n"
-        "    * Beat 7 (REAL_MEDIA — REAL IMPACT): What scientists/people are discovering right now.\n"
-        "    * Beat 8 (HERO_3D or REAL_MEDIA — UNFORGETTABLE MIC-DROP PAYOFF): End with a sharp thought-provoking punchline or question — NEVER end abruptly mid-thought!\n"
-        "- STRICT PHONETIC TTS & ROMAN CAPTION LOCK:\n"
+        "\n\nCOMPLETE-KNOWLEDGE STORYTELLING & VISUAL LOCK (V10.3 — PROFESSOR OF HOW + FACTTECHZ DEPTH):\n"
+        "- COMPLETE EXPLANATION, ZERO HALF-BAKED CLIFFHANGERS: Viewers must finish the video feeling they truly understood the entire topic — WHY it matters, HOW it works internally, the real catch/challenge, and the clear takeaway.\n"
+        "- NATURAL SPOKEN HINGLISH: Write like a sharp Indian science/tech creator talking to a smart friend — punchy, clear, zero robotic English translations.\n"
+        "- STRICT ANTI-METAPHOR VISUAL RULE: In `must_show` and `search_query`, ALWAYS describe the ACTUAL real-world subject (e.g. 'NASA Roman Space Telescope mirror', 'Milky Way deep field stars') — NEVER write comparison metaphors like 'city blocks', 'football fields', or '4K TVs' inside `must_show`/`search_query`!\n"
+        "- 3D CUTAWAY CALLOUTS MANDATE: On every `hero_3d` beat, provide `explainer_3d: {\"eyebrow\": \"...\", \"title\": \"...\", \"callouts\": [\"PART 1\", \"PART 2\", \"PART 3\"]}` with 3 crisp 2-3 word technical labels matching what the narrator explains.\n"
+        "- TIGHT 8-BEAT COMPLETE-KNOWLEDGE ARC (155 to 180 Hinglish words, ~46-54s):\n"
+        "    * Beat 1 (REAL_MEDIA — CONCRETE SHOCK HOOK): Mind-blowing verified fact/record.\n"
+        "    * Beat 2 (HERO_3D — 3D STUDIO CUTAWAY #1): Show the exact hardware/subject & 3 key internal components.\n"
+        "    * Beat 3 (MECHANISM_DIAGRAM — HOW IT WORKS): Step-by-step physics/engineering breakdown in plain Hinglish.\n"
+        "    * Beat 4 (REAL_MEDIA — REAL DOCUMENTARY PROOF): Concrete real-world imagery & scale explanation.\n"
+        "    * Beat 5 (HERO_3D — 3D STUDIO CUTAWAY #2): Explain the hidden engineering catch/challenge or deeper layer.\n"
+        "    * Beat 6 (DATA_GRAPHIC — 1 UNDENIABLE COMPARISON): One crisp side-by-side stat proving the breakthrough.\n"
+        "    * Beat 7 (REAL_MEDIA — REAL-WORLD IMPACT): What this unlocks right now for humanity/science.\n"
+        "    * Beat 8 (REAL_MEDIA — COMPLETE TAKEAWAY PAYOFF): Satisfying 1-sentence conclusion that ties the whole story together clearly!\n"
+        "- STRICT TTS & ROMAN CAPTION LOCK:\n"
         "    * `caption_text`: 100% Roman Hinglish ASCII (ZERO Devanagari).\n"
-        "    * `tts_devanagari`: 100% pure Devanagari — write natural Indian pronunciation for English words & add punctuation (`,` / `—` / `?`) for expressive voice pauses!"
+        "    * `tts_devanagari`: 100% pure Devanagari with natural pauses (`,` / `—` / `?`)."
     )
     mode_directive = story_craft
     if mode == "explainer3d":
         mode_directive += (
-            "\n\nV9.3 VISUAL RHYTHM LOCK (ZERO BACK-TO-BACK 2D GRAPHS, GUARANTEED 3D!):\n"
-            "- NEVER place `data_graphic` and `mechanism_diagram` back-to-back!\n"
-            "- MAX 1 `mechanism_diagram` and MAX 1 `data_graphic` per Short.\n"
-            "- INCLUDE at least 2-3 `hero_3d` beats AND 3-4 `real_media` beats for dynamic FactTechz + PoH pacing."
+            "\n\nV10.3 VISUAL RHYTHM LOCK:\n"
+            "- EXACTLY 2 `hero_3d` beats (rendered in Photorealistic Blender Cycles Studio with distinct assemblies!).\n"
+            "- MAX 1 `mechanism_diagram` and MAX 1 `data_graphic`, NEVER back-to-back!\n"
+            "- REMAINING 4 beats = `real_media` (topic-locked NASA/editorial footage & photos)."
         )
     user_writer = (
         f"TOPIC: {topic}\nDOMAIN: {domain}\nIS_GEOGRAPHIC: {is_geo}{mode_directive}\n\n"
