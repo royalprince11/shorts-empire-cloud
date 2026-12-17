@@ -52,14 +52,7 @@ def main():
     if args.resume:
         job_dir = Path(args.resume)
         assert (job_dir / "factsheet.json").is_file(), f"Missing factsheet.json in resume dir: {job_dir}"
-        from .brain_v9 import CheckpointStore
-        _ckpt = CheckpointStore(chosen_topic)
-        factsheet = _ckpt.load('factsheet')
-        if factsheet:
-            print('[V9.1-Checkpoint] Reused cached factsheet (0 LLM tokens spent!)', flush=True)
-        else:
         factsheet = json.loads((job_dir / "factsheet.json").read_text(encoding="utf-8"))
-            _ckpt.save('factsheet', factsheet)
         if (job_dir / "script_v3.json").is_file():
             plan = json.loads((job_dir / "script_v3.json").read_text(encoding="utf-8"))
         else:
@@ -92,12 +85,7 @@ def main():
         job_dir.mkdir(parents=True, exist_ok=True)
         factsheet = build_verified_factsheet(chosen_topic)
         (job_dir / "factsheet.json").write_text(json.dumps(factsheet, ensure_ascii=False, indent=2), encoding="utf-8")
-        plan = _ckpt.load('script_plan')
-        if plan:
-            print('[V9.1-Checkpoint] Reused cached script_plan (0 LLM tokens spent!)', flush=True)
-        else:
         plan = write_v3_script(factsheet, mode=args.mode)
-            _ckpt.save('script_plan', plan)
         (job_dir / "script_v3.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
         voice_meta = synthesize_v3_voice(plan, job_dir, speaker=args.speaker)
         voice_tl = json.loads((job_dir / "voice_timeline.json").read_text(encoding="utf-8"))
