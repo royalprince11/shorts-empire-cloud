@@ -1014,7 +1014,7 @@ def synthesize_v2_audio(
     total_dur = voice_raw.size / float(SAMPLE_RATE)
     HARD_MAX_SHORT_SEC = 48.0
     if total_dur > HARD_MAX_SHORT_SEC:
-        speed_scale = min(1.32, total_dur / 45.5)
+        speed_scale = min(1.32, total_dur / 52.0)
         tmp_slow = work_dir / "v2_pre_clamp.wav"
         _write_wav(tmp_slow, voice_raw)
         ff_c = find_ffmpeg()

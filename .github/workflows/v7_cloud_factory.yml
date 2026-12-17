@@ -42,7 +42,7 @@ jobs:
       - name: Install system deps (FFmpeg, Manim Cairo/Pango, Chromium libs, Fonts)
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg blender pkg-config libcairo2-dev libpango1.0-dev build-essential fonts-dejavu-core fonts-liberation libnss3 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1
+          sudo apt-get install -y -qq ffmpeg libx11-6 libxi6 libxrender1 libxfixes3 libxxf86vm1 libgl1 libglu1-mesa libsm6 libxkbcommon0 pkg-config libcairo2-dev libpango1.0-dev build-essential fonts-dejavu-core fonts-liberation libnss3 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1
           sudo apt-get install -y -qq libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libasound2t64 || sudo apt-get install -y -qq libatk1.0-0 libatk-bridge2.0-0 libcups2 libasound2
 
       - name: Install Python, HyperFrames CLI & Remotion Studio dependencies
@@ -55,10 +55,27 @@ jobs:
           cd engines/remotion_studio
           npm ci --legacy-peer-deps --no-audit --no-fund || npm install --legacy-peer-deps --no-audit --no-fund
 
+      - name: Cache Official Blender 4.2.3 LTS (Cycles + OIDN + AgX)
+        id: cache-blender
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/blender-lts
+          key: blender-lts-4.2.3-linux-x64
+
+      - name: Install Official Blender 4.2.3 LTS (Headless Cycles Engine)
+        run: |
+          if [ ! -x "$HOME/.cache/blender-lts/blender" ]; then
+            mkdir -p "$HOME/.cache/blender-lts"
+            curl -fsSL "https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz" | tar -xJ --strip-components=1 -C "$HOME/.cache/blender-lts"
+          fi
+          echo "BLENDER_BIN=$HOME/.cache/blender-lts/blender" >> "$GITHUB_ENV"
+          "$HOME/.cache/blender-lts/blender" --version | head -n 2
+
       - name: 10-Second Pre-Flight Gate (Verify Kit, HyperFrames, Manim, FFmpeg)
         run: |
           ffmpeg -version | head -n 1
-          blender --version | head -n 2
+          "$BLENDER_BIN" --version | head -n 2
+          python -c "from pathlib import Path; from v3_studio.blender_studio_v10 import render_blender_3d_beat; ok, info = render_blender_3d_beat(None, Path('v3_output/_preflight_cy.mp4'), 'PREFLIGHT', preview_only=True, samples=4); print('[PREFLIGHT-BLENDER]', ok, info); assert ok, info"
           manim --version
           which google-chrome || which chromium-browser || true
           python - << 'PY'

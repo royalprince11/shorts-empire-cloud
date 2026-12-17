@@ -442,8 +442,9 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
                 _b_title = str(ex.get("title") or beat.get("lower_third_tag") or topic)[:30]
                 _b_eye = str(ex.get("eyebrow") or "3D ENGINEERING CUTAWAY")[:24]
 
-                from .blender_studio_v10 import render_blender_3d_beat as _v103_render_blender_3d_beat
-                ok_cy, src_cy = _v103_render_blender_3d_beat(
+                try:
+                    from .blender_studio_v10 import render_blender_3d_beat as _v104_render_blender_3d_beat
+                    ok_cy, src_cy = _v104_render_blender_3d_beat(
                     glb_path=_glb_local,
                     out_mp4=out_mp4,
                     title=_b_title,
@@ -451,10 +452,12 @@ def resolve_v3_assets(script_plan: Dict, factsheet: Dict, job_dir: Path) -> Dict
                     labels=_callouts,
                     theme_name=_v93_theme["name"],
                     procedural_kind=_proc_kind,
-                    duration_sec=4.8,
+                    duration_sec=4.0,
                     samples=8,
                     preview_only=False,
-                )
+                    )
+                except Exception as _cy_exc:
+                    ok_cy, src_cy = False, f'blender_exc:{_cy_exc}'
                 if ok_cy and out_mp4.is_file():
                     _v93_3d_idx += 1
                     asset["local_video"] = str(out_mp4)
